@@ -495,8 +495,8 @@ From the Riviera, worldwide.</h2>
 trusted introductions and places that matter — wherever the conversation leads.</p>
 </div>
 <div class="reveal">
-{picture('worldwide-skyline.jpg', 'Modern skyscrapers illuminated at night in an international financial district.',
-         cls='split__media', width=1000, height=1280, sizes='(min-width:60rem) 33vw, 90vw')}
+{picture('worldwide-first-class.jpg', 'A First Class cabin seat with champagne and olives served before departure.',
+         cls='split__media', width=1152, height=2048, sizes='(min-width:60rem) 33vw, 90vw')}
 </div>
 </div>
 </section>

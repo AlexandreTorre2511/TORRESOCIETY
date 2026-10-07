@@ -38,7 +38,8 @@ fit 1400 52 realty-villa.jpg watches-chronograph.jpg events-fireworks.jpg \
             lifestyle-dolce-vita.jpg society-captain-watch.jpg
 
 echo "Third-width"
-fit 1100 55 worldwide-skyline.jpg
+# Portrait 1152x2048 at 175 KB already: the guard below leaves it alone.
+fit 2048 60 worldwide-first-class.jpg
 
 echo "Journal cards"
 fit 1200 55 journal-morning-riviera.jpg journal-places.jpg journal-nice-monaco.jpg \
