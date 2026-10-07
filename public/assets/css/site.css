@@ -19,13 +19,20 @@
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 
-  /* Fluid type scale */
-  --step--1: clamp(.78rem, .76rem + .1vw, .84rem);
-  --step-0: clamp(1rem, .96rem + .2vw, 1.08rem);
-  --step-1: clamp(1.15rem, 1.08rem + .35vw, 1.35rem);
-  --step-2: clamp(1.9rem, 1.5rem + 2vw, 2.9rem);
-  --step-3: clamp(2.6rem, 1.8rem + 4vw, 5rem);
-  --step-4: clamp(3.2rem, 2rem + 6vw, 7.5rem);
+  /* Fixed type scale.
+     Body copy 12px DM Sans, headings 18px Cormorant Garamond,
+     the home hero title 24px. */
+  --text: 12px;
+  --text-title: 18px;
+  --text-hero: 24px;
+
+  /* Legacy aliases, kept so inline styles resolve to the scale above. */
+  --step--1: var(--text);
+  --step-0: var(--text);
+  --step-1: var(--text);
+  --step-2: var(--text-title);
+  --step-3: var(--text-title);
+  --step-4: var(--text-title);
 
   /* Layout */
   --page-width: 1660px;
@@ -53,7 +60,7 @@ body {
   background: var(--cream);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: var(--step-0);
+  font-size: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -68,6 +75,7 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-display);
+  font-size: var(--text-title);
   font-weight: 500;
   line-height: .95;
   letter-spacing: -.035em;
@@ -111,18 +119,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .eyebrow {
   margin: 0;
   color: var(--champagne);
-  font-size: .67rem;
+  font-size: var(--text);
   font-weight: 600;
   letter-spacing: .19em;
   line-height: 1.5;
   text-transform: uppercase;
 }
 
-.lead { max-width: 40ch; font-size: var(--step-1); line-height: 1.55; }
+.lead { max-width: 40ch; font-size: var(--text); line-height: 1.55; }
 
-.prose { max-width: 68ch; display: grid; gap: 1.5rem; font-size: var(--step-1); line-height: 1.7; }
-.prose h2 { margin-top: 1.5rem; font-size: var(--step-2); }
-.prose h3 { margin-top: 1rem; font-size: var(--step-1); font-family: var(--font-sans); font-weight: 700; letter-spacing: 0; }
+.prose { max-width: 68ch; display: grid; gap: 1.5rem; font-size: var(--text); line-height: 1.7; }
+.prose h2 { margin-top: 1.5rem; font-size: var(--text-title); }
+.prose h3 { margin-top: 1rem; font-size: var(--text-title); }
 .prose a { border-bottom: 1px solid var(--champagne); }
 
 .rule {
@@ -181,7 +189,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .nav-link {
   position: relative;
-  font-size: clamp(.78rem, .9vw, .95rem);
+  font-size: var(--text);
   font-weight: 600;
   letter-spacing: .15em;
   text-transform: uppercase;
@@ -223,7 +231,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: 1rem 0;
   border-bottom: 1px solid var(--champagne);
   color: var(--cream);
-  font-size: .85rem;
+  font-size: var(--text);
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -288,13 +296,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__title {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   max-width: 18ch;
-  font-size: var(--step-4);
-  line-height: .86;
+  font-size: var(--text-hero);
+  line-height: 1.05;
   letter-spacing: -.06em;
   text-transform: uppercase;
 }
 
-.hero__tagline { margin-top: 1.75rem; max-width: 32ch; font-size: var(--step-1); }
+.hero__tagline { margin-top: 1.75rem; max-width: 42ch; font-size: var(--text); }
 
 /* --- Links & buttons ---------------------------------------------------- */
 .line-link {
@@ -304,7 +312,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: fit-content;
   padding-bottom: .4rem;
   border-bottom: 1px solid currentColor;
-  font-size: .68rem;
+  font-size: var(--text);
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -332,7 +340,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   min-height: 2.9rem;
   padding: .85rem 1.1rem;
   border: 1px solid var(--champagne);
-  font-size: .68rem;
+  font-size: var(--text);
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -410,7 +418,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .world-card:hover > img { transform: scale(1.05); }
 .world-card .eyebrow { color: var(--champagne-soft); }
-.world-card__title { margin-top: .9rem; font-size: clamp(2rem, 3vw, 2.8rem); }
+.world-card__title { margin-top: .9rem; font-size: var(--text-title); }
 .world-card__text { margin-top: .75rem; max-width: 32ch; }
 .world-card .line-link { align-self: flex-end; margin-top: 2rem; color: var(--cream); }
 
@@ -425,7 +433,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .journal-card__media { aspect-ratio: 5 / 4; overflow: hidden; background: var(--navy-deep); }
 .journal-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
 .journal-card:hover .journal-card__media img { transform: scale(1.05); }
-.journal-card__title { margin-top: 1rem; font-size: clamp(1.7rem, 2.4vw, 2.3rem); }
+.journal-card__title { margin-top: 1rem; font-size: var(--text-title); }
 .journal-card__excerpt { margin-top: .85rem; }
 .journal-card .line-link { margin-top: auto; padding-top: 1.5rem; }
 
@@ -436,9 +444,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding-top: 1.25rem;
   border-top: 1px solid var(--champagne);
 }
-.season__index { margin-top: 1.25rem; font-size: var(--step--1); color: var(--warm); }
+.season__index { margin-top: 1.25rem; font-size: var(--text); color: var(--warm); }
 .season__media { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; background: var(--cream-deep); }
-.season__title { margin-top: .9rem; font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
+.season__title { margin-top: .9rem; font-size: var(--text-title); }
 .season__text { margin-top: .85rem; }
 .season .line-link { margin-top: auto; padding-top: 1.5rem; }
 
@@ -454,7 +462,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .place-list {
   margin-top: 1.75rem;
-  font-size: var(--step--1);
+  font-size: var(--text);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -475,13 +483,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 45rem) {
   .facts > div { grid-template-columns: 14rem 1fr; align-items: baseline; }
 }
-.facts dt { font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--champagne); }
+.facts dt { font-size: var(--text); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--champagne); }
 .facts dd { margin: 0; }
 
 /* --- FAQ ---------------------------------------------------------------- */
 .faq { display: grid; gap: 0; margin-top: 2.5rem; border-top: 1px solid color-mix(in srgb, var(--champagne) 50%, transparent); }
 .faq__item { border-bottom: 1px solid color-mix(in srgb, var(--champagne) 50%, transparent); padding-block: 1.6rem; }
-.faq__q { font-size: var(--step-1); font-family: var(--font-sans); font-weight: 600; letter-spacing: -.01em; line-height: 1.4; }
+.faq__q { font-size: var(--text-title); line-height: 1.4; }
 .faq__a { margin-top: .75rem; max-width: 70ch; }
 
 /* --- Contact ------------------------------------------------------------ */
@@ -515,7 +523,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: block;
   margin-bottom: .55rem;
   color: var(--champagne);
-  font-size: .7rem;
+  font-size: var(--text);
   font-weight: 600;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -534,7 +542,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .control:focus { outline: none; border-color: var(--champagne); }
 textarea.control { min-height: 8rem; resize: vertical; }
 
-.form-status { margin-top: 1.25rem; min-height: 1.5rem; font-size: var(--step--1); }
+.form-status { margin-top: 1.25rem; min-height: 1.5rem; font-size: var(--text); }
 .form-status[data-state="error"] { color: #9c3a2d; }
 
 .contact-details a { display: block; width: fit-content; padding-bottom: .25rem; border-bottom: 1px solid var(--champagne); }
@@ -542,7 +550,7 @@ textarea.control { min-height: 8rem; resize: vertical; }
 /* --- Footer ------------------------------------------------------------- */
 .site-footer { padding-block: clamp(3rem, 7vw, 5rem); background: var(--navy); color: var(--cream); }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3rem; }
-.footer-nav { display: grid; gap: .6rem; font-size: var(--step--1); }
+.footer-nav { display: grid; gap: .6rem; font-size: var(--text); }
 .footer-nav a:hover { color: var(--champagne-soft); }
 .footer-bottom {
   display: flex;
@@ -552,22 +560,22 @@ textarea.control { min-height: 8rem; resize: vertical; }
   margin-top: 3.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--champagne);
-  font-size: .72rem;
+  font-size: var(--text);
   letter-spacing: .1em;
 }
 
 /* --- Breadcrumb --------------------------------------------------------- */
-.breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; font-size: var(--step--1); color: var(--warm); }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; font-size: var(--text); color: var(--warm); }
 .breadcrumb a { border-bottom: 1px solid transparent; }
 .breadcrumb a:hover { border-color: var(--champagne); }
 
 /* --- Article ------------------------------------------------------------ */
 .article-header { max-width: 50ch; }
-.article-header h1 { margin-top: 1.25rem; font-size: var(--step-3); }
-.article-meta { margin-top: 1.25rem; font-size: var(--step--1); color: var(--warm); }
+.article-header h1 { margin-top: 1.25rem; font-size: var(--text-title); }
+.article-meta { margin-top: 1.25rem; font-size: var(--text); color: var(--warm); }
 .article-figure { margin: clamp(2.5rem, 5vw, 4rem) 0; }
 .article-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--cream-deep); }
-.article-figure figcaption { margin-top: .75rem; font-size: var(--step--1); color: var(--warm); }
+.article-figure figcaption { margin-top: .75rem; font-size: var(--text); color: var(--warm); }
 
 /* --- Motion ------------------------------------------------------------- */
 /* Gated behind .js so that, without JavaScript, nothing is ever hidden. */

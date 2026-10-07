@@ -269,7 +269,7 @@ def site_footer() -> str:
      style="height:4rem;width:auto" loading="lazy">
 <p class="eyebrow" style="margin-top:1.75rem">Realty · Watches · Events · Lifestyle</p>
 <p class="eyebrow">{esc(" · ".join(["Nice", "Monaco", "Worldwide"]))}</p>
-<p style="margin-top:1.5rem;max-width:34ch;font-size:var(--step--1)">{esc(SITE['tagline'])}</p>
+<p style="margin-top:1.5rem">{esc(SITE['tagline'])}</p>
 </div>
 <nav class="footer-nav" aria-label="Footer">
 <p class="eyebrow" style="margin-bottom:.5rem">Navigate</p>
@@ -323,7 +323,7 @@ def faq_section(dark: bool = False) -> str:
     return f"""<section class="section {tone}" aria-labelledby="faq-title">
 <div class="shell shell--narrow">
 <p class="eyebrow reveal">Frequently asked</p>
-<h2 id="faq-title" class="reveal" style="margin-top:1rem;font-size:var(--step-2);max-width:20ch">
+<h2 id="faq-title" class="reveal" style="margin-top:1rem">
 Questions about TORRE Society</h2>
 <div class="faq reveal">{items}</div>
 </div>
@@ -420,7 +420,7 @@ def build_home() -> None:
 <p class="eyebrow reveal">The Society</p>
 <div class="reveal">
 <div class="rule" style="margin-bottom:2.5rem"></div>
-<h2 id="intro-title" class="display display--caps" style="font-size:var(--step-3);max-width:16ch">
+<h2 id="intro-title" class="display display--caps">
 A private network of opportunities</h2>
 <div class="prose" style="margin-top:3rem">
 <p>{esc(BOILERPLATE)}</p>
@@ -437,7 +437,7 @@ one network of people worth meeting.</p>
 <div class="shell">
 <div class="reveal" style="margin-bottom:3.5rem">
 <p class="eyebrow">The four worlds</p>
-<h2 id="worlds-title" class="display display--caps" style="margin-top:1.25rem;font-size:var(--step-3)">Our world</h2>
+<h2 id="worlds-title" class="display display--caps" style="margin-top:1.25rem">Our world</h2>
 </div>
 <div class="card-grid card-grid--worlds">{worlds}</div>
 </div>
@@ -448,7 +448,7 @@ one network of people worth meeting.</p>
 <div class="reveal">
 <p class="eyebrow">The Society</p>
 <div class="rule" style="margin-top:1.75rem"></div>
-<h2 id="society-title" class="display display--caps" style="margin-top:1.75rem;font-size:var(--step-3);max-width:12ch">
+<h2 id="society-title" class="display display--caps" style="margin-top:1.75rem">
 More than a network.</h2>
 <div class="prose" style="margin-top:2.5rem">
 <p>TORRE Society is built around relationships. The right introduction can create the
@@ -472,7 +472,7 @@ people, ideas, places and opportunities through a discreet and personal approach
 <div class="media-panel__content">
 <div class="reveal" style="max-width:48rem">
 <p class="eyebrow">The Riviera</p>
-<h2 id="riviera-title" class="display display--caps" style="margin-top:1.5rem;font-size:var(--step-4);line-height:.84">
+<h2 id="riviera-title" class="display display--caps" style="margin-top:1.5rem">
 The French Riviera</h2>
 <p class="place-list">Nice · Monaco · Saint-Jean-Cap-Ferrat · Cannes · Antibes</p>
 <p class="lead" style="margin-top:1.75rem">The Riviera is where TORRE Society begins:
@@ -486,7 +486,7 @@ a place of movement, conversation and enduring connections.</p>
 <div class="reveal">
 <p class="eyebrow">Worldwide</p>
 <div class="rule" style="margin-top:1.75rem"></div>
-<h2 id="worldwide-title" class="display display--caps" style="margin-top:1.75rem;font-size:var(--step-3);max-width:14ch">
+<h2 id="worldwide-title" class="display display--caps" style="margin-top:1.75rem">
 From the Riviera, worldwide.</h2>
 <p class="place-list">Monaco · Geneva · Dubai · Paris · Milan · Worldwide</p>
 <p class="lead" style="margin-top:1.75rem">A network shaped by people worth meeting,
@@ -503,7 +503,7 @@ trusted introductions and places that matter — wherever the conversation leads
 <div class="shell">
 <div class="reveal" style="max-width:52rem">
 <p class="eyebrow">By private introduction</p>
-<h2 id="seasons-title" class="display" style="margin-top:1.75rem;font-size:var(--step-3)">
+<h2 id="seasons-title" class="display" style="margin-top:1.75rem">
 Some opportunities are better introduced privately</h2>
 <p class="lead" style="margin-top:2rem">Four moments in the year, each with its own rhythm,
 setting and circle. TORRE Society opens the right door, quietly.</p>
@@ -517,7 +517,7 @@ setting and circle. TORRE Society opens the right door, quietly.</p>
 <div class="reveal" style="max-width:52rem">
 <p class="eyebrow">The Journal</p>
 <div class="rule" style="margin-top:1.75rem"></div>
-<h2 id="journal-title" class="display" style="margin-top:1.75rem;font-size:var(--step-3)">
+<h2 id="journal-title" class="display" style="margin-top:1.75rem">
 Notes on places, objects and the art of arriving well.</h2>
 </div>
 <div class="card-grid card-grid--journal" style="margin-top:4rem">{latest}</div>
@@ -539,7 +539,7 @@ def contact_cta_section() -> str:
     return f"""<section class="section section--navy" aria-labelledby="connect-title">
 <div class="shell shell--narrow reveal">
 <p class="eyebrow">Private introductions</p>
-<h2 id="connect-title" class="display display--caps" style="margin-top:1.75rem;font-size:var(--step-3)">
+<h2 id="connect-title" class="display display--caps" style="margin-top:1.75rem">
 Let's connect.</h2>
 <p class="lead" style="margin-top:2rem">For a private introduction, partnership or selected
 opportunity, get in touch with {esc(SITE['founder'])}.</p>
@@ -596,7 +596,7 @@ def build_worlds() -> None:
 <div class="hero__content">
 {breadcrumbs(trail)}
 <p class="eyebrow" style="margin-top:1.5rem">{w['index']} — {esc(w['label'])}</p>
-<h1 class="display" style="margin-top:1rem;font-size:var(--step-3)">{esc(w['h1'])}</h1>
+<h1 class="display" style="margin-top:1rem">{esc(w['h1'])}</h1>
 <p class="lead" style="margin-top:1.5rem">{esc(w['short'])}</p>
 </div>
 </section>
@@ -604,7 +604,7 @@ def build_worlds() -> None:
 <section class="section section--cream">
 <div class="shell shell--narrow">
 <div class="prose reveal">
-<p class="lead" style="font-size:var(--step-2);font-family:var(--font-display);line-height:1.15">{esc(w['intro'])}</p>
+<p class="lead">{esc(w['intro'])}</p>
 {sections}
 </div>
 {cta_row()}
@@ -614,7 +614,7 @@ def build_worlds() -> None:
 <section class="section section--navy">
 <div class="shell">
 <p class="eyebrow reveal">Continue</p>
-<h2 class="display reveal" style="margin-top:1rem;font-size:var(--step-2)">The other worlds</h2>
+<h2 class="display reveal" style="margin-top:1rem">The other worlds</h2>
 <div class="card-grid card-grid--worlds" style="margin-top:3rem">{others}</div>
 </div>
 </section>
@@ -659,7 +659,7 @@ def build_society() -> None:
 <div class="shell shell--narrow">
 {breadcrumbs(trail)}
 <p class="eyebrow" style="margin-top:2rem">The Society</p>
-<h1 class="display display--caps" style="margin-top:1.25rem;font-size:var(--step-3);max-width:14ch">
+<h1 class="display display--caps" style="margin-top:1.25rem">
 More than a network.</h1>
 <div class="prose reveal" style="margin-top:3rem">
 <p>{esc(BOILERPLATE)}</p>
@@ -688,7 +688,7 @@ connections in Geneva, Dubai, Paris, Milan and further.</p>
 <div class="media-panel__content">
 <div class="reveal" style="max-width:44rem">
 <p class="eyebrow">Values</p>
-<h2 class="display" style="margin-top:1.25rem;font-size:var(--step-3)">
+<h2 class="display" style="margin-top:1.25rem">
 Discretion · Trust · Access · Connections</h2>
 </div>
 </div>
@@ -734,7 +734,7 @@ def build_journal() -> None:
 <div class="shell">
 {breadcrumbs(trail)}
 <p class="eyebrow" style="margin-top:2rem">The Journal</p>
-<h1 class="display" style="margin-top:1.25rem;font-size:var(--step-3);max-width:20ch">
+<h1 class="display" style="margin-top:1.25rem">
 Notes on places, objects and the art of arriving well.</h1>
 <div class="card-grid card-grid--journal" style="margin-top:4rem">{cards}</div>
 </div>
@@ -835,13 +835,13 @@ def build_contact() -> None:
 
 <div class="reveal">
 <p class="eyebrow">Private introductions</p>
-<h1 class="display display--caps" style="margin-top:1.25rem;font-size:var(--step-3)">Let's connect.</h1>
+<h1 class="display display--caps" style="margin-top:1.25rem">Let's connect.</h1>
 <p class="lead" style="margin-top:2rem">For a private introduction, partnership or selected
 opportunity, get in touch with {esc(SITE['founder'])}. Every message is read and answered
 personally.</p>
 {cta_row()}
 <div style="margin-top:3.5rem">
-<p style="font-size:var(--step-1);font-weight:600">{esc(SITE['founder'])}</p>
+<p style="font-weight:600">{esc(SITE['founder'])}</p>
 <p style="color:var(--warm)">{esc(SITE['founder_role'])}, {esc(SITE['name'])}</p>
 <p class="eyebrow" style="margin-top:1.75rem">Nice · Monaco · Worldwide</p>
 <div class="contact-details" style="margin-top:1.75rem;display:grid;gap:1.25rem">
@@ -900,7 +900,7 @@ personally.</p>
 <section class="section section--cream">
 <div class="shell shell--narrow" style="min-height:40vh">
 <p class="eyebrow">Thank you</p>
-<h1 class="display" style="margin-top:1.25rem;font-size:var(--step-3)">Your request has been sent.</h1>
+<h1 class="display" style="margin-top:1.25rem">Your request has been sent.</h1>
 <p class="lead" style="margin-top:2rem">{esc(SITE['founder'])} will come back to you personally,
 usually within one working day. For anything urgent, WhatsApp is fastest.</p>
 {cta_row()}
@@ -928,7 +928,7 @@ def build_legal() -> None:
 <section class="section section--cream">
 <div class="shell shell--narrow">
 {breadcrumbs(trail)}
-<h1 class="display" style="margin-top:2rem;font-size:var(--step-3)">{esc(page['title'])}</h1>
+<h1 class="display" style="margin-top:2rem">{esc(page['title'])}</h1>
 <p class="article-meta">Last updated {SITE['updated']}</p>
 <div class="prose" style="margin-top:3rem">{body}</div>
 </div>
@@ -949,7 +949,7 @@ def build_404() -> None:
 <section class="section section--cream">
 <div class="shell shell--narrow" style="min-height:45vh">
 <p class="eyebrow">404</p>
-<h1 class="display" style="margin-top:1.25rem;font-size:var(--step-3)">This page does not exist.</h1>
+<h1 class="display" style="margin-top:1.25rem">This page does not exist.</h1>
 <p class="lead" style="margin-top:2rem">The door you tried is not one of ours. Start again from
 the beginning, or write to us directly.</p>
 <div class="button-row">
