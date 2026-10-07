@@ -266,7 +266,7 @@ def site_footer() -> str:
 <div class="footer-top">
 <div>
 <img src="{IMG}/logo.png" alt="{esc(SITE['name'])} logo" width="485" height="160"
-     style="height:4rem;width:auto" loading="lazy">
+     style="height:50px;width:auto" loading="lazy">
 <p class="eyebrow" style="margin-top:1.75rem">Realty · Watches · Events · Lifestyle</p>
 <p class="eyebrow">{esc(" · ".join(["Nice", "Monaco", "Worldwide"]))}</p>
 <p style="margin-top:1.5rem">{esc(SITE['tagline'])}</p>
