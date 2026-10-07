@@ -44,12 +44,16 @@
   var hero = document.querySelector("[data-hero-video]");
 
   if (hero) {
-    var wideEnough = window.matchMedia("(min-width: 48rem)").matches;
     var motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var conn = navigator.connection;
     var saveData = !!(conn && conn.saveData);
 
-    if (wideEnough && motionOk && !saveData) {
+    // Mobile plays too, but only over a connection that can afford 2 MB.
+    // effectiveType is unavailable on Safari, which reports nothing: in that
+    // case we trust the viewport, where a phone on wifi is the common case.
+    var slowLink = !!(conn && /^(slow-)?2g$/.test(conn.effectiveType || ""));
+
+    if (motionOk && !saveData && !slowLink) {
       window.addEventListener("load", function () {
         var video = document.createElement("video");
         video.className = "hero__video";

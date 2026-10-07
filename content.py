@@ -30,7 +30,14 @@ SITE = {
     "instagram": "",          # e.g. "https://www.instagram.com/torresociety"
     "linkedin": "",
     "founding_year": 2024,
-    "updated": "2026-10-07",
+    "updated": "2026-10-08",
+
+    # Audience measurement. Leave provider empty to ship no tracking at all.
+    #   "cloudflare" -> free, cookieless. Paste the token from
+    #                   Cloudflare dashboard > Web Analytics > your site.
+    #   "plausible"  -> paid, cookieless. No token needed, the domain is used.
+    # Both are cookie-free, so no consent banner is required in the EU.
+    "analytics": {"provider": "", "token": ""},
 }
 
 # --- One-line summary reused by AI answer engines and social cards ---------

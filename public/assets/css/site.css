@@ -24,8 +24,8 @@
      Body copy 12px DM Sans, headings 18px Cormorant Garamond,
      the home hero title 24px. */
   --text: 14px;
-  --text-title: 21px;   /* 14 x 1.5 */
-  --text-hero: 28px;    /* home hero only */
+  --text-title: 24px;   /* 14 x 1.7 */
+  --text-hero: 30px;    /* home hero only */
 
   /* Legacy aliases, kept so inline styles resolve to the scale above. */
   --step--1: var(--text);

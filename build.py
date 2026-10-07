@@ -64,6 +64,28 @@ def image_version(name: str) -> str:
     return _IMAGE_VERSIONS[name]
 
 
+def analytics_tag() -> str:
+    """Audience measurement, only if one is configured.
+
+    Both supported providers are cookieless and store no personal data, so the
+    site stays free of a consent banner.
+    """
+    cfg = SITE.get("analytics") or {}
+    provider = (cfg.get("provider") or "").strip().lower()
+
+    if provider == "cloudflare" and cfg.get("token"):
+        token = json.dumps({"token": cfg["token"]})
+        return ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+                f"data-cf-beacon='{token}'></script>")
+
+    if provider == "plausible":
+        domain = SITE["url"].split("//", 1)[-1]
+        return (f'<script defer data-domain="{esc(domain)}" '
+                'src="https://plausible.io/js/script.js"></script>')
+
+    return "<!-- no audience measurement configured -->"
+
+
 def esc(value: str) -> str:
     return html.escape(str(value), quote=True)
 
@@ -241,6 +263,7 @@ def head(*, title: str, description: str, path: str, image: str = "hero-monaco-d
 <script>document.documentElement.classList.add("js");</script>
 
 {jsonld(structured)}
+{analytics_tag()}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
