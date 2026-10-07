@@ -355,7 +355,7 @@ def build_home() -> None:
          sizes='(min-width:52rem) 50vw, 94vw')}
 <div class="world-card__body">
 <p class="eyebrow">{w['index']} — {esc(w['label'])}</p>
-<h3 class="world-card__title">{esc(w['title'])}</h3>
+<h3 class="world-card__title visually-hidden">{esc(w['title'])}</h3>
 <p class="world-card__text">{esc(w['short'])}</p>
 <a class="line-link" href="/{w['slug']}/">Explore {esc(w['title'])}</a>
 </div>
@@ -575,7 +575,7 @@ def build_worlds() -> None:
             f'{picture(o["card_image"], o["card_alt"], width=1000, height=1000, sizes="(min-width:52rem) 50vw, 94vw")}'
             f'<div class="world-card__body">'
             f'<p class="eyebrow">{o["index"]} — {esc(o["label"])}</p>'
-            f'<h3 class="world-card__title">{esc(o["title"])}</h3>'
+            f'<h3 class="world-card__title visually-hidden">{esc(o["title"])}</h3>'
             f'<p class="world-card__text">{esc(o["short"])}</p>'
             f'<a class="line-link" href="/{o["slug"]}/">Explore</a></div></article>'
             for o in WORLDS if o["slug"] != w["slug"]
