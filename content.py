@@ -54,8 +54,8 @@ NAV = [
 WORLDS = [
     {
         "slug": "realty",
-        "card_image": "world-realty.jpg",
-        "card_alt": "TORRE Realty emblem: a line drawing of a modern villa.",
+        "card_image": "realty-villa.jpg",
+        "card_alt": "Contemporary two-storey villa in warm light at dusk, seen across its lawn.",
         "index": "01",
         "label": "Private residences",
         "title": "Realty",
@@ -90,8 +90,8 @@ WORLDS = [
     },
     {
         "slug": "watches",
-        "card_image": "world-watches.jpg",
-        "card_alt": "TORRE Watches emblem: scattered watch numerals around the words « Great Things Take Alignment ».",
+        "card_image": "watches-chronograph.jpg",
+        "card_alt": "A chronograph on the wrist of a hand skimming golden water at sunset.",
         "index": "02",
         "label": "Fine timepieces",
         "title": "Watches",
@@ -126,8 +126,8 @@ WORLDS = [
     },
     {
         "slug": "events",
-        "card_image": "world-events.jpg",
-        "card_alt": "TORRE Events emblem: a champagne bottle, casino chips, a helicopter and a Formula 1 car.",
+        "card_image": "events-fireworks.jpg",
+        "card_alt": "Fireworks above guests gathered on garden steps overlooking a lake at night.",
         "index": "03",
         "label": "Gatherings",
         "title": "Events",
@@ -161,8 +161,8 @@ WORLDS = [
     },
     {
         "slug": "lifestyle",
-        "card_image": "world-lifestyle.jpg",
-        "card_alt": "TORRE Lifestyle emblem: the words « La Dolce Vita » brushed by hand.",
+        "card_image": "lifestyle-dolce-vita.jpg",
+        "card_alt": "A hand holding a newspaper reading La Dolce Vita above a calm sea.",
         "index": "04",
         "label": "Places worth knowing",
         "title": "Lifestyle",

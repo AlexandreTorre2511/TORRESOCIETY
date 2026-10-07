@@ -444,7 +444,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .world-card .eyebrow { color: var(--champagne); }
 /* The emblem already carries the world's name, so the heading is hidden from
    sight but kept in the document for search engines and screen readers. */
-.world-card__title { font-size: var(--text-title); }
+.world-card__title { margin-top: .55rem; font-size: var(--text-title); }
 .world-card__text { margin-top: .9rem; max-width: 34ch; color: var(--warm); }
 .world-card .line-link { align-self: flex-start; margin-top: auto; padding-top: 1.75rem; color: var(--navy); }
 
