@@ -83,6 +83,10 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
+/* A page's own title outranks its section headings. Without this an article
+   and its seven subheadings all read at the same weight. */
+h1 { font-size: var(--text-hero); }
+
 p { margin: 0; text-wrap: pretty; }
 
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -622,7 +626,7 @@ textarea.control { min-height: 8rem; resize: vertical; }
 
 /* --- Article ------------------------------------------------------------ */
 .article-header { max-width: 50ch; }
-.article-header h1 { margin-top: 1.25rem; font-size: var(--text-title); }
+.article-header h1 { margin-top: 1.25rem; }
 .article-meta { margin-top: 1.25rem; font-size: var(--text); color: var(--warm); }
 .article-figure { margin: clamp(2.5rem, 5vw, 4rem) 0; }
 .article-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--cream-deep); }

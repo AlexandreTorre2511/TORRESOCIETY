@@ -795,7 +795,13 @@ Notes on places, objects and the art of arriving well.</h1>
 def build_article(a: dict, next_a: dict, other_a: dict) -> None:
     path = f"/journal/{a['slug']}/"
     trail = [("Home", "/"), ("Journal", "/journal/"), (a["title"], path)]
-    body = "".join(f"<p>{esc(p)}</p>" for p in a["body"])
+    # A body entry beginning with "## " becomes a subheading; longer pieces
+    # need them to stay readable, and they give search engines an outline.
+    body = "".join(
+        f'<h2>{esc(block[3:].strip())}</h2>' if block.startswith("## ")
+        else f"<p>{esc(block)}</p>"
+        for block in a["body"]
+    )
     related = journal_card(next_a) + journal_card(other_a)
     structured = [organization_node(), person_node(), website_node(),
                   breadcrumb_node(trail), {
