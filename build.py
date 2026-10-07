@@ -513,7 +513,7 @@ trusted introductions and places that matter — wherever the conversation leads
 <div class="reveal">
 {picture('worldwide-first-class.jpg', 'A First Class cabin seat with champagne and olives served before departure.',
          cls='split__media split__media--inset', width=942, height=1174,
-         sizes='(min-width:60rem) 33vw, 75vw')}
+         sizes='(min-width:60rem) 52vw, 85vw')}
 </div>
 </div>
 </section>
