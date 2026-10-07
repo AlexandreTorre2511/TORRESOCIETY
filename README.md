@@ -22,6 +22,36 @@ torre-society/
     └── assets/{css,js,img}
 ```
 
+## Langues
+
+Le site est bilingue. L'anglais est servi à la racine, le français sous `/fr/`.
+
+| | |
+|---|---|
+| `content.py` | contenu anglais |
+| `content_fr.py` | contenu français, mêmes clés |
+| `build.py` | ne contient **aucun texte visible** |
+
+Les deux modules exposent les mêmes noms. `build.py` construit une passe par
+langue ; ajouter une troisième langue revient à écrire un `content_xx.py` et à
+l'ajouter à la liste `LOCALES` dans `main()`.
+
+Les 101 textes d'interface vivent dans le dictionnaire `UI` de chaque module.
+Si une clé manque d'un côté, la génération échoue — c'est voulu.
+
+Les adresses, le téléphone et les coordonnées ne sont définis qu'une fois, dans
+`content.py` ; `content_fr.py` les reprend et ne surcharge que ce qui change.
+
+## Vérifier avant de publier
+
+```bash
+python3 build.py && python3 scripts/audit.py
+```
+
+L'audit contrôle les liens morts, les textes alternatifs manquants, les images
+sans empreinte de cache, le JSON-LD, le nombre de `h1`, et les gabarits non
+interprétés.
+
 ## Modifier le site
 
 Deux façons, au choix :

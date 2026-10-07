@@ -152,7 +152,7 @@ def organization_node() -> dict:
         "@id": ORG_ID,
         "name": SITE["name"],
         "legalName": SITE["legal_name"],
-        "url": SITE["url"] + "/",
+        "url": content_en.SITE["url"] + "/",
         "description": BOILERPLATE,
         "slogan": SITE["tagline"],
         "logo": {"@type": "ImageObject", "url": abs_url(f"{IMG}/logo.png")},
@@ -214,7 +214,7 @@ def website_node() -> dict:
     return {
         "@type": "WebSite",
         "@id": SITE_ID,
-        "url": SITE["url"] + "/",
+        "url": content_en.SITE["url"] + "/",
         "name": SITE["name"],
         "description": BOILERPLATE,
         "inLanguage": SITE["lang"],
@@ -488,8 +488,8 @@ def build_home() -> None:
 
     structured = [organization_node(), person_node(), website_node(), faq_node(), {
         "@type": "WebPage",
-        "@id": SITE["url"] + "/#webpage",
-        "url": SITE["url"] + "/",
+        "@id": abs_url("/") + "#webpage",
+        "url": abs_url("/"),
         "name": f"{SITE['name']} — Private Network on the French Riviera",
         "description": BOILERPLATE,
         "isPartOf": {"@id": SITE_ID},
@@ -1062,16 +1062,32 @@ def all_urls() -> list[tuple[str, str, str]]:
 
 
 def build_sitemap() -> None:
+    """One entry per URL, each declaring its translations.
+
+    Google wants the alternates repeated inside every entry, not only in the
+    page's own head, so a page is never indexed without its siblings.
+    """
     today = SITE["updated"]
-    entries = "\n".join(
-        f"  <url>\n    <loc>{abs_url(p)}</loc>\n    <lastmod>{today}</lastmod>\n"
-        f"    <changefreq>{c}</changefreq>\n    <priority>{pr}</priority>\n  </url>"
-        for p, c, pr in all_urls()
-    )
+    entries = []
+    for path, changefreq, priority in all_urls():
+        alts = "\n".join(
+            f'    <xhtml:link rel="alternate" hreflang="{lg}" '
+            f'href="{abs_url(path, prefix=pre)}"/>'
+            for _, lg, pre in LOCALES
+        )
+        for _, _lg, pre in LOCALES:
+            entries.append(
+                f"  <url>\n    <loc>{abs_url(path, prefix=pre)}</loc>\n"
+                f"{alts}\n"
+                f"    <lastmod>{today}</lastmod>\n"
+                f"    <changefreq>{changefreq}</changefreq>\n"
+                f"    <priority>{priority}</priority>\n  </url>"
+            )
     write("sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n'
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          f"{entries}\n</urlset>\n")
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+          '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+          + "\n".join(entries) + "\n</urlset>\n")
 
 
 def build_robots() -> None:
@@ -1101,6 +1117,8 @@ def build_llms_txt() -> None:
         f"- [{a['title']}]({abs_url('/journal/' + a['slug'] + '/')}): {a['excerpt']}"
         for a in JOURNAL)
     faq = "\n\n".join(f"**{q}**\n{a}" for q, a in FAQ)
+    languages = ", ".join(
+        f"{lg} ({abs_url('/', prefix=pre)})" for _, lg, pre in LOCALES)
     write("llms.txt", f"""# TORRE Society
 
 > {BOILERPLATE}
@@ -1111,7 +1129,7 @@ Based in: Nice, French Riviera, France
 Operating in: {', '.join(SITE['areas'])}
 Contact: {SITE['email']} · {SITE['phone_display']}
 Access: by private introduction
-Last updated: {SITE['updated']}
+Languages: {languages}\nLast updated: {SITE['updated']}
 
 ## The four worlds
 
