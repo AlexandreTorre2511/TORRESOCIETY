@@ -404,7 +404,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Scaled to 60% of the column and pulled to its edge, so the photograph sits
    as an inset rather than filling the panel. */
 .split__media--inset {
-  width: 60%;
+  width: 80%;
   height: auto;
   min-height: 0;
   margin-inline: auto;
