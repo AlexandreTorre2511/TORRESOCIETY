@@ -9,6 +9,7 @@ No dependencies beyond the Python standard library.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import shutil
@@ -21,6 +22,9 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "public"
 IMG = "/assets/img"
 
+CSS_VERSION = ""
+JS_VERSION = ""
+
 ICON_MENU = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
              'stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>')
 ICON_WHATSAPP = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 '
@@ -30,6 +34,18 @@ ICON_WHATSAPP = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true
                  '2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/>'
                  '<path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2'
                  ' 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>')
+
+
+def asset_version(relative_path: str) -> str:
+    """Short content hash appended to CSS/JS URLs.
+
+    The assets are served with `immutable, max-age=1 year`, so without a
+    versioned URL a returning visitor would keep a stale stylesheet for a year
+    after a redeploy. The hash changes whenever the file changes, which is
+    exactly when the cache must be bypassed.
+    """
+    data = (OUT / relative_path.lstrip("/")).read_bytes()
+    return hashlib.md5(data).hexdigest()[:8]
 
 
 def esc(value: str) -> str:
@@ -205,7 +221,7 @@ def head(*, title: str, description: str, path: str, image: str = "hero-monaco.j
       media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={CSS_VERSION}">
 <script>document.documentElement.classList.add("js");</script>
 
 {jsonld(structured)}
@@ -273,7 +289,7 @@ def site_footer() -> str:
 </div>
 </div>
 </footer>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v={JS_VERSION}" defer></script>
 </body>
 </html>
 """
@@ -404,7 +420,7 @@ def build_home() -> None:
 <p class="eyebrow reveal">The Society</p>
 <div class="reveal">
 <div class="rule" style="margin-bottom:2.5rem"></div>
-<h2 id="intro-title" class="display" style="font-size:var(--step-3);max-width:16ch">
+<h2 id="intro-title" class="display display--caps" style="font-size:var(--step-3);max-width:16ch">
 A private network of opportunities</h2>
 <div class="prose" style="margin-top:3rem">
 <p>{esc(BOILERPLATE)}</p>
@@ -421,7 +437,7 @@ one network of people worth meeting.</p>
 <div class="shell">
 <div class="reveal" style="margin-bottom:3.5rem">
 <p class="eyebrow">The four worlds</p>
-<h2 id="worlds-title" class="display" style="margin-top:1.25rem;font-size:var(--step-3)">Our world</h2>
+<h2 id="worlds-title" class="display display--caps" style="margin-top:1.25rem;font-size:var(--step-3)">Our world</h2>
 </div>
 <div class="card-grid card-grid--worlds">{worlds}</div>
 </div>
@@ -432,7 +448,7 @@ one network of people worth meeting.</p>
 <div class="reveal">
 <p class="eyebrow">The Society</p>
 <div class="rule" style="margin-top:1.75rem"></div>
-<h2 id="society-title" class="display" style="margin-top:1.75rem;font-size:var(--step-3);max-width:12ch">
+<h2 id="society-title" class="display display--caps" style="margin-top:1.75rem;font-size:var(--step-3);max-width:12ch">
 More than a network.</h2>
 <div class="prose" style="margin-top:2.5rem">
 <p>TORRE Society is built around relationships. The right introduction can create the
@@ -456,7 +472,7 @@ people, ideas, places and opportunities through a discreet and personal approach
 <div class="media-panel__content">
 <div class="reveal" style="max-width:48rem">
 <p class="eyebrow">The Riviera</p>
-<h2 id="riviera-title" class="display" style="margin-top:1.5rem;font-size:var(--step-4);line-height:.84">
+<h2 id="riviera-title" class="display display--caps" style="margin-top:1.5rem;font-size:var(--step-4);line-height:.84">
 The French Riviera</h2>
 <p class="place-list">Nice · Monaco · Saint-Jean-Cap-Ferrat · Cannes · Antibes</p>
 <p class="lead" style="margin-top:1.75rem">The Riviera is where TORRE Society begins:
@@ -465,12 +481,12 @@ a place of movement, conversation and enduring connections.</p>
 </div>
 </section>
 
-<section class="section section--navy" aria-labelledby="worldwide-title" id="worldwide">
+<section class="section section--cream" aria-labelledby="worldwide-title" id="worldwide">
 <div class="shell split split--wide">
 <div class="reveal">
 <p class="eyebrow">Worldwide</p>
 <div class="rule" style="margin-top:1.75rem"></div>
-<h2 id="worldwide-title" class="display" style="margin-top:1.75rem;font-size:var(--step-3);max-width:14ch">
+<h2 id="worldwide-title" class="display display--caps" style="margin-top:1.75rem;font-size:var(--step-3);max-width:14ch">
 From the Riviera, worldwide.</h2>
 <p class="place-list">Monaco · Geneva · Dubai · Paris · Milan · Worldwide</p>
 <p class="lead" style="margin-top:1.75rem">A network shaped by people worth meeting,
@@ -523,7 +539,7 @@ def contact_cta_section() -> str:
     return f"""<section class="section section--navy" aria-labelledby="connect-title">
 <div class="shell shell--narrow reveal">
 <p class="eyebrow">Private introductions</p>
-<h2 id="connect-title" class="display" style="margin-top:1.75rem;font-size:var(--step-3)">
+<h2 id="connect-title" class="display display--caps" style="margin-top:1.75rem;font-size:var(--step-3)">
 Let's connect.</h2>
 <p class="lead" style="margin-top:2rem">For a private introduction, partnership or selected
 opportunity, get in touch with {esc(SITE['founder'])}.</p>
@@ -538,7 +554,7 @@ def journal_card(article: dict) -> str:
 <div class="journal-card__media">{picture(article['image'], article['alt'], width=1000, height=800,
                                            sizes='(min-width:60rem) 33vw, 90vw')}</div>
 <p class="eyebrow" style="margin-top:1.25rem">{esc(article['category'])}</p>
-<h3 class="journal-card__title">{esc(article['title'])}</h3>
+<h3 class="journal-card__title display--caps">{esc(article['title'])}</h3>
 <p class="journal-card__excerpt">{esc(article['excerpt'])}</p>
 <span class="line-link">Read entry</span>
 </a>
@@ -643,7 +659,7 @@ def build_society() -> None:
 <div class="shell shell--narrow">
 {breadcrumbs(trail)}
 <p class="eyebrow" style="margin-top:2rem">The Society</p>
-<h1 class="display" style="margin-top:1.25rem;font-size:var(--step-3);max-width:14ch">
+<h1 class="display display--caps" style="margin-top:1.25rem;font-size:var(--step-3);max-width:14ch">
 More than a network.</h1>
 <div class="prose reveal" style="margin-top:3rem">
 <p>{esc(BOILERPLATE)}</p>
@@ -766,7 +782,7 @@ def build_article(a: dict, next_a: dict, other_a: dict) -> None:
 {breadcrumbs(trail)}
 <header class="article-header" style="margin-top:2rem">
 <p class="eyebrow">{esc(a['category'])}</p>
-<h1 class="display">{esc(a['title'])}</h1>
+<h1 class="display display--caps">{esc(a['title'])}</h1>
 <p class="article-meta">
 <time datetime="{a['date']}">{pretty_date}</time> · {esc(SITE['founder'])}</p>
 </header>
@@ -819,7 +835,7 @@ def build_contact() -> None:
 
 <div class="reveal">
 <p class="eyebrow">Private introductions</p>
-<h1 class="display" style="margin-top:1.25rem;font-size:var(--step-3)">Let's connect.</h1>
+<h1 class="display display--caps" style="margin-top:1.25rem;font-size:var(--step-3)">Let's connect.</h1>
 <p class="lead" style="margin-top:2rem">For a private introduction, partnership or selected
 opportunity, get in touch with {esc(SITE['founder'])}. Every message is read and answered
 personally.</p>
@@ -1101,7 +1117,12 @@ def main() -> None:
                 continue
             shutil.rmtree(child) if child.is_dir() else child.unlink()
 
+    global CSS_VERSION, JS_VERSION
+    CSS_VERSION = asset_version("assets/css/site.css")
+    JS_VERSION = asset_version("assets/js/site.js")
+
     print("Building TORRE Society →", OUT)
+    print(f"  assets: css?v={CSS_VERSION} js?v={JS_VERSION}")
     build_home()
     build_worlds()
     build_society()

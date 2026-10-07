@@ -106,11 +106,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* --- Typography helpers ------------------------------------------------- */
 .display { font-family: var(--font-display); }
+.display--caps { text-transform: uppercase; }
 
 .eyebrow {
   margin: 0;
   color: var(--champagne);
-  font-size: .7rem;
+  font-size: .67rem;
   font-weight: 600;
   letter-spacing: .19em;
   line-height: 1.5;
@@ -274,12 +275,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: clamp(4rem, 12vw, 8rem) var(--gutter) clamp(3rem, 7vw, 5rem);
 }
 
+.hero__content :is(h1, h2, p, a),
+.media-panel__content :is(h1, h2, p),
+.world-card :is(h3, p, a) {
+  text-shadow: 0 2px 14px rgba(16,37,63,.72), 0 1px 3px rgba(16,37,63,.9);
+}
+
 .hero__title {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   max-width: 18ch;
   font-size: var(--step-4);
   line-height: .86;
   letter-spacing: -.06em;
+  text-transform: uppercase;
 }
 
 .hero__tagline { margin-top: 1.75rem; max-width: 32ch; font-size: var(--step-1); }
@@ -307,7 +315,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transform: translate(2px, 2px);
   transition: transform .2s var(--ease);
 }
-.line-link:hover::after { transform: translate(5px, 5px); }
+.line-link:hover { transform: translateY(-1px); }
+.line-link:hover::after { transform: translate(2px, 4px); }
 
 .button-row { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
 
@@ -317,7 +326,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   justify-content: center;
   gap: .65rem;
   min-height: 2.9rem;
-  padding: .85rem 1.6rem;
+  padding: .85rem 1.1rem;
   border: 1px solid var(--champagne);
   font-size: .68rem;
   font-weight: 700;
@@ -359,7 +368,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Journal: two columns. */
 .card-grid--journal { gap: 2.5rem; }
-@media (min-width: 55rem) { .card-grid--journal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 55rem) {
+  .card-grid--journal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3rem; }
+  .card-grid--journal > :nth-child(even) { margin-top: 4rem; }
+}
 
 /* --- World / service card ----------------------------------------------- */
 .world-card {
@@ -373,7 +385,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   overflow: hidden;
   isolation: isolate;
   border: 1px solid rgba(169, 120, 69, .55);
-  color: var(--cream);
+  background: linear-gradient(145deg, rgba(216,195,165,.18), rgba(23,21,19,.78));
+  color: #d8c3a5;
 }
 .world-card > img {
   position: absolute;
@@ -395,7 +408,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .world-card .eyebrow { color: var(--champagne-soft); }
 .world-card__title { margin-top: .9rem; font-size: clamp(2rem, 3vw, 2.8rem); }
 .world-card__text { margin-top: .75rem; max-width: 32ch; }
-.world-card .line-link { align-self: flex-start; margin-top: 2rem; color: var(--champagne-soft); }
+.world-card .line-link { align-self: flex-end; margin-top: 2rem; color: var(--cream); }
 
 /* --- Journal card ------------------------------------------------------- */
 .journal-card {
@@ -482,10 +495,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--cream);
 }
 .contact-card .control {
-  border-bottom-color: color-mix(in srgb, var(--cream) 35%, transparent);
+  border-bottom-color: var(--champagne);
   color: var(--cream);
 }
-.contact-card .control:focus { border-bottom-color: var(--champagne); }
+.contact-card .control:focus { border-bottom-color: var(--cream); }
 .contact-card .form-status { color: color-mix(in srgb, var(--cream) 72%, transparent); }
 
 .field-grid { display: grid; gap: 1.5rem 2rem; }
