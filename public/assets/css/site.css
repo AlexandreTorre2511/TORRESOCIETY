@@ -379,6 +379,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .button--primary { background: var(--champagne); color: var(--navy); }
 .button--ghost { background: rgba(16, 37, 63, .42); color: var(--cream); }
 .button--ghost:hover { background: var(--champagne); color: var(--navy); }
+
+/* In the hero both buttons sit on the photograph, so they share the WhatsApp
+   treatment: cream lettering on a translucent ground, champagne with navy
+   lettering on hover. Elsewhere the primary button keeps its filled style. */
+.hero__content .button--primary { background: rgba(16, 37, 63, .42); color: var(--cream); }
+.hero__content .button--primary:hover { background: var(--champagne); color: var(--navy); }
 .button svg { width: 1.05rem; height: 1.05rem; }
 
 /* --- Editorial grids ---------------------------------------------------- */
