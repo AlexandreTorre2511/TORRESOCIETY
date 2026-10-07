@@ -24,7 +24,12 @@
     toggle.addEventListener("click", function () {
       var open = panel.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      // Labels come from the markup so the button speaks the page's language.
+      toggle.setAttribute(
+        "aria-label",
+        open ? toggle.dataset.labelClose || "Close menu"
+             : toggle.dataset.labelOpen || "Open menu"
+      );
     });
 
     panel.addEventListener("click", function (event) {

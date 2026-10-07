@@ -16,7 +16,41 @@ import shutil
 from datetime import date
 from pathlib import Path
 
-from content import BOILERPLATE, FAQ, JOURNAL, LEGAL_PAGES, NAV, SEASONS, SITE, WORLDS
+import content as content_en
+
+# The active locale's data. set_locale() rebinds these before each pass, so
+# every function below keeps reading plain module-level names.
+BOILERPLATE = FAQ = JOURNAL = LEGAL_PAGES = NAV = SEASONS = SITE = UI = WORLDS = None
+LANG = "en"
+PREFIX = ""          # "" for English, "/fr" for French
+LOCALES: list = []   # filled in main()
+FORM_NAME = "contact"
+CURRENT_PATH = "/"   # set by head(), read by the language switcher
+
+
+def set_locale(module, lang: str, prefix: str) -> None:
+    """Point the builder at one language's content."""
+    global BOILERPLATE, FAQ, JOURNAL, LEGAL_PAGES, NAV, SEASONS, SITE, UI, WORLDS
+    global LANG, PREFIX
+    BOILERPLATE = module.BOILERPLATE
+    FAQ = module.FAQ
+    JOURNAL = module.JOURNAL
+    LEGAL_PAGES = module.LEGAL_PAGES
+    NAV = module.NAV
+    SEASONS = module.SEASONS
+    SITE = module.SITE
+    UI = module.UI
+    WORLDS = module.WORLDS
+    LANG, PREFIX = lang, prefix
+    global FORM_NAME
+    # Netlify groups submissions by form name; one per language keeps the
+    # English and French enquiries in separate lists.
+    FORM_NAME = "contact" if lang == "en" else f"contact-{lang}"
+
+
+def u(path: str) -> str:
+    """An internal link, prefixed with the active locale."""
+    return PREFIX + path
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "public"
@@ -95,17 +129,20 @@ def whatsapp_url() -> str:
     return f"https://wa.me/{SITE['whatsapp']}?text={quote(SITE['whatsapp_message'])}"
 
 
-def abs_url(path: str) -> str:
-    return SITE["url"].rstrip("/") + path
+def abs_url(path: str, *, prefix: str | None = None) -> str:
+    pre = PREFIX if prefix is None else prefix
+    return SITE["url"].rstrip("/") + pre + path
 
 
 # --------------------------------------------------------------------------
 # Structured data
 # --------------------------------------------------------------------------
 
-ORG_ID = SITE["url"] + "/#organization"
-SITE_ID = SITE["url"] + "/#website"
-PERSON_ID = SITE["url"] + "/#alexandre-torre"
+# One organisation, one person, one site — the same entities whatever the
+# language, so these identifiers are fixed rather than per-locale.
+ORG_ID = content_en.SITE["url"] + "/#organization"
+SITE_ID = content_en.SITE["url"] + "/#website"
+PERSON_ID = content_en.SITE["url"] + "/#alexandre-torre"
 
 
 def organization_node() -> dict:
@@ -218,17 +255,29 @@ def jsonld(nodes: list[dict]) -> str:
 
 def head(*, title: str, description: str, path: str, image: str = "hero-monaco-dusk.jpg",
          structured: list[dict], page_type: str = "website") -> str:
+    global CURRENT_PATH
+    CURRENT_PATH = path
     canonical = abs_url(path)
     og_image = abs_url(f"{IMG}/{image}")
+    # Every page declares all of its language versions, plus x-default on the
+    # English one, so search engines serve the right language per visitor.
+    alternates = "\n".join(
+        f'<link rel="alternate" hreflang="{lg}" href="{abs_url(path, prefix=pre)}">'
+        for _, lg, pre in LOCALES
+    )
+    if LOCALES:
+        alternates += (f'\n<link rel="alternate" hreflang="x-default" '
+                       f'href="{abs_url(path, prefix=LOCALES[0][2])}">')
     full_title = f"{title} | {SITE['name']}" if title != SITE["name"] else title
     return f"""<!doctype html>
-<html lang="{SITE['lang']}">
+<html lang="{LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canonical}">
+{alternates}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="{esc(SITE['founder'])}">
 
@@ -266,8 +315,20 @@ def head(*, title: str, description: str, path: str, image: str = "hero-monaco-d
 {analytics_tag()}
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">{UI["skip"]}</a>
 """
+
+
+def language_switcher() -> str:
+    """Links to this same page in the other languages."""
+    others = [(lg, pre) for _, lg, pre in LOCALES if lg != LANG]
+    if not others:
+        return ""
+    links = "".join(
+        f'<a href="{pre + CURRENT_PATH}" hreflang="{lg}" lang="{lg}">{lg.upper()}</a>'
+        for lg, pre in others
+    )
+    return f'<p class="lang-switch" aria-label="{esc(UI["lang_label"])}">{links}</p>'
 
 
 def site_header(current: str, solid: bool = False) -> str:
@@ -275,16 +336,19 @@ def site_header(current: str, solid: bool = False) -> str:
     items = []
     for label, url in NAV:
         aria = ' aria-current="page"' if url == current else ""
-        items.append(f'<li><a class="nav-link" href="{url}"{aria}>{esc(label)}</a></li>')
+        items.append(f'<li><a class="nav-link" href="{u(url)}"{aria}>{esc(label)}</a></li>')
     links = "".join(items)
     return f"""<header class="{classes}" data-header>
-<nav class="site-nav" aria-label="Main">
-<a href="/" aria-label="{esc(SITE['name'])} — home">
+<nav class="site-nav" aria-label="{esc(UI['nav_main'])}">
+<a href="{u('/')}" aria-label="{esc(SITE['name'])}">
 <img class="brand-logo" src="{IMG}/logo.png?v={image_version('logo.png')}" alt="{esc(SITE['name'])} logo" width="485" height="160">
 </a>
 <ul class="nav-links">{links}</ul>
+{language_switcher()}
 <button class="menu-button" type="button" data-menu-toggle
-        aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">{ICON_MENU}</button>
+        aria-expanded="false" aria-controls="mobile-menu"
+        aria-label="{esc(UI['menu_open'])}"
+        data-label-open="{esc(UI['menu_open'])}" data-label-close="{esc(UI['menu_close'])}">{ICON_MENU}</button>
 </nav>
 <div class="mobile-panel" id="mobile-menu" data-menu-panel>
 <ul>{links}</ul>
@@ -295,7 +359,7 @@ def site_header(current: str, solid: bool = False) -> str:
 
 def site_footer() -> str:
     year = date.today().year
-    primary = "".join(f'<a href="{url}">{esc(label)}</a>' for label, url in NAV)
+    primary = "".join(f'<a href="{u(url)}">{esc(label)}</a>' for label, url in NAV)
     social = ""
     if SITE["instagram"]:
         social = (f'<a href="{SITE["instagram"]}" rel="me noopener" target="_blank">'
@@ -306,16 +370,16 @@ def site_footer() -> str:
 <div>
 <img src="{IMG}/logo.png?v={image_version('logo.png')}" alt="{esc(SITE['name'])} logo" width="485" height="160"
      style="height:50px;width:auto" loading="lazy">
-<p class="eyebrow" style="margin-top:1.75rem">Realty · Watches · Events · Lifestyle</p>
-<p class="eyebrow">{esc(" · ".join(["Nice", "Monaco", "Worldwide"]))}</p>
+<p class="eyebrow" style="margin-top:1.75rem">{esc(UI["categories"])}</p>
+<p class="eyebrow">{esc(UI["locations"])}</p>
 <p style="margin-top:1.5rem">{esc(SITE['tagline'])}</p>
 </div>
-<nav class="footer-nav" aria-label="Footer">
-<p class="eyebrow" style="margin-bottom:.5rem">Navigate</p>
+<nav class="footer-nav" aria-label="{esc(UI['nav_footer'])}">
+<p class="eyebrow" style="margin-bottom:.5rem">{esc(UI["footer_navigate"])}</p>
 {primary}
 </nav>
 <div class="footer-nav">
-<p class="eyebrow" style="margin-bottom:.5rem">Contact</p>
+<p class="eyebrow" style="margin-bottom:.5rem">{esc(UI["footer_contact"])}</p>
 <a href="mailto:{SITE['email']}">{esc(SITE['email'])}</a>
 <a href="tel:{SITE['phone_e164']}">{esc(SITE['phone_display'])}</a>
 <a href="{whatsapp_url()}" rel="noopener" target="_blank">WhatsApp</a>
@@ -324,7 +388,7 @@ def site_footer() -> str:
 </div>
 <div class="footer-bottom">
 <p>© {year} {esc(SITE['name'])}</p>
-<p><a href="/privacy/">Privacy Policy</a> · <a href="/legal/">Legal Notice</a></p>
+<p><a href="{u('/privacy/')}">{esc(UI["privacy"])}</a> · <a href="{u('/legal/')}">{esc(UI["legal"])}</a></p>
 </div>
 </div>
 </footer>
@@ -337,9 +401,9 @@ def site_footer() -> str:
 def cta_row(variant: str = "light") -> str:
     ghost = "button--ghost"
     return f"""<div class="button-row">
-<a class="button button--primary" href="/contact/">Request an introduction</a>
+<a class="button button--primary" href="{u('/contact/')}">{esc(UI["cta_primary"])}</a>
 <a class="button {ghost}" href="{whatsapp_url()}" rel="noopener" target="_blank"
-   aria-label="Contact {esc(SITE['name'])} on WhatsApp">{ICON_WHATSAPP}<span>WhatsApp</span></a>
+   aria-label="{esc(UI["whatsapp_aria"].format(name=SITE["name"]))}">{ICON_WHATSAPP}<span>{esc(UI["cta_whatsapp"])}</span></a>
 </div>"""
 
 
@@ -349,7 +413,7 @@ def breadcrumbs(trail: list[tuple[str, str]]) -> str:
         last = i == len(trail) - 1
         parts.append(f'<span aria-current="page">{esc(name)}</span>' if last
                      else f'<a href="{url}">{esc(name)}</a><span aria-hidden="true">/</span>')
-    return f'<nav class="breadcrumb" aria-label="Breadcrumb">{"".join(parts)}</nav>'
+    return f'<nav class="breadcrumb" aria-label="{esc(UI["breadcrumb"])}">{"".join(parts)}</nav>'
 
 
 def faq_section(dark: bool = False) -> str:
@@ -361,9 +425,9 @@ def faq_section(dark: bool = False) -> str:
     tone = "section--navy" if dark else "section--cream"
     return f"""<section class="section {tone}" aria-labelledby="faq-title">
 <div class="shell shell--narrow">
-<p class="eyebrow reveal">Frequently asked</p>
+<p class="eyebrow reveal">{esc(UI["label_faq"])}</p>
 <h2 id="faq-title" class="reveal" style="margin-top:1rem">
-Questions about TORRE Society</h2>
+{esc(UI["faq_title"])}</h2>
 <div class="faq reveal">{items}</div>
 </div>
 </section>"""
@@ -378,7 +442,7 @@ def picture(name: str, alt: str, *, cls: str = "", width: int = 1600, height: in
 
 
 def write(path: str, markup: str) -> None:
-    target = OUT / path.lstrip("/")
+    target = OUT / (PREFIX + "/" + path.lstrip("/")).lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(markup, encoding="utf-8")
     print(f"  · {path}")
@@ -396,7 +460,7 @@ def build_home() -> None:
 <p class="eyebrow">{w['index']} — {esc(w['label'])}</p>
 <h3 class="world-card__title">{esc(w['title'])}</h3>
 <p class="world-card__text">{esc(w['short'])}</p>
-<a class="line-link" href="/{w['slug']}/">Explore {esc(w['title'])}</a>
+<a class="line-link" href="{u("/" + w['slug'] + "/")}">{esc(UI["explore_one"].format(title=w["title"]))}</a>
 </div>
 </article>""" for w in WORLDS)
 
@@ -407,7 +471,7 @@ def build_home() -> None:
 <p class="eyebrow" style="margin-top:.5rem">{esc(s['label'])}</p>
 <h3 class="season__title">{esc(s['title'])}</h3>
 <p class="season__text">{esc(s['copy'])}</p>
-<a class="line-link" href="/contact/">Private introduction</a>
+<a class="line-link" href="{u('/contact/')}">{esc(UI["season_cta"])}</a>
 </article>""" for s in SEASONS)
 
     latest = "".join(journal_card(a) for a in JOURNAL[:3])
@@ -448,27 +512,24 @@ def build_home() -> None:
 {picture('hero-monaco-dusk.jpg', 'Monaco and the Mediterranean coastline seen from above at dusk.',
          cls='hero__media', width=1400, height=677, eager=True)}
 <div class="hero__content">
-<p class="eyebrow">Realty · Watches · Events · Lifestyle</p>
+<p class="eyebrow">{esc(UI["categories"])}</p>
 <h1 class="hero__title display">TORRE Society</h1>
 <p class="hero__tagline">{esc(SITE['tagline'])}</p>
-<a class="line-link" href="#introduction" style="margin-top:2.5rem">Discover TORRE</a>
+<a class="line-link" href="#introduction" style="margin-top:2.5rem">{esc(UI["hero_cta"])}</a>
 {cta_row()}
 </div>
 </section>
 
 <section class="section section--cream" id="introduction" aria-labelledby="intro-title">
 <div class="shell shell--narrow split">
-<p class="eyebrow reveal">The Society</p>
+<p class="eyebrow reveal">{esc(UI["label_society"])}</p>
 <div class="reveal">
 <div class="rule" style="margin-bottom:2.5rem"></div>
-<h2 id="intro-title" class="display display--caps">
-A private network of opportunities</h2>
+<h2 id="intro-title" class="display display--caps">{esc(UI["intro_title"])}</h2>
 <div class="prose" style="margin-top:3rem">
-<p>TORRE Society connects people, places and opportunities across four carefully
-selected universes.</p>
-<p class="text-champagne">Realty. Watches. Events. Lifestyle.</p>
-<p class="text-warm">Based on the French Riviera, with connections extending to
-Monaco and worldwide.</p>
+<p>{esc(UI["intro_p1"])}</p>
+<p class="text-champagne">{esc(UI["intro_p2"])}</p>
+<p class="text-warm">{esc(UI["intro_p3"])}</p>
 </div>
 </div>
 </div>
@@ -477,8 +538,8 @@ Monaco and worldwide.</p>
 <section class="section section--navy" aria-labelledby="worlds-title" id="worlds">
 <div class="shell">
 <div class="reveal" style="margin-bottom:3.5rem">
-<p class="eyebrow">The four worlds</p>
-<h2 id="worlds-title" class="display display--caps" style="margin-top:1.25rem">Our world</h2>
+<p class="eyebrow">{esc(UI["label_worlds"])}</p>
+<h2 id="worlds-title" class="display display--caps" style="margin-top:1.25rem">{esc(UI["worlds_title"])}</h2>
 </div>
 <div class="card-grid card-grid--worlds">{worlds}</div>
 </div>
@@ -487,18 +548,15 @@ Monaco and worldwide.</p>
 <section class="section section--cream" aria-labelledby="society-title">
 <div class="shell split split--media">
 <div class="reveal">
-<p class="eyebrow">The Society</p>
+<p class="eyebrow">{esc(UI["label_society"])}</p>
 <div class="rule" style="margin-top:1.75rem"></div>
-<h2 id="society-title" class="display display--caps" style="margin-top:1.75rem">
-More than a network.</h2>
+<h2 id="society-title" class="display display--caps" style="margin-top:1.75rem">{esc(UI["society_title"])}</h2>
 <div class="prose" style="margin-top:2.5rem">
-<p>TORRE Society is built around relationships. The right introduction can create the
-right opportunity.</p>
-<p>From the French Riviera to international destinations, TORRE Society brings together
-people, ideas, places and opportunities through a discreet and personal approach.</p>
+<p>{esc(UI["society_p1"])}</p>
+<p>{esc(UI["society_p2"])}</p>
 </div>
-<p class="eyebrow" style="margin-top:3rem">Discretion · Trust · Access · Connections</p>
-<a class="line-link" href="/society/" style="margin-top:2rem">About the Society</a>
+<p class="eyebrow" style="margin-top:3rem">{esc(UI["values"])}</p>
+<a class="line-link" href="{u('/society/')}" style="margin-top:2rem">{esc(UI["about_link"])}</a>
 </div>
 <div class="reveal">
 {picture('society-captain-watch.jpg', 'A prestige watch on the wrist of a captain at the helm of a boat.',
@@ -512,12 +570,10 @@ people, ideas, places and opportunities through a discreet and personal approach
          cls='cover-image', width=1800, height=1012)}
 <div class="media-panel__content">
 <div class="reveal" style="max-width:48rem">
-<p class="eyebrow">The Riviera</p>
-<h2 id="riviera-title" class="display display--caps" style="margin-top:1.5rem">
-The French Riviera</h2>
-<p class="place-list">Nice · Monaco · Saint-Jean-Cap-Ferrat · Cannes · Antibes</p>
-<p class="lead" style="margin-top:1.75rem">The Riviera is where TORRE Society begins:
-a place of movement, conversation and enduring connections.</p>
+<p class="eyebrow">{esc(UI["label_riviera"])}</p>
+<h2 id="riviera-title" class="display display--caps" style="margin-top:1.5rem">{esc(UI["riviera_title"])}</h2>
+<p class="place-list">{esc(UI["riviera_places"])}</p>
+<p class="lead" style="margin-top:1.75rem">{esc(UI["riviera_copy"])}</p>
 </div>
 </div>
 </section>
@@ -525,13 +581,11 @@ a place of movement, conversation and enduring connections.</p>
 <section class="section section--cream" aria-labelledby="worldwide-title" id="worldwide">
 <div class="shell split split--wide">
 <div class="reveal">
-<p class="eyebrow">Worldwide</p>
+<p class="eyebrow">{esc(UI["label_worldwide"])}</p>
 <div class="rule" style="margin-top:1.75rem"></div>
-<h2 id="worldwide-title" class="display display--caps" style="margin-top:1.75rem">
-From the Riviera, worldwide.</h2>
-<p class="place-list">Monaco · Geneva · Dubai · Paris · Milan · Worldwide</p>
-<p class="lead" style="margin-top:1.75rem">A network shaped by people worth meeting,
-trusted introductions and places that matter — wherever the conversation leads.</p>
+<h2 id="worldwide-title" class="display display--caps" style="margin-top:1.75rem">{esc(UI["worldwide_title"])}</h2>
+<p class="place-list">{esc(UI["worldwide_places"])}</p>
+<p class="lead" style="margin-top:1.75rem">{esc(UI["worldwide_copy"])}</p>
 </div>
 <div class="reveal">
 {picture('worldwide-first-class.jpg', 'A First Class cabin seat with champagne and olives served before departure.',
@@ -544,11 +598,9 @@ trusted introductions and places that matter — wherever the conversation leads
 <section class="section section--cream" aria-labelledby="seasons-title" id="seasons">
 <div class="shell">
 <div class="reveal" style="max-width:52rem">
-<p class="eyebrow">By private introduction</p>
-<h2 id="seasons-title" class="display" style="margin-top:1.75rem">
-Some opportunities are better introduced privately</h2>
-<p class="lead" style="margin-top:2rem">Four moments in the year, each with its own rhythm,
-setting and circle. TORRE Society opens the right door, quietly.</p>
+<p class="eyebrow">{esc(UI["label_seasons"])}</p>
+<h2 id="seasons-title" class="display" style="margin-top:1.75rem">{esc(UI["seasons_title"])}</h2>
+<p class="lead" style="margin-top:2rem">{esc(UI["seasons_copy"])}</p>
 </div>
 <div class="card-grid card-grid--seasons" style="margin-top:4rem">{seasons}</div>
 </div>
@@ -557,13 +609,12 @@ setting and circle. TORRE Society opens the right door, quietly.</p>
 <section class="section section--navy" aria-labelledby="journal-title">
 <div class="shell">
 <div class="reveal" style="max-width:52rem">
-<p class="eyebrow">The Journal</p>
+<p class="eyebrow">{esc(UI["label_journal"])}</p>
 <div class="rule" style="margin-top:1.75rem"></div>
-<h2 id="journal-title" class="display" style="margin-top:1.75rem">
-Notes on places, objects and the art of arriving well.</h2>
+<h2 id="journal-title" class="display" style="margin-top:1.75rem">{esc(UI["journal_title"])}</h2>
 </div>
 <div class="card-grid card-grid--journal" style="margin-top:4rem">{latest}</div>
-<a class="line-link reveal" href="/journal/" style="margin-top:3rem">Read the Journal</a>
+<a class="line-link reveal" href="{u('/journal/')}" style="margin-top:3rem">{esc(UI["read_journal"])}</a>
 </div>
 </section>
 
@@ -580,11 +631,9 @@ Notes on places, objects and the art of arriving well.</h2>
 def contact_cta_section() -> str:
     return f"""<section class="section section--navy" aria-labelledby="connect-title">
 <div class="shell shell--narrow reveal">
-<p class="eyebrow">Private introductions</p>
-<h2 id="connect-title" class="display display--caps" style="margin-top:1.75rem">
-Let's connect.</h2>
-<p class="lead" style="margin-top:2rem">For a private introduction, partnership or selected
-opportunity, get in touch with {esc(SITE['founder'])}.</p>
+<p class="eyebrow">{esc(UI["label_connect"])}</p>
+<h2 id="connect-title" class="display display--caps" style="margin-top:1.75rem">{esc(UI["connect_title"])}</h2>
+<p class="lead" style="margin-top:2rem">{esc(UI["connect_copy"].format(name=SITE["founder"]))}</p>
 {cta_row()}
 </div>
 </section>"""
@@ -592,13 +641,13 @@ opportunity, get in touch with {esc(SITE['founder'])}.</p>
 
 def journal_card(article: dict) -> str:
     return f"""<article class="journal-card reveal">
-<a href="/journal/{article['slug']}/" style="display:flex;flex-direction:column;height:100%">
+<a href="{u("/journal/" + article['slug'] + "/")}" style="display:flex;flex-direction:column;height:100%">
 <div class="journal-card__media">{picture(article['image'], article['alt'], width=1000, height=800,
                                            sizes='(min-width:60rem) 33vw, 90vw')}</div>
 <p class="eyebrow" style="margin-top:1.25rem">{esc(article['category'])}</p>
 <h3 class="journal-card__title display--caps">{esc(article['title'])}</h3>
 <p class="journal-card__excerpt">{esc(article['excerpt'])}</p>
-<span class="line-link">Read entry</span>
+<span class="line-link">{esc(UI["read_entry"])}</span>
 </a>
 </article>"""
 
@@ -617,7 +666,7 @@ def build_worlds() -> None:
             f'<p class="eyebrow">{o["index"]} — {esc(o["label"])}</p>'
             f'<h3 class="world-card__title">{esc(o["title"])}</h3>'
             f'<p class="world-card__text">{esc(o["short"])}</p>'
-            f'<a class="line-link" href="/{o["slug"]}/">Explore</a></div></article>'
+            f'<a class="line-link" href="{u("/" + o["slug"] + "/")}">{esc(UI["explore"])}</a></div></article>'
             for o in WORLDS if o["slug"] != w["slug"]
         )
         structured = [organization_node(), website_node(), breadcrumb_node(trail), {
@@ -656,8 +705,8 @@ def build_worlds() -> None:
 
 <section class="section section--navy">
 <div class="shell">
-<p class="eyebrow reveal">Continue</p>
-<h2 class="display reveal" style="margin-top:1rem">The other worlds</h2>
+<p class="eyebrow reveal">{esc(UI["label_continue"])}</p>
+<h2 class="display reveal" style="margin-top:1rem">{esc(UI["other_worlds"])}</h2>
 <div class="card-grid card-grid--worlds" style="margin-top:3rem">{others}</div>
 </div>
 </section>
@@ -673,13 +722,13 @@ def build_society() -> None:
     path = "/society/"
     trail = [("Home", "/"), ("Society", path)]
     facts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in [
-        ("Organisation", SITE["name"]),
-        ("Principal", f"{SITE['founder']}, {SITE['founder_role']}"),
-        ("Headquarters", "Nice, French Riviera, France"),
-        ("Worlds", "Realty · Watches · Events · Lifestyle"),
-        ("Values", "Discretion · Trust · Access · Connections"),
-        ("Access", "By private introduction"),
-        ("Contact", SITE["email"]),
+        (UI["fact_organisation"], SITE["name"]),
+        (UI["fact_principal"], f"{SITE['founder']}, {SITE['founder_role']}"),
+        (UI["fact_headquarters"], UI["fact_hq_value"]),
+        (UI["fact_worlds"], UI["fact_worlds_value"]),
+        (UI["fact_values"], UI["values"]),
+        (UI["fact_access"], UI["fact_access_value"]),
+        (UI["fact_contact"], SITE["email"]),
     ])
     structured = [organization_node(), person_node(), website_node(),
                   breadcrumb_node(trail), faq_node(), {
@@ -692,33 +741,25 @@ def build_society() -> None:
         "about": {"@id": ORG_ID},
     }]
     markup = head(
-        title="About the Society — A Private Network",
-        description=("Who TORRE Society is: a private network founded by Alexandre Torre in "
-                     "Nice, French Riviera, built on discretion, trust, access and connections."),
+        title=UI["about_meta_title"],
+        description=UI["about_meta_description"],
         path=path, image="society-captain-watch.jpg", structured=structured)
     markup += site_header(path, solid=True)
     markup += f"""<main id="main">
 <section class="section section--cream">
 <div class="shell shell--narrow">
 {breadcrumbs(trail)}
-<p class="eyebrow" style="margin-top:2rem">The Society</p>
-<h1 class="display display--caps" style="margin-top:1.25rem">
-More than a network.</h1>
+<p class="eyebrow" style="margin-top:2rem">{esc(UI["label_society"])}</p>
+<h1 class="display display--caps" style="margin-top:1.25rem">{esc(UI["society_title"])}</h1>
 <div class="prose reveal" style="margin-top:3rem">
 <p>{esc(BOILERPLATE)}</p>
-<p>TORRE Society is built around relationships. The right introduction can create the right
-opportunity — and the wrong one costs time that cannot be recovered.</p>
-<h2>What we do</h2>
-<p>We connect people, ideas, places and opportunities through a discreet and personal
-approach. In practice that means four things: finding or placing a property, finding or
-placing a timepiece, shaping a private gathering, and pointing people toward the addresses
-and experiences worth their time.</p>
-<h2>How we work</h2>
-<p>Quietly. Nothing is advertised that should be introduced, and nothing is introduced
-without reason. Every enquiry is answered personally by {esc(SITE['founder'])}.</p>
-<h2>Where we are</h2>
-<p>Based in Nice on the French Riviera, with Monaco a short drive along the coast, and
-connections in Geneva, Dubai, Paris, Milan and further.</p>
+<p>{esc(UI["about_p_lead"])}</p>
+<h2>{esc(UI["about_h2_what"])}</h2>
+<p>{esc(UI["about_p_what"])}</p>
+<h2>{esc(UI["about_h2_how"])}</h2>
+<p>{esc(UI["about_p_how"].format(name=SITE["founder"]))}</p>
+<h2>{esc(UI["about_h2_where"])}</h2>
+<p>{esc(UI["about_p_where"])}</p>
 </div>
 <dl class="facts reveal">{facts}</dl>
 {cta_row()}
@@ -730,9 +771,8 @@ connections in Geneva, Dubai, Paris, Milan and further.</p>
          cls='cover-image', width=2400, height=1500)}
 <div class="media-panel__content">
 <div class="reveal" style="max-width:44rem">
-<p class="eyebrow">Values</p>
-<h2 class="display" style="margin-top:1.25rem">
-Discretion · Trust · Access · Connections</h2>
+<p class="eyebrow">{esc(UI["label_values"])}</p>
+<h2 class="display" style="margin-top:1.25rem">{esc(UI["values"])}</h2>
 </div>
 </div>
 </section>
@@ -767,18 +807,16 @@ def build_journal() -> None:
         ],
     }]
     markup = head(
-        title="The Journal — Riviera Notes",
-        description=("Notes from TORRE Society on places, objects and the art of arriving "
-                     "well — the Riviera, Monaco, watches, events and lifestyle."),
+        title=UI["journal_meta_title"],
+        description=UI["journal_meta_description"],
         path=path, image=JOURNAL[0]["image"], structured=structured)
     markup += site_header(path, solid=True)
     markup += f"""<main id="main">
 <section class="section section--cream">
 <div class="shell">
 {breadcrumbs(trail)}
-<p class="eyebrow" style="margin-top:2rem">The Journal</p>
-<h1 class="display" style="margin-top:1.25rem">
-Notes on places, objects and the art of arriving well.</h1>
+<p class="eyebrow" style="margin-top:2rem">{esc(UI["label_journal"])}</p>
+<h1 class="display" style="margin-top:1.25rem">{esc(UI["journal_title"])}</h1>
 <div class="card-grid card-grid--journal" style="margin-top:4rem">{cards}</div>
 </div>
 </section>
@@ -846,9 +884,9 @@ def build_article(a: dict, next_a: dict, other_a: dict) -> None:
 
 <section class="section section--navy">
 <div class="shell">
-<p class="eyebrow reveal">Continue reading</p>
+<p class="eyebrow reveal">{esc(UI["continue_reading"])}</p>
 <div class="card-grid card-grid--journal" style="margin-top:2.5rem">{related}</div>
-<a class="line-link reveal" href="/journal/" style="margin-top:3rem">All entries</a>
+<a class="line-link reveal" href="{u('/journal/')}" style="margin-top:3rem">{esc(UI["all_entries"])}</a>
 </div>
 </section>
 </main>
@@ -871,9 +909,9 @@ def build_contact() -> None:
         "about": {"@id": ORG_ID},
     }]
     markup = head(
-        title="Contact — Private Introductions",
-        description=(f"Contact {SITE['founder']}, Principal of TORRE Society, in Nice on the "
-                     f"French Riviera. Email {SITE['email']} or call {SITE['phone_display']}."),
+        title=UI["contact_meta_title"],
+        description=UI["contact_meta_description"].format(
+            name=SITE["founder"], email=SITE["email"], phone=SITE["phone_display"]),
         path=path, structured=structured)
     markup += site_header(path, solid=True)
     markup += f"""<main id="main">
@@ -883,16 +921,14 @@ def build_contact() -> None:
 <div class="contact-layout" style="margin-top:2.5rem">
 
 <div class="reveal">
-<p class="eyebrow">Private introductions</p>
-<h1 class="display display--caps" style="margin-top:1.25rem">Let's connect.</h1>
-<p class="lead" style="margin-top:2rem">For a private introduction, partnership or selected
-opportunity, get in touch with {esc(SITE['founder'])}. Every message is read and answered
-personally.</p>
+<p class="eyebrow">{esc(UI["label_connect"])}</p>
+<h1 class="display display--caps" style="margin-top:1.25rem">{esc(UI["connect_title"])}</h1>
+<p class="lead" style="margin-top:2rem">{esc(UI["contact_copy"].format(name=SITE["founder"]))}</p>
 {cta_row()}
 <div style="margin-top:3.5rem">
 <p style="font-weight:600">{esc(SITE['founder'])}</p>
 <p style="color:var(--warm)">{esc(SITE['founder_role'])}, {esc(SITE['name'])}</p>
-<p class="eyebrow" style="margin-top:1.75rem">Nice · Monaco · Worldwide</p>
+<p class="eyebrow" style="margin-top:1.75rem">{esc(UI["locations"])}</p>
 <div class="contact-details" style="margin-top:1.75rem;display:grid;gap:1.25rem">
 <a href="mailto:{SITE['email']}">{esc(SITE['email'])}</a>
 <a href="tel:{SITE['phone_e164']}">{esc(SITE['phone_display'])}</a>
@@ -902,31 +938,31 @@ personally.</p>
 </div>
 
 <div class="contact-card reveal">
-<p class="eyebrow" style="margin-bottom:2.25rem">Private access</p>
-<form name="contact" method="POST" action="/contact/success/"
+<p class="eyebrow" style="margin-bottom:2.25rem">{esc(UI["form_label"])}</p>
+<form name="{esc(FORM_NAME)}" method="POST" action="{u('/contact/success/')}"
       data-netlify="true" netlify-honeypot="company">
-<input type="hidden" name="form-name" value="contact">
-<p hidden><label>Leave this field empty: <input name="company"></label></p>
+<input type="hidden" name="form-name" value="{esc(FORM_NAME)}">
+<p hidden><label>{esc(UI["honeypot"])} <input name="company"></label></p>
 <div class="field-grid">
 <div class="field">
-<label for="name">Name</label>
+<label for="name">{esc(UI["field_name"])}</label>
 <input class="control" id="name" name="name" type="text" autocomplete="name" required>
 </div>
 <div class="field">
-<label for="email">Email</label>
+<label for="email">{esc(UI["field_email"])}</label>
 <input class="control" id="email" name="email" type="email" autocomplete="email" required>
 </div>
 <div class="field field--full">
-<label for="subject">Subject</label>
+<label for="subject">{esc(UI["field_subject"])}</label>
 <input class="control" id="subject" name="subject" type="text" required>
 </div>
 <div class="field field--full">
-<label for="message">Message</label>
+<label for="message">{esc(UI["field_message"])}</label>
 <textarea class="control" id="message" name="message" rows="5" required></textarea>
 </div>
 </div>
-<button class="button button--primary" type="submit" style="margin-top:2.5rem">Send request</button>
-<p class="form-status">We reply to every enquiry, usually within one working day.</p>
+<button class="button button--primary" type="submit" style="margin-top:2.5rem">{esc(UI["form_submit"])}</button>
+<p class="form-status">{esc(UI["form_note"])}</p>
 </form>
 </div>
 
@@ -940,7 +976,7 @@ personally.</p>
     write("contact/index.html", markup)
 
     # Form success page
-    ok = head(title="Message sent", description="Your request has been received.",
+    ok = head(title=UI["sent_title"], description=UI["sent_description"],
               path="/contact/success/", structured=[organization_node()])
     ok = ok.replace('<meta name="robots" content="index, follow',
                     '<meta name="robots" content="noindex, follow')
@@ -948,12 +984,11 @@ personally.</p>
     ok += f"""<main id="main">
 <section class="section section--cream">
 <div class="shell shell--narrow" style="min-height:40vh">
-<p class="eyebrow">Thank you</p>
-<h1 class="display" style="margin-top:1.25rem">Your request has been sent.</h1>
-<p class="lead" style="margin-top:2rem">{esc(SITE['founder'])} will come back to you personally,
-usually within one working day. For anything urgent, WhatsApp is fastest.</p>
+<p class="eyebrow">{esc(UI["sent_label"])}</p>
+<h1 class="display" style="margin-top:1.25rem">{esc(UI["sent_heading"])}</h1>
+<p class="lead" style="margin-top:2rem">{esc(UI["sent_copy"].format(name=SITE["founder"]))}</p>
 {cta_row()}
-<a class="line-link" href="/" style="margin-top:2.5rem">Back to home</a>
+<a class="line-link" href="{u('/')}" style="margin-top:2.5rem">{esc(UI["back_home"])}</a>
 </div>
 </section>
 </main>
@@ -978,7 +1013,7 @@ def build_legal() -> None:
 <div class="shell shell--narrow">
 {breadcrumbs(trail)}
 <h1 class="display" style="margin-top:2rem">{esc(page['title'])}</h1>
-<p class="article-meta">Last updated {SITE['updated']}</p>
+<p class="article-meta">{esc(UI["last_updated"].format(date=SITE["updated"]))}</p>
 <div class="prose" style="margin-top:3rem">{body}</div>
 </div>
 </section>
@@ -989,21 +1024,20 @@ def build_legal() -> None:
 
 
 def build_404() -> None:
-    markup = head(title="Page not found", description="This page does not exist.",
+    markup = head(title=UI["notfound_title"], description=UI["notfound_description"],
                   path="/404.html", structured=[organization_node()])
     markup = markup.replace('<meta name="robots" content="index, follow',
                             '<meta name="robots" content="noindex, follow')
     markup += site_header("", solid=True)
-    markup += """<main id="main">
+    markup += f"""<main id="main">
 <section class="section section--cream">
 <div class="shell shell--narrow" style="min-height:45vh">
 <p class="eyebrow">404</p>
-<h1 class="display" style="margin-top:1.25rem">This page does not exist.</h1>
-<p class="lead" style="margin-top:2rem">The door you tried is not one of ours. Start again from
-the beginning, or write to us directly.</p>
+<h1 class="display" style="margin-top:1.25rem">{esc(UI["notfound_heading"])}</h1>
+<p class="lead" style="margin-top:2rem">{esc(UI["notfound_copy"])}</p>
 <div class="button-row">
-<a class="button button--primary" href="/">Back to home</a>
-<a class="button button--ghost" href="/contact/">Contact</a>
+<a class="button button--primary" href="{u('/')}">{esc(UI["back_home"])}</a>
+<a class="button button--ghost" href="{u('/contact/')}">{esc(UI["footer_contact"])}</a>
 </div>
 </div>
 </section>
@@ -1170,15 +1204,30 @@ def main() -> None:
     CSS_VERSION = asset_version("assets/css/site.css")
     JS_VERSION = asset_version("assets/js/site.js")
 
+    global LOCALES
+    LOCALES = [(content_en, "en", "")]
+    try:
+        import content_fr
+        LOCALES.append((content_fr, "fr", "/fr"))
+    except ModuleNotFoundError:
+        pass
+
     print("Building TORRE Society →", OUT)
     print(f"  assets: css?v={CSS_VERSION} js?v={JS_VERSION}")
-    build_home()
-    build_worlds()
-    build_society()
-    build_journal()
-    build_contact()
-    build_legal()
-    build_404()
+
+    for module, lang, prefix in LOCALES:
+        set_locale(module, lang, prefix)
+        print(f"  [{lang}] {prefix or '/'}")
+        build_home()
+        build_worlds()
+        build_society()
+        build_journal()
+        build_contact()
+        build_legal()
+        build_404()
+
+    # Shared, locale-independent files live at the root.
+    set_locale(content_en, "en", "")
     build_sitemap()
     build_robots()
     build_llms_txt()

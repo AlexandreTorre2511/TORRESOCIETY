@@ -523,3 +523,172 @@ LEGAL_PAGES = [
         ],
     },
 ]
+
+
+# --- Interface strings -----------------------------------------------------
+# Every piece of visible text that is not editorial content. Mirrored key for
+# key in content_fr.py, so build.py never holds a language of its own.
+UI = {
+    # Chrome
+    "skip": "Skip to content",
+    "nav_main": "Main",
+    "nav_footer": "Footer",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "lang_label": "Language",
+    "footer_navigate": "Navigate",
+    "footer_contact": "Contact",
+    "privacy": "Privacy Policy",
+    "legal": "Legal Notice",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+
+    # Shared calls to action
+    "cta_primary": "Request an introduction",
+    "cta_whatsapp": "WhatsApp",
+    "whatsapp_aria": "Contact {name} on WhatsApp",
+
+    # Hero
+    "categories": "Realty · Watches · Events · Lifestyle",
+    "hero_cta": "Discover TORRE",
+
+    # Opening statement
+    "label_society": "The Society",
+    "intro_title": "A private network of opportunities",
+    "intro_p1": "TORRE Society connects people, places and opportunities across four "
+                "carefully selected universes.",
+    "intro_p2": "Realty. Watches. Events. Lifestyle.",
+    "intro_p3": "Based on the French Riviera, with connections extending to Monaco "
+                "and worldwide.",
+
+    # Four worlds
+    "label_worlds": "The four worlds",
+    "worlds_title": "Our world",
+    "explore": "Explore",
+    "explore_one": "Explore {title}",
+    "label_continue": "Continue",
+    "other_worlds": "The other worlds",
+
+    # Society panel
+    "society_title": "More than a network.",
+    "society_p1": "TORRE Society is built around relationships. The right introduction "
+                  "can create the right opportunity.",
+    "society_p2": "From the French Riviera to international destinations, TORRE Society "
+                  "brings together people, ideas, places and opportunities through a "
+                  "discreet and personal approach.",
+    "values": "Discretion · Trust · Access · Connections",
+    "about_link": "About the Society",
+
+    # Riviera banner
+    "label_riviera": "The Riviera",
+    "riviera_title": "The French Riviera",
+    "riviera_places": "Nice · Monaco · Saint-Jean-Cap-Ferrat · Cannes · Antibes",
+    "riviera_copy": "The Riviera is where TORRE Society begins: a place of movement, "
+                    "conversation and enduring connections.",
+
+    # Worldwide
+    "label_worldwide": "Worldwide",
+    "worldwide_title": "From the Riviera, worldwide.",
+    "worldwide_places": "Monaco · Geneva · Dubai · Paris · Milan · Worldwide",
+    "worldwide_copy": "A network shaped by people worth meeting, trusted introductions "
+                      "and places that matter — wherever the conversation leads.",
+
+    # Seasons
+    "label_seasons": "By private introduction",
+    "seasons_title": "Some opportunities are better introduced privately",
+    "seasons_copy": "Four moments in the year, each with its own rhythm, setting and "
+                    "circle. TORRE Society opens the right door, quietly.",
+    "season_cta": "Private introduction",
+
+    # Journal
+    "label_journal": "The Journal",
+    "journal_title": "Notes on places, objects and the art of arriving well.",
+    "read_entry": "Read entry",
+    "read_journal": "Read the Journal",
+    "continue_reading": "Continue reading",
+    "all_entries": "All entries",
+    "journal_meta_title": "The Journal — Riviera Notes",
+    "journal_meta_description": "Notes from TORRE Society on places, objects and the art "
+                                "of arriving well — the Riviera, Monaco, watches, events "
+                                "and lifestyle.",
+
+    # FAQ
+    "label_faq": "Frequently asked",
+    "faq_title": "Questions about TORRE Society",
+
+    # Contact
+    "label_connect": "Private introductions",
+    "connect_title": "Let's connect.",
+    "connect_copy": "For a private introduction, partnership or selected opportunity, "
+                    "get in touch with {name}.",
+    "contact_copy": "For a private introduction, partnership or selected opportunity, "
+                    "get in touch with {name}. Every message is read and answered "
+                    "personally.",
+    "contact_meta_title": "Contact — Private Introductions",
+    "contact_meta_description": "Contact {name}, Principal of TORRE Society, in Nice on "
+                                "the French Riviera. Email {email} or call {phone}.",
+    "form_label": "Private access",
+    "field_name": "Name",
+    "field_email": "Email",
+    "field_subject": "Subject",
+    "field_message": "Message",
+    "form_submit": "Send request",
+    "form_note": "We reply to every enquiry, usually within one working day.",
+    "honeypot": "Leave this field empty:",
+    "locations": "Nice · Monaco · Worldwide",
+
+    # Confirmation
+    "sent_title": "Message sent",
+    "sent_description": "Your request has been received.",
+    "sent_label": "Thank you",
+    "sent_heading": "Your request has been sent.",
+    "sent_copy": "{name} will come back to you personally, usually within one working "
+                 "day. For anything urgent, WhatsApp is fastest.",
+    "back_home": "Back to home",
+
+    # About page
+    "about_meta_title": "About the Society — A Private Network",
+    "about_meta_description": "Who TORRE Society is: a private network founded by "
+                              "Alexandre Torre in Nice, French Riviera, built on "
+                              "discretion, trust, access and connections.",
+    "about_h2_what": "What we do",
+    "about_p_what": "We connect people, ideas, places and opportunities through a "
+                    "discreet and personal approach. In practice that means four "
+                    "things: finding or placing a property, finding or placing a "
+                    "timepiece, shaping a private gathering, and pointing people "
+                    "toward the addresses and experiences worth their time.",
+    "about_h2_how": "How we work",
+    "about_p_how": "Quietly. Nothing is advertised that should be introduced, and "
+                   "nothing is introduced without reason. Every enquiry is answered "
+                   "personally by {name}.",
+    "about_h2_where": "Where we are",
+    "about_p_where": "Based in Nice on the French Riviera, with Monaco a short drive "
+                     "along the coast, and connections in Geneva, Dubai, Paris, Milan "
+                     "and further.",
+    "about_p_lead": "TORRE Society is built around relationships. The right "
+                    "introduction can create the right opportunity — and the wrong one "
+                    "costs time that cannot be recovered.",
+    "label_values": "Values",
+
+    # Facts table
+    "fact_organisation": "Organisation",
+    "fact_principal": "Principal",
+    "fact_headquarters": "Headquarters",
+    "fact_worlds": "Worlds",
+    "fact_values": "Values",
+    "fact_access": "Access",
+    "fact_contact": "Contact",
+    "fact_hq_value": "Nice, French Riviera, France",
+    "fact_worlds_value": "Realty · Watches · Events · Lifestyle",
+    "fact_access_value": "By private introduction",
+
+    # 404
+    "notfound_title": "Page not found",
+    "notfound_description": "This page does not exist.",
+    "notfound_heading": "This page does not exist.",
+    "notfound_copy": "The door you tried is not one of ours. Start again from the "
+                     "beginning, or write to us directly.",
+
+    # Legal pages
+    "last_updated": "Last updated {date}",
+}
