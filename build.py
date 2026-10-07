@@ -423,12 +423,12 @@ def build_home() -> None:
 <h2 id="intro-title" class="display display--caps">
 A private network of opportunities</h2>
 <div class="prose" style="margin-top:3rem">
-<p>{esc(BOILERPLATE)}</p>
-<p><strong>Realty. Watches. Events. Lifestyle.</strong> Four carefully selected worlds,
-one network of people worth meeting.</p>
-<p>Based on the French Riviera, with connections extending to Monaco and worldwide.</p>
+<p>TORRE Society connects people, places and opportunities across four carefully
+selected universes.</p>
+<p class="text-champagne">Realty. Watches. Events. Lifestyle.</p>
+<p class="text-warm">Based on the French Riviera, with connections extending to
+Monaco and worldwide.</p>
 </div>
-<dl class="facts reveal">{facts}</dl>
 </div>
 </div>
 </section>

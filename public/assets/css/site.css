@@ -133,6 +133,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .prose h3 { margin-top: 1rem; font-size: var(--text-title); }
 .prose a { border-bottom: 1px solid var(--champagne); }
 
+/* Paragraph tones used in the opening statement. */
+.text-champagne { color: var(--champagne); font-weight: 600; }
+.text-warm { color: var(--warm); }
+
 .rule {
   width: 5rem;
   height: 1px;
