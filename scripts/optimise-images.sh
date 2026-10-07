@@ -24,7 +24,7 @@ fit() { # fit <width> <quality> <file...>
 }
 
 echo "Full-bleed (hero, banners)"
-fit 1800 48 hero-monaco.jpg riviera-dive.jpg
+fit 1800 48 hero-monaco-dusk.jpg riviera-monaco-day.jpg
 
 echo "Half-width (world cards, split sections)"
 fit 1400 52 realty-villa.jpg watches-chronograph.jpg events-private-dinner.jpg \

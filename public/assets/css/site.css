@@ -261,9 +261,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: absolute;
   inset: 0;
   content: "";
+  /* Two layers, as in the reference: a light wash over the whole image, and a
+     deep scrim confined to the bottom 58% where the copy sits. */
   background:
-    linear-gradient(to bottom, transparent, rgba(16,37,63,.18) 42%, rgba(16,37,63,.58) 72%, rgba(16,37,63,.94)),
-    linear-gradient(to bottom, rgba(16,37,63,.48), rgba(16,37,63,.24) 18%, rgba(16,37,63,.08) 48%, transparent 76%);
+    linear-gradient(to bottom, transparent, rgba(16,37,63,.18) 22%, rgba(16,37,63,.58) 58%, rgba(16,37,63,.94))
+      bottom / 100% 58% no-repeat,
+    linear-gradient(to bottom, rgba(16,37,63,.48), rgba(16,37,63,.24) 18%, rgba(16,37,63,.08) 48%, transparent 76%, rgba(16,37,63,.08))
+      top / 100% 100% no-repeat;
 }
 
 .hero__content,

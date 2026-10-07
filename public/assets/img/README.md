@@ -15,7 +15,7 @@ are still temporary stand-ins — the layout renders, but the photographs are no
 | `logo.png` | header + footer | 485×160 | ✅ **real brand logo** |
 
 
-| `hero-monaco.jpg` | home hero | 2000×1125 | ✅ **real photo** |
+| `hero-monaco-dusk.jpg` | home hero | 1400×677 | ✅ **real photo** |
 
 | `realty-villa.jpg` | home + /realty/ | 2000×1334 | ✅ **real photo** |
 
@@ -26,7 +26,7 @@ are still temporary stand-ins — the layout renders, but the photographs are no
 | `lifestyle-nice.jpg` | home + /lifestyle/ | 1334×2000 | ✅ **real photo** |
 
 | `society-captain-watch.jpg` | home + /society/ | 2400×1500 | **TO REPLACE** (`MAHXO1r5ID4`) |
-| `riviera-dive.jpg` | home media panel | 2400×1600 | **TO REPLACE** (`MAHKEPnfu84`) |
+| `riviera-monaco-day.jpg` | home media panel | 1800×1012 | ✅ **real photo** |
 | `worldwide-skyline.jpg` | home | 1200×1540 | **TO REPLACE** (`MAHXRBuX2V0`) |
 | `season-spring-garden.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 2261165 |
 | `season-summer-monaco.jpg` | home seasons | 1500×2000 | **TO REPLACE** (`MAHXRFhQZKc`) |

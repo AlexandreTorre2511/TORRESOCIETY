@@ -81,7 +81,7 @@ def organization_node() -> dict:
         "description": BOILERPLATE,
         "slogan": SITE["tagline"],
         "logo": {"@type": "ImageObject", "url": abs_url(f"{IMG}/logo.png")},
-        "image": abs_url(f"{IMG}/hero-monaco.jpg"),
+        "image": abs_url(f"{IMG}/hero-monaco-dusk.jpg"),
         "email": SITE["email"],
         "telephone": SITE["phone_e164"],
         "foundingDate": str(SITE["founding_year"]),
@@ -178,7 +178,7 @@ def jsonld(nodes: list[dict]) -> str:
 # Shared markup
 # --------------------------------------------------------------------------
 
-def head(*, title: str, description: str, path: str, image: str = "hero-monaco.jpg",
+def head(*, title: str, description: str, path: str, image: str = "hero-monaco-dusk.jpg",
          structured: list[dict], page_type: str = "website") -> str:
     canonical = abs_url(path)
     og_image = abs_url(f"{IMG}/{image}")
@@ -404,8 +404,8 @@ def build_home() -> None:
     markup += f"""<main id="main">
 
 <section class="hero">
-{picture('hero-monaco.jpg', 'Aerial view of Monaco, its harbour and the Mediterranean coastline.',
-         cls='hero__media', width=2400, height=1600, eager=True)}
+{picture('hero-monaco-dusk.jpg', 'Monaco and the Mediterranean coastline seen from above at dusk.',
+         cls='hero__media', width=1400, height=677, eager=True)}
 <div class="hero__content">
 <p class="eyebrow">Realty · Watches · Events · Lifestyle</p>
 <h1 class="hero__title display">TORRE Society</h1>
@@ -467,8 +467,8 @@ people, ideas, places and opportunities through a discreet and personal approach
 </section>
 
 <section class="media-panel" aria-labelledby="riviera-title">
-{picture('riviera-dive.jpg', 'A diver leaping from a boat into the Mediterranean sea.',
-         cls='cover-image', width=2400, height=1600)}
+{picture('riviera-monaco-day.jpg', 'Monaco, its harbour and the Mediterranean coast in full daylight.',
+         cls='cover-image', width=1800, height=1012)}
 <div class="media-panel__content">
 <div class="reveal" style="max-width:48rem">
 <p class="eyebrow">The Riviera</p>
