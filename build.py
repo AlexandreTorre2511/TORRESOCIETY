@@ -65,7 +65,7 @@ def organization_node() -> dict:
         "description": BOILERPLATE,
         "slogan": SITE["tagline"],
         "logo": {"@type": "ImageObject", "url": abs_url(f"{IMG}/logo.png")},
-        "image": abs_url(f"{IMG}/hero-nice-riviera.jpg"),
+        "image": abs_url(f"{IMG}/hero-monaco.jpg"),
         "email": SITE["email"],
         "telephone": SITE["phone_e164"],
         "foundingDate": str(SITE["founding_year"]),
@@ -162,7 +162,7 @@ def jsonld(nodes: list[dict]) -> str:
 # Shared markup
 # --------------------------------------------------------------------------
 
-def head(*, title: str, description: str, path: str, image: str = "hero-nice-riviera.jpg",
+def head(*, title: str, description: str, path: str, image: str = "hero-monaco.jpg",
          structured: list[dict], page_type: str = "website") -> str:
     canonical = abs_url(path)
     og_image = abs_url(f"{IMG}/{image}")
@@ -225,7 +225,7 @@ def site_header(current: str, solid: bool = False) -> str:
     return f"""<header class="{classes}" data-header>
 <nav class="site-nav" aria-label="Main">
 <a href="/" aria-label="{esc(SITE['name'])} — home">
-<img class="brand-logo" src="{IMG}/logo.svg" alt="{esc(SITE['name'])} logo" width="200" height="80">
+<img class="brand-logo" src="{IMG}/logo.png" alt="{esc(SITE['name'])} logo" width="485" height="160">
 </a>
 <ul class="nav-links">{links}</ul>
 <button class="menu-button" type="button" data-menu-toggle
@@ -249,7 +249,7 @@ def site_footer() -> str:
 <div class="shell">
 <div class="footer-top">
 <div>
-<img src="{IMG}/logo.svg" alt="{esc(SITE['name'])} logo" width="160" height="64"
+<img src="{IMG}/logo.png" alt="{esc(SITE['name'])} logo" width="485" height="160"
      style="height:4rem;width:auto" loading="lazy">
 <p class="eyebrow" style="margin-top:1.75rem">Realty · Watches · Events · Lifestyle</p>
 <p class="eyebrow">{esc(" · ".join(["Nice", "Monaco", "Worldwide"]))}</p>
@@ -335,9 +335,9 @@ def write(path: str, markup: str) -> None:
 
 def build_home() -> None:
     worlds = "".join(f"""<article class="world-card reveal">
-<div class="world-card__media">{picture(w['image'], w['alt'], width=800, height=1000,
-                                         sizes='(min-width:60rem) 25vw, 90vw')}</div>
-<p class="eyebrow" style="margin-top:1.25rem">{w['index']} — {esc(w['label'])}</p>
+{picture(w['image'], w['alt'], width=1200, height=1500,
+         sizes='(min-width:52rem) 50vw, 94vw')}
+<p class="eyebrow">{w['index']} — {esc(w['label'])}</p>
 <h3 class="world-card__title">{esc(w['title'])}</h3>
 <p class="world-card__text">{esc(w['short'])}</p>
 <a class="line-link" href="/{w['slug']}/">Explore {esc(w['title'])}</a>
@@ -388,17 +388,18 @@ def build_home() -> None:
     markup += f"""<main id="main">
 
 <section class="hero">
-{picture('hero-nice-riviera.jpg', 'Aerial view of Nice and the French Riviera coastline at sunset.',
+{picture('hero-monaco.jpg', 'Aerial view of Monaco, its harbour and the Mediterranean coastline.',
          cls='hero__media', width=2400, height=1600, eager=True)}
 <div class="hero__content">
 <p class="eyebrow">Realty · Watches · Events · Lifestyle</p>
 <h1 class="hero__title display">TORRE Society</h1>
 <p class="hero__tagline">{esc(SITE['tagline'])}</p>
+<a class="line-link" href="#introduction" style="margin-top:2.5rem">Discover TORRE</a>
 {cta_row()}
 </div>
 </section>
 
-<section class="section section--cream" aria-labelledby="intro-title">
+<section class="section section--cream" id="introduction" aria-labelledby="intro-title">
 <div class="shell shell--narrow split">
 <p class="eyebrow reveal">The Society</p>
 <div class="reveal">
@@ -422,7 +423,7 @@ one network of people worth meeting.</p>
 <p class="eyebrow">The four worlds</p>
 <h2 id="worlds-title" class="display" style="margin-top:1.25rem;font-size:var(--step-3)">Our world</h2>
 </div>
-<div class="card-grid">{worlds}</div>
+<div class="card-grid card-grid--worlds">{worlds}</div>
 </div>
 </section>
 
@@ -491,7 +492,7 @@ Some opportunities are better introduced privately</h2>
 <p class="lead" style="margin-top:2rem">Four moments in the year, each with its own rhythm,
 setting and circle. TORRE Society opens the right door, quietly.</p>
 </div>
-<div class="card-grid" style="margin-top:4rem">{seasons}</div>
+<div class="card-grid card-grid--seasons" style="margin-top:4rem">{seasons}</div>
 </div>
 </section>
 
@@ -503,7 +504,7 @@ setting and circle. TORRE Society opens the right door, quietly.</p>
 <h2 id="journal-title" class="display" style="margin-top:1.75rem;font-size:var(--step-3)">
 Notes on places, objects and the art of arriving well.</h2>
 </div>
-<div class="card-grid" style="margin-top:4rem">{latest}</div>
+<div class="card-grid card-grid--journal" style="margin-top:4rem">{latest}</div>
 <a class="line-link reveal" href="/journal/" style="margin-top:3rem">Read the Journal</a>
 </div>
 </section>
@@ -553,7 +554,8 @@ def build_worlds() -> None:
         )
         others = "".join(
             f'<article class="world-card reveal">'
-            f'<div class="world-card__media">{picture(o["image"], o["alt"], width=800, height=1000, sizes="(min-width:60rem) 33vw, 90vw")}</div>'
+            f'{picture(o["image"], o["alt"], width=1200, height=1500, sizes="(min-width:52rem) 50vw, 94vw")}'
+            f'<p class="eyebrow">{o["index"]} — {esc(o["label"])}</p>'
             f'<h3 class="world-card__title">{esc(o["title"])}</h3>'
             f'<p class="world-card__text">{esc(o["short"])}</p>'
             f'<a class="line-link" href="/{o["slug"]}/">Explore</a></article>'
@@ -597,7 +599,7 @@ def build_worlds() -> None:
 <div class="shell">
 <p class="eyebrow reveal">Continue</p>
 <h2 class="display reveal" style="margin-top:1rem;font-size:var(--step-2)">The other worlds</h2>
-<div class="card-grid" style="margin-top:3rem">{others}</div>
+<div class="card-grid card-grid--worlds" style="margin-top:3rem">{others}</div>
 </div>
 </section>
 
@@ -718,7 +720,7 @@ def build_journal() -> None:
 <p class="eyebrow" style="margin-top:2rem">The Journal</p>
 <h1 class="display" style="margin-top:1.25rem;font-size:var(--step-3);max-width:20ch">
 Notes on places, objects and the art of arriving well.</h1>
-<div class="card-grid" style="margin-top:4rem">{cards}</div>
+<div class="card-grid card-grid--journal" style="margin-top:4rem">{cards}</div>
 </div>
 </section>
 {contact_cta_section()}
@@ -780,7 +782,7 @@ def build_article(a: dict, next_a: dict, other_a: dict) -> None:
 <section class="section section--navy">
 <div class="shell">
 <p class="eyebrow reveal">Continue reading</p>
-<div class="card-grid" style="margin-top:2.5rem">{related}</div>
+<div class="card-grid card-grid--journal" style="margin-top:2.5rem">{related}</div>
 <a class="line-link reveal" href="/journal/" style="margin-top:3rem">All entries</a>
 </div>
 </section>
@@ -1054,21 +1056,6 @@ def build_manifest_and_icon() -> None:
       text-anchor="middle">T</text>
 </svg>
 """)
-
-    # Placeholder wordmark so the site never ships with a broken logo.
-    # Loaded through <img>, so colours must be explicit (currentColor would
-    # resolve to black inside the SVG document).
-    logo = ROOT / "public" / "assets" / "img" / "logo.svg"
-    logo.parent.mkdir(parents=True, exist_ok=True)
-    logo.write_text("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110"
-     role="img" aria-label="TORRE Society">
-<text x="160" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="40"
-      letter-spacing="7" fill="#faf9f1" text-anchor="middle">TORRE</text>
-<text x="160" y="84" font-family="Helvetica, Arial, sans-serif" font-size="15"
-      letter-spacing="11" fill="#b8a57a" text-anchor="middle">SOCIETY</text>
-</svg>
-""", encoding="utf-8")
-    print("  \u00b7 /assets/img/logo.svg")
 
 
 def build_headers_and_redirects() -> None:

@@ -41,6 +41,7 @@ def write_png(path: Path, size: int) -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    # logo.png is the real brand asset - never overwrite it here.
     for name, size in [("apple-touch-icon.png", 180), ("icon-192.png", 192),
-                       ("icon-512.png", 512), ("logo.png", 512)]:
+                       ("icon-512.png", 512)]:
         write_png(OUT / name, size)

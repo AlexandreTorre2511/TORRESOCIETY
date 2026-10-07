@@ -3,30 +3,41 @@
 Every file below is referenced by the built pages. Keep the **exact filenames** —
 the build reads them from `content.py`, so renaming means editing that file too.
 
+## Status
+
+6 slots carry the real brand assets. The 13 rows below marked **TO REPLACE**
+are still temporary stand-ins — the layout renders, but the photographs are not yours.
+
 ## Export checklist
 
 | File | Used on | Suggested size | Source |
 |---|---|---|---|
-| `logo.svg` | header + footer | vector | **Canva export** (`MAHWlwtnYUk`) — an SVG placeholder wordmark ships by default |
-| `logo.png` | JSON-LD / social | 512×512 | Canva export |
-| `hero-nice-riviera.jpg` | home hero | 2400×1600 | **Canva export** (`MAD5q9dgdIU`) |
-| `realty-villa.jpg` | home + /realty/ | 1600×2000 | **Canva export** (`MAHXRMWIwbw`) |
-| `watches-blue-dial.jpg` | home + /watches/ | 1600×2000 | **Canva export** (`MAHXO4Xyfo0`) |
-| `events-fireworks.jpg` | home + /events/ | 1600×2000 | **Canva export** (`MAHXRAjaxoQ`) |
-| `lifestyle-riviera.jpg` | home + /lifestyle/ | 1600×2000 | Pexels 2261165 |
-| `society-captain-watch.jpg` | home + /society/ | 2400×1500 | **Canva export** (`MAHXO1r5ID4`) |
-| `riviera-dive.jpg` | home media panel | 2400×1600 | **Canva export** (`MAHKEPnfu84`) |
-| `worldwide-skyline.jpg` | home | 1200×1540 | **Canva export** (`MAHXRBuX2V0`) |
-| `season-spring-garden.jpg` | home seasons | 1500×2000 | Pexels 2261165 |
-| `season-summer-monaco.jpg` | home seasons | 1500×2000 | **Canva export** (`MAHXRFhQZKc`) |
-| `season-autumn-collector.jpg` | home seasons | 1500×2000 | Pexels 19630583 |
-| `season-winter-alpine.jpg` | home seasons | 1500×2000 | Pexels 21255276 |
-| `journal-morning-riviera.jpg` | journal | 1600×900 | Pexels 11956743 |
-| `journal-places.jpg` | journal | 1600×900 | Pexels 2261165 |
-| `journal-nice-monaco.jpg` | journal | 1600×900 | Pexels 21255276 |
-| `journal-the-watch.jpg` | journal | 1600×900 | **Canva export** (`MAHXO8xWJIg`) |
-| `journal-private-dinner.jpg` | journal | 1600×900 | Pexels 1503520 |
-| `journal-return.jpg` | journal | 1600×900 | **Canva export** (`MAHXRGIhmXA`) |
+| `logo.png` | header + footer | 485×160 | ✅ **real brand logo** |
+
+
+| `hero-monaco.jpg` | home hero | 2000×1125 | ✅ **real photo** |
+
+| `realty-villa.jpg` | home + /realty/ | 2000×1334 | ✅ **real photo** |
+
+| `watches-chronograph.jpg` | home + /watches/ | 2000×1330 | ✅ **real photo** |
+
+| `events-private-dinner.jpg` | home + /events/ | 2000×1335 | ✅ **real photo** |
+
+| `lifestyle-nice.jpg` | home + /lifestyle/ | 1334×2000 | ✅ **real photo** |
+
+| `society-captain-watch.jpg` | home + /society/ | 2400×1500 | **TO REPLACE** (`MAHXO1r5ID4`) |
+| `riviera-dive.jpg` | home media panel | 2400×1600 | **TO REPLACE** (`MAHKEPnfu84`) |
+| `worldwide-skyline.jpg` | home | 1200×1540 | **TO REPLACE** (`MAHXRBuX2V0`) |
+| `season-spring-garden.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 2261165 |
+| `season-summer-monaco.jpg` | home seasons | 1500×2000 | **TO REPLACE** (`MAHXRFhQZKc`) |
+| `season-autumn-collector.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 19630583 |
+| `season-winter-alpine.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 21255276 |
+| `journal-morning-riviera.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 11956743 |
+| `journal-places.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 2261165 |
+| `journal-nice-monaco.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 21255276 |
+| `journal-the-watch.jpg` | journal | 1600×900 | **TO REPLACE** (`MAHXO8xWJIg`) |
+| `journal-private-dinner.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 1503520 |
+| `journal-return.jpg` | journal | 1600×900 | **TO REPLACE** (`MAHXRGIhmXA`) |
 | `apple-touch-icon.png` | iOS home screen | 180×180 | from the logo |
 | `icon-192.png`, `icon-512.png` | web manifest | 192 / 512 | from the logo |
 

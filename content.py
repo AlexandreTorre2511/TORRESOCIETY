@@ -60,7 +60,7 @@ WORLDS = [
         "nav_title": "Realty",
         "short": "Architecture, residences and exceptional places.",
         "image": "realty-villa.jpg",
-        "alt": "Contemporary villa with clean lines in evening light on the French Riviera.",
+        "alt": "Hillside villa with an infinity pool overlooking the sea at dusk.",
         "meta_title": "Luxury Real Estate — Riviera & Monaco",
         "meta_description": (
             "Private introductions to villas, apartments and exceptional properties "
@@ -93,8 +93,8 @@ WORLDS = [
         "title": "Watches",
         "nav_title": "Watches",
         "short": "Timepieces shaped by precision and heritage.",
-        "image": "watches-blue-dial.jpg",
-        "alt": "Luxury watch with a blue dial worn at the wheel of a car.",
+        "image": "watches-chronograph.jpg",
+        "alt": "Steel chronograph with a grey dial resting on a polished wooden surface.",
         "meta_title": "Fine & Collectible Timepieces",
         "meta_description": (
             "TORRE Society Watches: discreet introductions to collectible and "
@@ -127,8 +127,8 @@ WORLDS = [
         "title": "Events",
         "nav_title": "Events",
         "short": "Memorable moments, curated with distinction.",
-        "image": "events-fireworks.jpg",
-        "alt": "Black and white fireworks above an outdoor evening gathering.",
+        "image": "events-private-dinner.jpg",
+        "alt": "Long candlelit dinner table dressed with flowers in a warm stone room.",
         "meta_title": "Private Events in Nice & Monaco",
         "meta_description": (
             "TORRE Society Events: private dinners, gatherings and seasonal moments on "
@@ -160,8 +160,8 @@ WORLDS = [
         "title": "Lifestyle",
         "nav_title": "Lifestyle",
         "short": "Art de vivre, travel and refined experiences.",
-        "image": "lifestyle-riviera.jpg",
-        "alt": "Palm-lined Riviera promenade overlooking the Mediterranean.",
+        "image": "lifestyle-nice.jpg",
+        "alt": "View over Nice and the Mediterranean on the French Riviera.",
         "meta_title": "Riviera Lifestyle & Art de Vivre",
         "meta_description": (
             "TORRE Society Lifestyle: addresses, routes and experiences worth knowing "
