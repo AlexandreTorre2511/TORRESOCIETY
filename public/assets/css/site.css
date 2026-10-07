@@ -395,7 +395,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @media (min-width: 60rem) {
   .split { grid-template-columns: 3fr 8fr; }
-  .split--wide { grid-template-columns: 7fr 5fr; align-items: end; }
+  .split--wide { grid-template-columns: 7fr 5fr; align-items: center; }
   .split--media { grid-template-columns: 1fr 1fr; align-items: stretch; }
 }
 
@@ -407,8 +407,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: 60%;
   height: auto;
   min-height: 0;
-  margin-left: auto;
+  margin-inline: auto;
 }
+
+/* The Worldwide panel is a short block beside a tall photograph. The site's
+   standard section padding left too much air above the heading, so this one
+   runs tighter. */
+#worldwide { padding-block: clamp(2.5rem, 4.5vw, 4.5rem); }
 
 .card-grid { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
 
