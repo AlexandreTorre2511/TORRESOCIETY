@@ -401,6 +401,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .split__media { width: 100%; height: 100%; min-height: 24rem; object-fit: cover; background: var(--cream-deep); }
 
+/* Scaled to 60% of the column and pulled to its edge, so the photograph sits
+   as an inset rather than filling the panel. */
+.split__media--inset {
+  width: 60%;
+  height: auto;
+  min-height: 0;
+  margin-left: auto;
+}
+
 .card-grid { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
 
 /* Four worlds: two tall cards per row. */
@@ -439,12 +448,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 0 clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.5rem, 2.5vw, 2.25rem);
+  /* Top padding matters: without it the eyebrow sits flush against the
+     photograph and the card reads as cramped. */
+  padding: clamp(1.5rem, 2.5vw, 2rem) clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.5rem, 2.5vw, 2.25rem);
 }
 .world-card .eyebrow { color: var(--champagne); }
 /* The emblem already carries the world's name, so the heading is hidden from
    sight but kept in the document for search engines and screen readers. */
-.world-card__title { margin-top: .55rem; font-size: var(--text-title); }
+.world-card__title { margin-top: .7rem; font-size: var(--text-title); }
 .world-card__text { margin-top: .9rem; max-width: 34ch; color: var(--warm); }
 .world-card .line-link { align-self: flex-start; margin-top: auto; padding-top: 1.75rem; color: var(--navy); }
 

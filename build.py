@@ -48,6 +48,22 @@ def asset_version(relative_path: str) -> str:
     return hashlib.md5(data).hexdigest()[:8]
 
 
+_IMAGE_VERSIONS: dict[str, str] = {}
+
+
+def image_version(name: str) -> str:
+    """Content hash for a photograph, cached per build.
+
+    Images are served `immutable, max-age=1 year`, so replacing a file while
+    keeping its name would leave every returning visitor on the old picture.
+    Hashing the bytes into the URL means a new photograph is always fetched.
+    """
+    if name not in _IMAGE_VERSIONS:
+        path = OUT / "assets" / "img" / name
+        _IMAGE_VERSIONS[name] = hashlib.md5(path.read_bytes()).hexdigest()[:8]
+    return _IMAGE_VERSIONS[name]
+
+
 def esc(value: str) -> str:
     return html.escape(str(value), quote=True)
 
@@ -241,7 +257,7 @@ def site_header(current: str, solid: bool = False) -> str:
     return f"""<header class="{classes}" data-header>
 <nav class="site-nav" aria-label="Main">
 <a href="/" aria-label="{esc(SITE['name'])} — home">
-<img class="brand-logo" src="{IMG}/logo.png" alt="{esc(SITE['name'])} logo" width="485" height="160">
+<img class="brand-logo" src="{IMG}/logo.png?v={image_version('logo.png')}" alt="{esc(SITE['name'])} logo" width="485" height="160">
 </a>
 <ul class="nav-links">{links}</ul>
 <button class="menu-button" type="button" data-menu-toggle
@@ -265,7 +281,7 @@ def site_footer() -> str:
 <div class="shell">
 <div class="footer-top">
 <div>
-<img src="{IMG}/logo.png" alt="{esc(SITE['name'])} logo" width="485" height="160"
+<img src="{IMG}/logo.png?v={image_version('logo.png')}" alt="{esc(SITE['name'])} logo" width="485" height="160"
      style="height:50px;width:auto" loading="lazy">
 <p class="eyebrow" style="margin-top:1.75rem">Realty · Watches · Events · Lifestyle</p>
 <p class="eyebrow">{esc(" · ".join(["Nice", "Monaco", "Worldwide"]))}</p>
@@ -334,8 +350,8 @@ def picture(name: str, alt: str, *, cls: str = "", width: int = 1600, height: in
             eager: bool = False, sizes: str = "100vw") -> str:
     loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     cls_attr = f' class="{cls}"' if cls else ""
-    return (f'<img{cls_attr} src="{IMG}/{name}" alt="{esc(alt)}" width="{width}" '
-            f'height="{height}" sizes="{sizes}" decoding="async" {loading}>')
+    return (f'<img{cls_attr} src="{IMG}/{name}?v={image_version(name)}" alt="{esc(alt)}" '
+            f'width="{width}" height="{height}" sizes="{sizes}" decoding="async" {loading}>')
 
 
 def write(path: str, markup: str) -> None:
@@ -496,7 +512,8 @@ trusted introductions and places that matter — wherever the conversation leads
 </div>
 <div class="reveal">
 {picture('worldwide-first-class.jpg', 'A First Class cabin seat with champagne and olives served before departure.',
-         cls='split__media', width=1152, height=2048, sizes='(min-width:60rem) 33vw, 90vw')}
+         cls='split__media split__media--inset', width=1152, height=2048,
+         sizes='(min-width:60rem) 20vw, 60vw')}
 </div>
 </div>
 </section>
