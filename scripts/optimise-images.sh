@@ -15,6 +15,13 @@ fit() { # fit <width> <quality> <file...>
   local w=$1 q=$2; shift 2
   for f in "$@"; do
     [ -f "$DIR/$f" ] || continue
+    # Never enlarge: sips would happily upscale a 736px photo to the target.
+    local long; long=$(sips -g pixelWidth -g pixelHeight "$DIR/$f" 2>/dev/null \
+      | awk '/pixel/{print $2}' | sort -rn | head -1)
+    if [ -n "$long" ] && [ "$long" -le "$w" ]; then
+      printf "  %-32s %5d Ko    déjà à la bonne taille\n" "$f" "$(( $(stat -f%z "$DIR/$f") / 1024 ))"
+      continue
+    fi
     local before; before=$(stat -f%z "$DIR/$f")
     # cap the LONGEST side: portrait photos need limiting on height, not width
     sips --resampleHeightWidthMax "$w" -s format jpeg -s formatOptions "$q" "$DIR/$f" --out "$DIR/$f" >/dev/null 2>&1
@@ -27,8 +34,8 @@ echo "Full-bleed (hero, banners)"
 fit 1800 48 hero-monaco-dusk.jpg riviera-monaco-day.jpg
 
 echo "Half-width (world cards, split sections)"
-fit 1400 52 realty-villa.jpg watches-chronograph.jpg events-private-dinner.jpg \
-            lifestyle-nice.jpg society-captain-watch.jpg
+fit 1400 52 realty-villa.jpg watches-chronograph.jpg events-fireworks.jpg \
+            lifestyle-dolce-vita.jpg society-captain-watch.jpg
 
 echo "Third-width"
 fit 1100 55 worldwide-skyline.jpg

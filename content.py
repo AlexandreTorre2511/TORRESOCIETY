@@ -62,7 +62,7 @@ WORLDS = [
         "nav_title": "Realty",
         "short": "Architecture, residences and exceptional places.",
         "image": "realty-villa.jpg",
-        "alt": "Hillside villa with an infinity pool overlooking the sea at dusk.",
+        "alt": "Contemporary two-storey villa in warm light at dusk, seen across its lawn.",
         "meta_title": "Luxury Real Estate — Riviera & Monaco",
         "meta_description": (
             "Private introductions to villas, apartments and exceptional properties "
@@ -98,7 +98,7 @@ WORLDS = [
         "nav_title": "Watches",
         "short": "Timepieces shaped by precision and heritage.",
         "image": "watches-chronograph.jpg",
-        "alt": "Steel chronograph with a grey dial resting on a polished wooden surface.",
+        "alt": "A chronograph on the wrist of a hand skimming golden water at sunset.",
         "meta_title": "Fine & Collectible Timepieces",
         "meta_description": (
             "TORRE Society Watches: discreet introductions to collectible and "
@@ -133,8 +133,8 @@ WORLDS = [
         "title": "Events",
         "nav_title": "Events",
         "short": "Memorable moments, curated with distinction.",
-        "image": "events-private-dinner.jpg",
-        "alt": "Long candlelit dinner table dressed with flowers in a warm stone room.",
+        "image": "events-fireworks.jpg",
+        "alt": "Fireworks above guests gathered on garden steps overlooking a lake at night.",
         "meta_title": "Private Events in Nice & Monaco",
         "meta_description": (
             "TORRE Society Events: private dinners, gatherings and seasonal moments on "
@@ -168,8 +168,8 @@ WORLDS = [
         "title": "Lifestyle",
         "nav_title": "Lifestyle",
         "short": "Art de vivre, travel and refined experiences.",
-        "image": "lifestyle-nice.jpg",
-        "alt": "View over Nice and the Mediterranean on the French Riviera.",
+        "image": "lifestyle-dolce-vita.jpg",
+        "alt": "A hand holding a newspaper reading La Dolce Vita above a calm sea.",
         "meta_title": "Riviera Lifestyle & Art de Vivre",
         "meta_description": (
             "TORRE Society Lifestyle: addresses, routes and experiences worth knowing "
