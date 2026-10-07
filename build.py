@@ -351,12 +351,14 @@ def write(path: str, markup: str) -> None:
 
 def build_home() -> None:
     worlds = "".join(f"""<article class="world-card reveal">
-{picture(w['image'], w['alt'], width=1200, height=1500,
+{picture(w['card_image'], w['card_alt'], width=1000, height=1000,
          sizes='(min-width:52rem) 50vw, 94vw')}
+<div class="world-card__body">
 <p class="eyebrow">{w['index']} — {esc(w['label'])}</p>
 <h3 class="world-card__title">{esc(w['title'])}</h3>
 <p class="world-card__text">{esc(w['short'])}</p>
 <a class="line-link" href="/{w['slug']}/">Explore {esc(w['title'])}</a>
+</div>
 </article>""" for w in WORLDS)
 
     seasons = "".join(f"""<article class="season reveal">
@@ -570,11 +572,12 @@ def build_worlds() -> None:
         )
         others = "".join(
             f'<article class="world-card reveal">'
-            f'{picture(o["image"], o["alt"], width=1200, height=1500, sizes="(min-width:52rem) 50vw, 94vw")}'
+            f'{picture(o["card_image"], o["card_alt"], width=1000, height=1000, sizes="(min-width:52rem) 50vw, 94vw")}'
+            f'<div class="world-card__body">'
             f'<p class="eyebrow">{o["index"]} — {esc(o["label"])}</p>'
             f'<h3 class="world-card__title">{esc(o["title"])}</h3>'
             f'<p class="world-card__text">{esc(o["short"])}</p>'
-            f'<a class="line-link" href="/{o["slug"]}/">Explore</a></article>'
+            f'<a class="line-link" href="/{o["slug"]}/">Explore</a></div></article>'
             for o in WORLDS if o["slug"] != w["slug"]
         )
         structured = [organization_node(), website_node(), breadcrumb_node(trail), {

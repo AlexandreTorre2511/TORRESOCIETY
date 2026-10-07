@@ -8,6 +8,23 @@ the build reads them from `content.py`, so renaming means editing that file too.
 6 slots carry the real brand assets. The 13 rows below marked **TO REPLACE**
 are still temporary stand-ins — the layout renders, but the photographs are not yours.
 
+## The four world emblems
+
+| File | Used on | Source |
+|---|---|---|
+| `world-realty.jpg` | home + world cards | ✅ **brand illustration** |
+| `world-watches.jpg` | home + world cards | ✅ **brand illustration** |
+| `world-events.jpg` | home + world cards | ✅ **brand illustration** |
+| `world-lifestyle.jpg` | home + world cards | ✅ **brand illustration** |
+
+These are flat navy artwork on a `#f6f7e9` ground — the same value as the card
+background, so the join is invisible. Keep that ground colour if you replace
+them, or update `--card-cream` in `site.css`.
+
+They are **card images only**. Each world also keeps a photograph (`image` in
+`content.py`) for the full-bleed banner at the top of its own page and for the
+social card, because cream lettering cannot sit on a cream illustration.
+
 ## Export checklist
 
 | File | Used on | Suggested size | Source |

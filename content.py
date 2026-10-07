@@ -54,6 +54,8 @@ NAV = [
 WORLDS = [
     {
         "slug": "realty",
+        "card_image": "world-realty.jpg",
+        "card_alt": "TORRE Realty emblem: a line drawing of a modern villa.",
         "index": "01",
         "label": "Private residences",
         "title": "Realty",
@@ -88,6 +90,8 @@ WORLDS = [
     },
     {
         "slug": "watches",
+        "card_image": "world-watches.jpg",
+        "card_alt": "TORRE Watches emblem: scattered watch numerals around the words « Great Things Take Alignment ».",
         "index": "02",
         "label": "Fine timepieces",
         "title": "Watches",
@@ -122,6 +126,8 @@ WORLDS = [
     },
     {
         "slug": "events",
+        "card_image": "world-events.jpg",
+        "card_alt": "TORRE Events emblem: a champagne bottle, casino chips, a helicopter and a Formula 1 car.",
         "index": "03",
         "label": "Gatherings",
         "title": "Events",
@@ -155,6 +161,8 @@ WORLDS = [
     },
     {
         "slug": "lifestyle",
+        "card_image": "world-lifestyle.jpg",
+        "card_alt": "TORRE Lifestyle emblem: the words « La Dolce Vita » brushed by hand.",
         "index": "04",
         "label": "Places worth knowing",
         "title": "Lifestyle",
