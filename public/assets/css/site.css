@@ -417,9 +417,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .card-grid { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
 
-/* Four worlds: two tall cards per row. */
+/* Four worlds: two per row, then all four abreast once there is room.
+   A 2x2 grid of square cards ran to 1682px — over two screens of scrolling
+   for four items. */
 .card-grid--worlds { gap: 1.25rem; }
-@media (min-width: 52rem) { .card-grid--worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 40rem) { .card-grid--worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 78rem) { .card-grid--worlds { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Seasons: four columns on wide screens. */
 .card-grid--seasons { gap: 2.5rem; }
@@ -444,7 +447,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .world-card > img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   transition: transform .7s var(--ease);
 }
@@ -458,6 +461,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: clamp(1.5rem, 2.5vw, 2rem) clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.5rem, 2.5vw, 2.25rem);
 }
 .world-card .eyebrow { color: var(--champagne); }
+
+/* At four abreast two of the labels wrap. Reserving the second line keeps
+   every title on the same baseline; below that width they fit on one. */
+@media (min-width: 78rem) {
+  .world-card .eyebrow { min-height: calc(1.5em * 2); }
+}
 /* The emblem already carries the world's name, so the heading is hidden from
    sight but kept in the document for search engines and screen readers. */
 .world-card__title { margin-top: .7rem; font-size: var(--text-title); }
