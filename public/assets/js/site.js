@@ -35,6 +35,53 @@
     });
   }
 
+  /* --- Hero video --------------------------------------------------------
+     Deliberately conservative: nothing is requested until the page has
+     finished loading, so the poster image remains the Largest Contentful
+     Paint. Skipped entirely on narrow screens (mobile autoplay is unreliable
+     and the download is expensive on cellular), when the visitor has asked
+     for reduced motion, and when the browser reports Save-Data.             */
+  var hero = document.querySelector("[data-hero-video]");
+
+  if (hero) {
+    var wideEnough = window.matchMedia("(min-width: 48rem)").matches;
+    var motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var conn = navigator.connection;
+    var saveData = !!(conn && conn.saveData);
+
+    if (wideEnough && motionOk && !saveData) {
+      window.addEventListener("load", function () {
+        var video = document.createElement("video");
+        video.className = "hero__video";
+        video.src = hero.dataset.heroVideo;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = "auto";
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("aria-hidden", "true");
+        video.setAttribute("tabindex", "-1");
+
+        video.addEventListener("canplay", function () {
+          var started = video.play();
+          if (started && started.catch) {
+            // Autoplay refused (power saving, browser policy): keep the still.
+            started.then(function () { video.classList.add("is-ready"); })
+                   .catch(function () { video.remove(); });
+          } else {
+            video.classList.add("is-ready");
+          }
+        }, { once: true });
+
+        video.addEventListener("error", function () { video.remove(); }, { once: true });
+
+        hero.appendChild(video);
+      });
+    }
+  }
+
   /* --- Scroll reveal ----------------------------------------------------- */
   var reveals = document.querySelectorAll(".reveal");
 

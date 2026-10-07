@@ -254,6 +254,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .hero--compact { min-height: min(68svh, 40rem); }
 
+/* Optional hero video. Inserted by JS after load, only on wide screens and
+   only when motion is welcome, so the poster image stays the LCP element and
+   mobile visitors never pay for the download. It sits above the still and
+   below the ::after scrim. */
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.hero__video.is-ready { opacity: 1; }
+
 .hero__media,
 .cover-image {
   position: absolute;
