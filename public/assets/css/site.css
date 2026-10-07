@@ -22,9 +22,9 @@
   /* Fixed type scale.
      Body copy 12px DM Sans, headings 18px Cormorant Garamond,
      the home hero title 24px. */
-  --text: 12px;
-  --text-title: 18px;
-  --text-hero: 24px;
+  --text: 14px;
+  --text-title: 21px;   /* 14 x 1.5 */
+  --text-hero: 28px;    /* home hero only */
 
   /* Legacy aliases, kept so inline styles resolve to the scale above. */
   --step--1: var(--text);
@@ -183,7 +183,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: .9rem var(--gutter);
 }
 
-.brand-logo { height: clamp(2.75rem, 6vw, 5rem); width: auto; object-fit: contain; }
+.brand-logo { height: clamp(2rem, 3.2vw, 2.75rem); width: auto; object-fit: contain; }
 
 .nav-links { display: none; align-items: center; gap: clamp(1.1rem, 2vw, 2rem); }
 
@@ -293,8 +293,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-shadow: 0 2px 14px rgba(16,37,63,.72), 0 1px 3px rgba(16,37,63,.9);
 }
 
+/* The hero eyebrow sits on bright water: cream reads where champagne does not. */
+.hero__content .eyebrow {
+  color: var(--cream);
+  text-shadow: 0 1px 2px rgba(16,37,63,.95), 0 2px 16px rgba(16,37,63,.85);
+}
+
 .hero__title {
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: .55rem;
   max-width: 18ch;
   font-size: var(--text-hero);
   line-height: 1.05;
