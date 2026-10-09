@@ -61,16 +61,21 @@
       window.addEventListener("load", function () {
         var video = document.createElement("video");
         video.className = "hero__video";
-        video.src = hero.dataset.heroVideo;
+
+        // muted and playsinline must be in place BEFORE the source is
+        // attached: Safari decides whether a video may autoplay when it
+        // starts selecting the resource, not when play() is called.
         video.muted = true;
         video.defaultMuted = true;
-        video.loop = true;
         video.playsInline = true;
+        video.loop = true;
         video.preload = "auto";
         video.setAttribute("muted", "");
         video.setAttribute("playsinline", "");
         video.setAttribute("aria-hidden", "true");
         video.setAttribute("tabindex", "-1");
+
+        video.src = hero.dataset.heroVideo;
 
         video.addEventListener("canplay", function () {
           var started = video.play();
