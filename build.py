@@ -56,6 +56,11 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "public"
 IMG = "/assets/img"
 
+# The favicon is a design file, not generated art: brand/favicon.svg is the
+# master. scripts/make-icons.py rasterises the PNG sizes from the same file.
+FAVICON_SVG = (ROOT / "brand" / "favicon.svg").read_text()
+FAVICON_VERSION = hashlib.md5(FAVICON_SVG.encode()).hexdigest()[:8]
+
 CSS_VERSION = ""
 JS_VERSION = ""
 
@@ -295,8 +300,8 @@ def head(*, title: str, description: str, path: str, image: str = "hero-monaco-d
 <meta name="twitter:image" content="{og_image}">
 
 <meta name="theme-color" content="#10253f">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{IMG}/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v={FAVICON_VERSION}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{IMG}/apple-touch-icon.png?v={image_version('apple-touch-icon.png')}">
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1162,17 +1167,14 @@ def build_manifest_and_icon() -> None:
         "background_color": "#faf9f1",
         "theme_color": "#10253f",
         "icons": [
-            {"src": f"{IMG}/icon-192.png", "sizes": "192x192", "type": "image/png"},
-            {"src": f"{IMG}/icon-512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": f"{IMG}/icon-192.png?v={image_version('icon-192.png')}",
+             "sizes": "192x192", "type": "image/png"},
+            {"src": f"{IMG}/icon-512.png?v={image_version('icon-512.png')}",
+             "sizes": "512x512", "type": "image/png"},
         ],
     }, indent=2) + "\n")
 
-    write("favicon.svg", """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" fill="#10253f"/>
-<text x="32" y="44" font-family="Georgia, serif" font-size="34" fill="#b8a57a"
-      text-anchor="middle">T</text>
-</svg>
-""")
+    write("favicon.svg", FAVICON_SVG)
 
 
 def build_headers_and_redirects() -> None:
