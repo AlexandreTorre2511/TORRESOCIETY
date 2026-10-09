@@ -513,7 +513,7 @@ def build_home() -> None:
     markup += site_header("/")
     markup += f"""<main id="main">
 
-<section class="hero" data-hero-video="/assets/video/hero-monaco.mp4">
+<section class="hero" data-hero-video="/assets/video/hero-monaco.mp4?v={asset_version('assets/video/hero-monaco.mp4')}">
 {picture('hero-monaco-dusk.jpg', 'Monaco and the Mediterranean coastline seen from above at dusk.',
          cls='hero__media', width=1400, height=677, eager=True)}
 <div class="hero__content">

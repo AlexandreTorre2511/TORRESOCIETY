@@ -43,9 +43,8 @@
   /* --- Hero video --------------------------------------------------------
      Deliberately conservative: nothing is requested until the page has
      finished loading, so the poster image remains the Largest Contentful
-     Paint. Skipped entirely on narrow screens (mobile autoplay is unreliable
-     and the download is expensive on cellular), when the visitor has asked
-     for reduced motion, and when the browser reports Save-Data.             */
+     Paint. Skipped when the visitor has asked for reduced motion, when the
+     browser reports Save-Data, and over a 2G link. Phones play it too.      */
   var hero = document.querySelector("[data-hero-video]");
 
   if (hero) {
