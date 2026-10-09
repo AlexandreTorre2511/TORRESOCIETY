@@ -833,6 +833,11 @@ UI = {
                  "Pour toute urgence, WhatsApp est le plus rapide.",
     "back_home": "Retour à l'accueil",
 
+    "home_meta_description": "Réseau privé à Nice, sur la Côte d'Azur, fondé par "
+                             "Alexandre Torre. Immobilier, horlogerie, événements et "
+                             "art de vivre — à Nice, Monaco et à l'international, par "
+                             "introduction privée.",
+
     "about_meta_title": "À propos — Un réseau privé",
     "about_meta_description": "Qui est TORRE Society : un réseau privé fondé par "
                               "Alexandre Torre à Nice, sur la Côte d'Azur, bâti sur la "

@@ -10,6 +10,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).parent.parent / "public"
 problems = []
+descriptions = {}
 
 for page in sorted(ROOT.rglob("*.html")):
     name = page.relative_to(ROOT)
@@ -48,6 +49,18 @@ for page in sorted(ROOT.rglob("*.html")):
 
     if 'rel="canonical"' not in html:
         problems.append(f"{name}: canonical manquant")
+
+    meta = re.search(r'<meta name="description" content="(.*?)"', html, re.S)
+    if meta:
+        descriptions[str(name)] = meta.group(1)
+
+# A French page serving the English description means a string was left
+# hard-coded in build.py instead of living in content.py / content_fr.py.
+# That is exactly how the home page shipped an English sentence to French
+# search results, with every other check passing.
+for fr_name, text in descriptions.items():
+    if fr_name.startswith("fr/") and descriptions.get(fr_name[3:]) == text:
+        problems.append(f"{fr_name}: description identique à la version anglaise")
 
 pages = len(list(ROOT.rglob("*.html")))
 if problems:

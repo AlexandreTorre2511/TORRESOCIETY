@@ -182,11 +182,11 @@ def organization_node() -> dict:
             "contactType": "Private introductions",
             "email": SITE["email"],
             "telephone": SITE["phone_e164"],
-            "availableLanguage": ["English", "French"],
+            "availableLanguage": ["en", "fr"],
         },
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "The four worlds of TORRE Society",
+            "name": f'{UI["label_worlds"]} — {SITE["name"]}',
             "itemListElement": [
                 {"@type": "Offer",
                  "itemOffered": {"@type": "Service",
@@ -481,15 +481,6 @@ def build_home() -> None:
 
     latest = "".join(journal_card(a) for a in JOURNAL[:3])
 
-    facts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in [
-        ("Founded by", f"{SITE['founder']}, {SITE['founder_role']}"),
-        ("Based in", "Nice, French Riviera"),
-        ("Core territory", "Nice · Monaco · Saint-Jean-Cap-Ferrat · Cannes · Antibes"),
-        ("International reach", "Monaco · Geneva · Dubai · Paris · Milan · Worldwide"),
-        ("Four worlds", "Realty · Watches · Events · Lifestyle"),
-        ("Access", "By private introduction"),
-        ("Languages", "English · French"),
-    ])
 
     structured = [organization_node(), person_node(), website_node(), faq_node(), {
         "@type": "WebPage",
@@ -504,9 +495,7 @@ def build_home() -> None:
 
     markup = head(
         title=SITE["name"],
-        description=("Private network in Nice, French Riviera, founded by Alexandre Torre. "
-                     "Realty, watches, events and lifestyle — in Nice, Monaco and "
-                     "worldwide, by private introduction."),
+        description=UI["home_meta_description"],
         path="/",
         structured=structured,
     )
@@ -799,7 +788,7 @@ def build_journal() -> None:
         "@id": abs_url(path) + "#blog",
         "url": abs_url(path),
         "name": f"The Journal — {SITE['name']}",
-        "description": "Notes on places, objects and the art of arriving well.",
+        "description": UI["journal_title"],
         "publisher": {"@id": ORG_ID},
         "blogPost": [
             {"@type": "BlogPosting",

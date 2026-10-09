@@ -646,6 +646,11 @@ UI = {
                  "day. For anything urgent, WhatsApp is fastest.",
     "back_home": "Back to home",
 
+    # Home page
+    "home_meta_description": "Private network in Nice, French Riviera, founded by "
+                             "Alexandre Torre. Realty, watches, events and lifestyle "
+                             "— in Nice, Monaco and worldwide, by private introduction.",
+
     # About page
     "about_meta_title": "About the Society — A Private Network",
     "about_meta_description": "Who TORRE Society is: a private network founded by "
