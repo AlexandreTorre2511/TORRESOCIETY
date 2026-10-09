@@ -62,35 +62,53 @@
         var video = document.createElement("video");
         video.className = "hero__video";
 
-        // muted and playsinline must be in place BEFORE the source is
-        // attached: Safari decides whether a video may autoplay when it
-        // starts selecting the resource, not when play() is called.
+        // Order and autoplay both matter, and both matter only on iOS.
+        //
+        // Safari decides whether a video may start on its own when it begins
+        // selecting the resource, so muted and playsinline have to be set
+        // before the source. And iOS does not buffer a video at all until the
+        // element is marked autoplay: it treats preload="auto" as metadata.
+        // Waiting for canplay before calling play() therefore deadlocks
+        // there — that event needs buffering that never starts, so play() is
+        // never reached and the poster stays for ever.
         video.muted = true;
         video.defaultMuted = true;
         video.playsInline = true;
+        video.autoplay = true;
         video.loop = true;
         video.preload = "auto";
         video.setAttribute("muted", "");
         video.setAttribute("playsinline", "");
+        video.setAttribute("autoplay", "");
         video.setAttribute("aria-hidden", "true");
         video.setAttribute("tabindex", "-1");
 
-        video.src = hero.dataset.heroVideo;
-
-        video.addEventListener("canplay", function () {
-          var started = video.play();
-          if (started && started.catch) {
-            // Autoplay refused (power saving, browser policy): keep the still.
-            started.then(function () { video.classList.add("is-ready"); })
-                   .catch(function () { video.remove(); });
-          } else {
-            video.classList.add("is-ready");
-          }
+        // Fade in only once frames are actually moving, never on a promise.
+        var reveal = function () { video.classList.add("is-ready"); };
+        video.addEventListener("playing", reveal, { once: true });
+        video.addEventListener("timeupdate", function () {
+          if (video.currentTime > 0) reveal();
         }, { once: true });
 
+        // Only a real media failure removes the element. A refused play() is
+        // not one: Chrome pauses video-only media in a background tab, and
+        // iOS refuses it in low power mode. Both can change a second later,
+        // so the element stays, invisible, and tries again when the page
+        // becomes visible. Until it succeeds the poster is what shows.
         video.addEventListener("error", function () { video.remove(); }, { once: true });
 
+        var attempt = function () {
+          var started = video.play();
+          if (started && started.catch) started.catch(function () {});
+        };
+
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden && video.paused) attempt();
+        });
+
         hero.appendChild(video);
+        video.src = hero.dataset.heroVideo;
+        attempt();
       });
     }
   }
