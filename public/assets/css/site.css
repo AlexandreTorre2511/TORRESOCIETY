@@ -423,10 +423,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .split__media { width: 100%; height: 100%; min-height: 24rem; object-fit: cover; background: var(--cream-deep); }
 
-/* Scaled to 60% of the column and pulled to its edge, so the photograph sits
-   as an inset rather than filling the panel. */
+/* An inset, not a panel. The photograph is portrait, so filling a 7fr column
+   ran it to 747x931 beside 244px of text — taller than a laptop screen. The
+   cap keeps its crop and leaves it centred in the column. */
 .split__media--inset {
   width: 100%;
+  max-width: 28rem;
   height: auto;
   min-height: 0;
   margin-inline: auto;
