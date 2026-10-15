@@ -5,8 +5,14 @@ the build reads them from `content.py`, so renaming means editing that file too.
 
 ## Status
 
-6 slots carry the real brand assets. The 13 rows below marked **TO REPLACE**
-are still temporary stand-ins — the layout renders, but the photographs are not yours.
+Every slot now carries a real photograph: the brand assets are yours, and the
+photographs are free Pexels images of the coast the site is about — Nice,
+Monaco, Èze, Menton. No stand-ins are left.
+
+When you swap one, check that the subject still matches the alt text in
+`content.py` / `content_fr.py`. An alt describing a scene the photograph does
+not show is read by Google and by AI answer engines as a false description of
+the page.
 
 ## The four world emblems
 
@@ -42,24 +48,25 @@ social card, because cream lettering cannot sit on a cream illustration.
 
 | `lifestyle-nice.jpg` | home + /lifestyle/ | 1334×2000 | ✅ **real photo** |
 
-| `society-captain-watch.jpg` | home + /society/ | 2400×1500 | **TO REPLACE** (`MAHXO1r5ID4`) |
+| `society-port-nice.jpg` | home + /society/ | 1400×933 | ✅ **real photo** — Port Lympia, Nice (Pexels 21255282) |
 | `riviera-monaco-day.jpg` | home media panel | 1800×1012 | ✅ **real photo** |
 | `how-it-works-old-nice.jpg` | home — what it costs you | 1200×1600 | ✅ **real photo** — old Nice (Pexels 37621245) |
 | `season-spring-terrace.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Riviera terrace (Pexels 21255276) |
 | `season-summer-monaco.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Monaco from above |
 | `season-autumn-yachts.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Port Hercule (Pexels 31383441) |
 | `season-winter-menton.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Fête du Citron, Menton (Pexels 15485078) |
-| `journal-morning-riviera.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 11956743 |
-| `journal-places.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 2261165 |
-| `journal-nice-monaco.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 21255276 |
-| `journal-the-watch.jpg` | journal | 1600×900 | **TO REPLACE** (`MAHXO8xWJIg`) |
-| `journal-private-dinner.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 1503520 |
-| `journal-return.jpg` | journal | 1600×900 | **TO REPLACE** (`MAHXRGIhmXA`) |
+| `journal-nice-dawn-beach.jpg` | journal | 1400×933 | ✅ **real photo** — pebble beach, Nice (Pexels 36202514) |
+| `journal-eze-rooftops.jpg` | journal | 1400×933 | ✅ **real photo** — rooftops of Èze (Pexels 36287038) |
+| `journal-coast-road-nice.jpg` | journal | 1400×933 | ✅ **real photo** — coast road, Nice (Pexels 20841509) |
+| `journal-vintage-watch.jpg` | journal | 1400×933 | ✅ **real photo** — vintage watch (Pexels 29300746) |
+| `journal-dinner-table.jpg` | journal | 1400×933 | ✅ **real photo** — table laid for twelve (Pexels 19986463) |
+| `journal-menton-dusk.jpg` | journal | 1400×933 | ✅ **real photo** — Menton at dusk (Pexels 32568261) |
 | `apple-touch-icon.png` | iOS home screen | 180×180 | from the logo |
 | `icon-192.png`, `icon-512.png` | web manifest | 192 / 512 | from the logo |
 
-Run `./scripts/fetch-images.sh` to pull the Pexels photographs automatically and
-drop temporary stand-ins into the Canva slots so the layout renders immediately.
+Run `./scripts/fetch-images.sh` to pull the Pexels photographs again. Several
+of them are portrait at the source and are cropped on download — the script
+carries the crop parameters, so keep them if you edit it.
 
 ## Before launch
 

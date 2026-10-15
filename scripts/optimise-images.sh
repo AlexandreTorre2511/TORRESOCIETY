@@ -35,15 +35,16 @@ fit 1800 48 hero-monaco-dusk.jpg riviera-monaco-day.jpg
 
 echo "Half-width (world cards, split sections)"
 fit 1400 52 realty-villa.jpg watches-chronograph.jpg events-fireworks.jpg \
-            lifestyle-dolce-vita.jpg society-captain-watch.jpg
+            lifestyle-dolce-vita.jpg society-port-nice.jpg
 
 echo "Third-width"
 # Portrait 1152x2048 at 175 KB already: the guard below leaves it alone.
 fit 2048 60 how-it-works-old-nice.jpg
 
 echo "Journal cards"
-fit 1200 55 journal-morning-riviera.jpg journal-places.jpg journal-nice-monaco.jpg \
-            journal-the-watch.jpg journal-private-dinner.jpg journal-return.jpg
+fit 1200 55 journal-nice-dawn-beach.jpg journal-eze-rooftops.jpg \
+            journal-coast-road-nice.jpg journal-vintage-watch.jpg \
+            journal-dinner-table.jpg journal-menton-dusk.jpg
 
 echo "Season cards (quarter width)"
 fit 800 55 season-spring-terrace.jpg season-summer-monaco.jpg \
