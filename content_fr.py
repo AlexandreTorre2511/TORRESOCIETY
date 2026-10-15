@@ -67,15 +67,16 @@ WORLDS = [
         ),
         "body": [
             ("Comment cela fonctionne",
-             "Cela commence par une conversation, pas par un portail. J'écoute ce que "
-             "le cahier des charges ne dit pas — la vue qui compte, la rue qui ne "
-             "convient pas, le calendrier qu'on ne peut pas bousculer — puis je vous "
-             "présente à l'agent, au propriétaire ou au promoteur qui détient vraiment "
+             "Cela commence par une conversation, pas par un portail. Nous écoutons ce "
+             "que le cahier des charges ne dit pas — la vue qui compte, la rue qui ne "
+             "convient pas, le calendrier qu'on ne peut pas bousculer — puis nous "
+             "vous présentons à l'agent, au propriétaire ou au promoteur qui détient "
+             "vraiment "
              "ce que vous décrivez."),
             ("Ce que cela vous coûte",
              "Rien. Quand une vente se conclut, la commission est payée par le côté "
-             "professionnel. Vous n'êtes jamais facturé par moi, et vous ne signez "
-             "aucun mandat avec moi."),
+             "professionnel. Vous n'êtes jamais facturé par nous, et vous ne signez "
+             "aucun mandat avec nous."),
             ("Où",
              "Nice et Monaco d'abord, puis Villefranche, Saint-Jean-Cap-Ferrat, "
              "Beaulieu, Èze, Cap d'Ail, Cannes et Antibes. Vingt minutes de côte "
@@ -113,7 +114,7 @@ WORLDS = [
             ("Comment cela fonctionne",
              "Que vous cherchiez une pièce ou que vous en placiez une, le geste utile "
              "est le même : être mis face à quelqu'un de droit sur la provenance, "
-             "l'état et le prix. Je fais l'introduction ; la conversation vous "
+             "l'état et le prix. Nous faisons l'introduction ; la conversation vous "
              "appartient."),
             ("Ce que cela vous coûte",
              "Rien. Le marchand ou la maison verse la commission quand une pièce change "
@@ -153,12 +154,12 @@ WORLDS = [
         "body": [
             ("Tables",
              "La table qui n'est pas disponible en ligne l'est généralement pour "
-             "quelqu'un. Pour une soirée à Nice ou à Monaco, je parle aux personnes "
+             "quelqu'un. Pour une soirée à Nice ou à Monaco, nous parlons aux personnes "
              "qui tiennent la salle plutôt qu'à une page de réservation."),
             ("Un dîner privé",
              "Quand vous voulez la salle entière, une terrasse, ou un bateau pour une "
              "soirée, le travail consiste à choisir le cadre et à traiter avec la "
-             "maison. Je fais l'introduction et je reste dans la conversation aussi "
+             "maison. Nous faisons l'introduction et restons dans la conversation aussi "
              "longtemps que c'est utile."),
             ("Ce que cela vous coûte",
              "Rien pour l'introduction — le restaurant, l'hôtel ou l'établissement "
@@ -196,8 +197,8 @@ WORLDS = [
         "body": [
             ("Adresses",
              "Une vue qui change au crépuscule, un hôte qui se souvient, une route "
-             "prise pour le plaisir du détour. Ce sont les endroits où j'envoie les "
-             "gens, et ceux où je retourne moi-même."),
+             "prise pour le plaisir du détour. Ce sont les endroits où nous envoyons "
+             "les gens, et ceux où nous retournons nous-mêmes."),
             ("Le bon moment",
              "Sur cette côte, l'essentiel du bon conseil tient au quand, pas au où. Le "
              "même restaurant en février et en août, ce sont deux endroits différents. "
@@ -209,8 +210,8 @@ WORLDS = [
              "pas auprès d'un standard."),
             ("Ce que cela vous coûte",
              "Rien. Quand une recommandation devient une réservation, c'est la maison "
-             "qui me rémunère. Quand elle reste une recommandation, c'est simplement ce "
-             "que je dirais à un ami."),
+             "qui nous rémunère. Quand elle reste une recommandation, c'est simplement "
+             "ce que nous dirions à un ami."),
         ],
     },
 ]
@@ -801,8 +802,8 @@ UI = {
                 "n'a jamais été mise en ligne : tout cela passe par des personnes, "
                 "pas par des plateformes.",
     "intro_p2": "Immobilier. Horlogerie. Événements. Art de vivre.",
-    "intro_p3": "Je suis de Nice, je sais qui appeler, et c'est le professionnel en "
-                "face qui me rémunère — jamais vous.",
+    "intro_p3": "Nous sommes de Nice, nous savons qui appeler, et c'est le "
+                "professionnel en face qui nous rémunère — jamais vous.",
 
     "label_worlds": "Les quatre univers",
     "worlds_title": "Notre monde",
@@ -811,15 +812,16 @@ UI = {
     "label_continue": "Poursuivre",
     "other_worlds": "Les autres univers",
 
-    "society_title": "Je suis d'ici. C'est l'essentiel.",
+    "society_title": "Nous sommes d'ici. C'est l'essentiel.",
     "society_p1": "Une introduction utile, ce n'est pas un contact transmis. C'est "
                   "savoir quelle rue tient sa valeur et quelle vue disparaît en août, "
                   "quel agent rappelle et quel marchand a réellement la pièce.",
-    "society_p2": "Cette connaissance est tout ce que j'apporte. Rien n'est annoncé "
-                  "qui devrait être présenté, et chaque message reçoit ma réponse.",
+    "society_p2": "Cette connaissance est tout ce que nous apportons. Rien n'est "
+                  "annoncé qui devrait être présenté, et chaque message reçoit une "
+                  "réponse personnelle.",
     "society_image_alt": "Le port de Nice, ses bateaux à quai et les collines derrière la ville.",
     "values": "De Nice · Discret · Gratuit pour vous",
-    "about_link": "À propos d'Alexandre Torre",
+    "about_link": "À propos de la Société",
 
     "label_riviera": "La Côte d'Azur",
     "riviera_title": "La Côte d'Azur",
@@ -830,11 +832,11 @@ UI = {
 
     "label_worldwide": "Ce que cela vous coûte",
     "worldwide_title": "Rien. Voici pourquoi.",
-    "worldwide_places": "Vous demandez · Je présente · Le professionnel verse la commission",
+    "worldwide_places": "Vous demandez · Nous présentons · Le professionnel verse la commission",
     "worldwide_alt": "Une rue étroite du vieux Nice, façades ocre, volets verts et plantes en pot de part et d'autre des portes.",
     "worldwide_copy": "Quand une introduction aboutit, c'est l'agence, le marchand ou "
-                      "la maison qui me rémunère. Vous n'êtes jamais facturé et vous ne "
-                      "signez rien avec moi — vous pouvez donc demander bien avant "
+                      "la maison qui nous rémunère. Vous n'êtes jamais facturé et vous ne "
+                      "signez rien avec nous — vous pouvez donc demander bien avant "
                       "d'être prêt à agir.",
 
     "label_seasons": "L'année sur la Côte",
@@ -858,7 +860,7 @@ UI = {
     "faq_title": "Questions sur TORRE Society",
 
     "label_connect": "Introductions privées",
-    "connect_title": "Dites-moi ce que vous cherchez.",
+    "connect_title": "Dites-nous ce que vous cherchez.",
     "connect_copy": "Un bien, un garde-temps, une table, une adresse — écrivez à "
                     "{name}. Demander ne coûte rien et n'engage à rien.",
     "contact_copy": "Un bien, un garde-temps, une table, une adresse — écrivez à "
@@ -893,29 +895,31 @@ UI = {
                              "vivre. Gratuit pour vous : ce sont les professionnels "
                              "qui versent la commission.",
 
-    "about_meta_title": "Alexandre Torre — Introductions privées à Nice",
-    "about_meta_description": "Alexandre Torre, de Nice : introductions privées en "
+    "about_meta_title": "À propos — Introductions privées à Nice",
+    "about_meta_description": "TORRE Society, de Nice : introductions privées en "
                               "immobilier, horlogerie, événements et art de vivre sur "
                               "la Côte d'Azur et à Monaco. Gratuit pour vous — ce sont "
                               "les professionnels qui versent la commission.",
-    "about_h2_what": "Ce que je fais",
-    "about_p_what": "Je mets les gens en relation avec les bonnes personnes sur cette "
+    "about_h2_what": "Ce que nous faisons",
+    "about_p_what": "Nous mettons les gens en relation avec les bonnes personnes sur "
+                    "cette "
                     "côte. Dans les faits, cela recouvre quatre choses : trouver ou "
                     "placer un bien, trouver ou placer un garde-temps, ouvrir une "
                     "table ou une salle pour une soirée, et orienter vers les adresses "
                     "et le moment qui en valent la peine.",
-    "about_h2_how": "Comment je suis rémunéré",
+    "about_h2_how": "Comment nous sommes rémunérés",
     "about_p_how": "Par les professionnels, jamais par vous. Quand une introduction "
                    "aboutit à une vente, à une réservation ou à une pièce qui change "
-                   "de mains, l'agence, le marchand ou la maison me verse une "
+                   "de mains, l'agence, le marchand ou la maison nous verse une "
                    "commission. Vous n'êtes pas facturé et vous ne signez rien avec "
-                   "moi. Chaque demande reçoit une réponse personnelle de {name}.",
-    "about_h2_where": "Où je suis",
+                   "nous. Chaque demande reçoit une réponse personnelle de {name}.",
+    "about_h2_where": "Où nous sommes",
     "about_p_where": "À Nice, sur la Côte d'Azur, avec Monaco à vingt minutes le long "
-                     "du littoral. Je travaille entre les deux et par les villages qui "
+                     "du littoral. Nous travaillons entre les deux et par les villages qui "
                      "les séparent — Villefranche, Saint-Jean-Cap-Ferrat, Beaulieu, "
                      "Èze, Cap d'Ail — et vers l'ouest jusqu'à Cannes et Antibes.",
-    "about_p_lead": "Je suis de cette côte. Ce que j'apporte n'est pas un fichier de "
+    "about_p_lead": "Nous sommes de cette côte. Ce que nous apportons n'est pas un "
+                    "fichier de "
                     "contacts mais une lecture du lieu — qui est fiable, ce que vaut "
                     "vraiment une rue, et quand appeler.",
     "label_values": "Valeurs",

@@ -86,14 +86,14 @@ WORLDS = [
         ),
         "body": [
             ("How it works",
-             "It begins with a conversation, not a portal. I listen for what the brief "
+             "It begins with a conversation, not a portal. We listen for what the brief "
              "does not say — the view that matters, the street that does not, the "
              "timing that cannot be rushed — then introduce you to the agent, the "
              "owner or the developer who actually holds what you are describing."),
             ("What it costs you",
              "Nothing. When a sale completes, the commission is paid by the "
-             "professional side. You are never invoiced by me, and you sign no "
-             "mandate with me."),
+             "professional side. You are never invoiced by us, and you sign no "
+             "mandate with us."),
             ("Where",
              "Nice and Monaco first, then Villefranche, Saint-Jean-Cap-Ferrat, "
              "Beaulieu, Èze, Cap d'Ail, Cannes and Antibes. Twenty minutes of coast "
@@ -130,7 +130,7 @@ WORLDS = [
             ("How it works",
              "Looking for a piece or placing one, the useful move is the same: being "
              "put in front of someone who is straight about provenance, condition and "
-             "price. I make the introduction; the conversation is yours."),
+             "price. We make the introduction; the conversation is yours."),
             ("What it costs you",
              "Nothing. The dealer or the house pays the commission when a piece "
              "changes hands. You are never charged for an introduction, or for an "
@@ -168,11 +168,11 @@ WORLDS = [
         "body": [
             ("Tables",
              "The table that is not available online is usually available to someone. "
-             "For an evening in Nice or Monaco, I speak to the people who run the room "
+             "For an evening in Nice or Monaco, we speak to the people who run the room "
              "rather than to a booking page."),
             ("A private dinner",
              "When you want the whole room, a terrace, or a boat for an evening, the "
-             "work is choosing the setting and dealing with the house. I make the "
+             "work is choosing the setting and dealing with the house. We make the "
              "introduction and stay in the conversation for as long as it is useful."),
             ("What it costs you",
              "Nothing for the introduction — the restaurant, hotel or venue pays the "
@@ -208,8 +208,8 @@ WORLDS = [
         "body": [
             ("Addresses",
              "A view that changes at dusk, a host who remembers, a route taken for the "
-             "pleasure of the detour. These are the places I send people to, and the "
-             "ones I go back to myself."),
+             "pleasure of the detour. These are the places we send people to, and the "
+             "ones we go back to ourselves."),
             ("Timing",
              "Most good advice about this coast is a matter of when, not where. The "
              "same restaurant in February and in August is two different places. The "
@@ -218,8 +218,8 @@ WORLDS = [
              "A car, a driver, a berth, a table held for the week — the introduction is "
              "to the person who runs it, not to a booking line."),
             ("What it costs you",
-             "Nothing. Where a recommendation becomes a booking, the house pays me. "
-             "Where it stays a recommendation, it is simply what I would tell a friend."),
+             "Nothing. Where a recommendation becomes a booking, the house pays us. "
+             "Where it stays a recommendation, it is simply what we would tell a friend."),
         ],
     },
 ]
@@ -595,8 +595,8 @@ UI = {
     "intro_p1": "Buying on this coast, placing a watch, finding a table that was "
                 "never listed — each of these runs through people, not platforms.",
     "intro_p2": "Realty. Watches. Events. Lifestyle.",
-    "intro_p3": "I am from Nice, I know who to call, and it is the professional on "
-                "the other side who pays me — never you.",
+    "intro_p3": "We are from Nice, we know who to call, and it is the professional "
+                "on the other side who pays us — never you.",
 
     # Four worlds
     "label_worlds": "The four worlds",
@@ -607,15 +607,16 @@ UI = {
     "other_worlds": "The other worlds",
 
     # Society panel
-    "society_title": "I am from here. That is most of it.",
+    "society_title": "We are from here. That is most of it.",
     "society_p1": "A useful introduction is not a contact passed along. It is knowing "
                   "which street holds its value and which view disappears in August, "
                   "which agent calls back and which dealer actually has the piece.",
-    "society_p2": "That knowledge is the whole of what I bring. Nothing is advertised "
-                  "that should be introduced, and every message is answered by me.",
+    "society_p2": "That knowledge is the whole of what we bring. Nothing is "
+                  "advertised that should be introduced, and every message is "
+                  "answered personally.",
     "society_image_alt": "The old port of Nice, its moored boats and the hills behind the city.",
     "values": "From Nice · Discreet · Free for you",
-    "about_link": "About Alexandre Torre",
+    "about_link": "About the Society",
 
     # Riviera banner
     "label_riviera": "The Riviera",
@@ -628,11 +629,11 @@ UI = {
     # Worldwide
     "label_worldwide": "What it costs you",
     "worldwide_title": "Nothing. Here is why.",
-    "worldwide_places": "You ask · I introduce · The professional pays the commission",
+    "worldwide_places": "You ask · We introduce · The professional pays the commission",
     "worldwide_alt": "A narrow street in old Nice, ochre façades, green shutters and potted plants either side of the doorways.",
     "worldwide_copy": "When an introduction leads somewhere, the agency, the dealer or "
-                      "the house pays me. You are never invoiced and you sign nothing "
-                      "with me — so you can ask well before you are ready to act.",
+                      "the house pays us. You are never invoiced and you sign nothing "
+                      "with us — so you can ask well before you are ready to act.",
 
     # Seasons
     "label_seasons": "The Riviera year",
@@ -659,7 +660,7 @@ UI = {
 
     # Contact
     "label_connect": "Private introductions",
-    "connect_title": "Tell me what you are looking for.",
+    "connect_title": "Tell us what you are looking for.",
     "connect_copy": "A property, a timepiece, a table, an address — write to {name}. "
                     "Asking costs nothing and commits you to nothing.",
     "contact_copy": "A property, a timepiece, a table, an address — write to {name}. "
@@ -696,29 +697,29 @@ UI = {
                              "you: the professionals pay the commission, never you.",
 
     # About page
-    "about_meta_title": "Alexandre Torre — Private Introductions in Nice",
-    "about_meta_description": "Alexandre Torre, from Nice: private introductions in "
+    "about_meta_title": "About the Society — Private Introductions in Nice",
+    "about_meta_description": "TORRE Society, from Nice: private introductions in "
                               "realty, watches, events and lifestyle across the "
                               "Riviera and Monaco. Free for you — the professionals "
                               "pay the commission.",
-    "about_h2_what": "What I do",
-    "about_p_what": "I introduce people to the right people on this coast. In "
+    "about_h2_what": "What we do",
+    "about_p_what": "We introduce people to the right people on this coast. In "
                     "practice that is four things: finding or placing a property, "
                     "finding or placing a timepiece, opening a table or a room for an "
                     "evening, and pointing you toward the addresses and the timing "
                     "that are worth your while.",
-    "about_h2_how": "How I am paid",
+    "about_h2_how": "How we are paid",
     "about_p_how": "By the professionals, never by you. When an introduction leads to "
                    "a sale, a booking or a piece changing hands, the agency, the "
-                   "dealer or the house pays me a commission. You are not invoiced "
-                   "and you sign nothing with me. Every enquiry is answered "
+                   "dealer or the house pays us a commission. You are not invoiced "
+                   "and you sign nothing with us. Every enquiry is answered "
                    "personally by {name}.",
-    "about_h2_where": "Where I am",
+    "about_h2_where": "Where we are",
     "about_p_where": "Nice, on the French Riviera, with Monaco twenty minutes along "
-                     "the coast. I work between the two and through the villages "
+                     "the coast. We work between the two and through the villages "
                      "that sit between them — Villefranche, Saint-Jean-Cap-Ferrat, "
                      "Beaulieu, Èze, Cap d'Ail — and west to Cannes and Antibes.",
-    "about_p_lead": "I am from this coast. What I bring is not a database of "
+    "about_p_lead": "We are from this coast. What we bring is not a database of "
                     "contacts but a reading of the place — who is reliable, what a "
                     "street is really worth, and when to call.",
     "label_values": "Values",
