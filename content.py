@@ -37,7 +37,8 @@ SITE = {
     #                   Cloudflare dashboard > Web Analytics > your site.
     #   "plausible"  -> paid, cookieless. No token needed, the domain is used.
     # Both are cookie-free, so no consent banner is required in the EU.
-    "analytics": {"provider": "", "token": ""},
+    "analytics": {"provider": "cloudflare",
+                  "token": "1d578d4fb19d4737a9382c27c2595347"},
 }
 
 # --- One-line summary reused by AI answer engines and social cards ---------
