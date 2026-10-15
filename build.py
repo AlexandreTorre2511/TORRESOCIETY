@@ -476,7 +476,6 @@ def build_home() -> None:
 <p class="eyebrow" style="margin-top:.5rem">{esc(s['label'])}</p>
 <h3 class="season__title">{esc(s['title'])}</h3>
 <p class="season__text">{esc(s['copy'])}</p>
-<a class="line-link" href="{u('/contact/')}">{esc(UI["season_cta"])}</a>
 </article>""" for s in SEASONS)
 
     latest = "".join(journal_card(a) for a in JOURNAL[:3])

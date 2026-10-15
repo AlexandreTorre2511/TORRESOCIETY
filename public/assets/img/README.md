@@ -51,10 +51,10 @@ social card, because cream lettering cannot sit on a cream illustration.
 | `society-port-nice.jpg` | home + /society/ | 1400×933 | ✅ **real photo** — Port Lympia, Nice (Pexels 21255282) |
 | `riviera-monaco-day.jpg` | home media panel | 1800×1012 | ✅ **real photo** |
 | `worldwide-first-class.jpg` | home — Worldwide | 1152×2048 | ✅ **real photo** |
-| `season-spring-garden.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 2261165 |
-| `season-summer-monaco.jpg` | home seasons | 1500×2000 | **TO REPLACE** (`MAHXRFhQZKc`) |
-| `season-autumn-collector.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 19630583 |
-| `season-winter-alpine.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 21255276 |
+| `season-spring-terrace.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Riviera terrace (Pexels 21255276) |
+| `season-summer-monaco.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Monaco from above |
+| `season-autumn-yachts.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Port Hercule (Pexels 31383441) |
+| `season-winter-menton.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Fête du Citron, Menton (Pexels 15485078) |
 | `journal-nice-dawn-beach.jpg` | journal | 1400×933 | ✅ **real photo** — pebble beach, Nice (Pexels 36202514) |
 | `journal-eze-rooftops.jpg` | journal | 1400×933 | ✅ **real photo** — rooftops of Èze (Pexels 36287038) |
 | `journal-coast-road-nice.jpg` | journal | 1400×933 | ✅ **real photo** — coast road, Nice (Pexels 20841509) |

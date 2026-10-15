@@ -202,26 +202,30 @@ WORLDS = [
 ]
 
 SEASONS = [
-    {"index": "01", "label": "Spring", "title": "The Garden Table",
-     "image": "season-spring-garden.jpg",
-     "alt": "Citrus trees shading a private lunch table in spring.",
-     "copy": "A private lunch among citrus trees, where the season begins slowly and "
-             "introductions feel entirely natural."},
-    {"index": "02", "label": "Summer", "title": "The Midnight Regatta",
+    {"index": "01", "label": "Spring", "title": "The Coast Wakes Up",
+     "image": "season-spring-terrace.jpg",
+     "alt": "A stone terrace with a pebble mosaic and umbrella pines, above a calm sea.",
+     "copy": "March belongs to the gardens and to nobody else. The calendar only fills "
+             "at the end: Cannes in the second half of May, the Monaco Grand Prix the "
+             "weekend after. Rates and traffic follow the same curve."},
+    {"index": "02", "label": "Summer", "title": "The Long Season",
      "image": "season-summer-monaco.jpg",
-     "alt": "View of the Monaco harbour and circuit at dusk.",
-     "copy": "An evening on the water, from the last light on the Riviera to a table "
-             "reserved after dark."},
-    {"index": "03", "label": "Autumn", "title": "The Collector's Weekend",
-     "image": "season-autumn-collector.jpg",
-     "alt": "Autumn light over a quiet collectors' gathering.",
-     "copy": "A discreet gathering for pieces with provenance, considered conversation "
-             "and a circle that values both."},
-    {"index": "04", "label": "Winter", "title": "The Alpine Salon",
-     "image": "season-winter-alpine.jpg",
-     "alt": "Snow-covered alpine village at dusk.",
-     "copy": "A few days above the noise: warm interiors, rare watches and the kind of "
-             "company worth travelling for."},
+     "alt": "Monaco from above: Port Hercule, its yachts and the headland in full daylight.",
+     "copy": "The Nice Jazz Festival in late July, fireworks over the bays, and the "
+             "coast road at a standstill by midday. People who live here move early and "
+             "late, and leave the middle of the day to August."},
+    {"index": "03", "label": "Autumn", "title": "The Best-Kept Months",
+     "image": "season-autumn-yachts.jpg",
+     "alt": "Superyacht bows moored side by side in Port Hercule, Monaco.",
+     "copy": "The Monaco Yacht Show opens in late September, the Bellet vines above "
+             "Nice are picked the same weeks, and the sea stays warm into October. "
+             "For seeing a property properly, there is no better season."},
+    {"index": "04", "label": "Winter", "title": "The Coast Without the Crowd",
+     "image": "season-winter-menton.jpg",
+     "alt": "A float built entirely from lemons and oranges at the Menton citrus festival.",
+     "copy": "The Monte-Carlo Rally opens January. The Nice Carnival and Menton's "
+             "citrus festival fill February. And Isola 2000 and Auron sit ninety "
+             "minutes from the seafront — ski in the morning, dinner on the coast."},
 ]
 
 JOURNAL = [
@@ -595,11 +599,11 @@ UI = {
                       "and places that matter — wherever the conversation leads.",
 
     # Seasons
-    "label_seasons": "By private introduction",
-    "seasons_title": "Some opportunities are better introduced privately",
-    "seasons_copy": "Four moments in the year, each with its own rhythm, setting and "
-                    "circle. TORRE Society opens the right door, quietly.",
-    "season_cta": "Private introduction",
+    "label_seasons": "The Riviera year",
+    "seasons_title": "Four seasons, four different coasts",
+    "seasons_copy": "Nothing here works the same way in February as in August. What "
+                    "happens when, and what that means for anyone buying, visiting, or "
+                    "simply choosing the right moment to come.",
 
     # Journal
     "label_journal": "The Journal",
