@@ -235,8 +235,8 @@ JOURNAL = [
         "title": "A Morning on the Riviera",
         "excerpt": "The coast before the crowds: coffee, salt air and the quiet "
                    "intelligence of an early start.",
-        "image": "journal-morning-riviera.jpg",
-        "alt": "Early morning light on the Mediterranean coastline.",
+        "image": "journal-nice-dawn-beach.jpg",
+        "alt": "Gulls on the pebble beach at Nice, the Baie des Anges still grey in the early light.",
         "date": "2026-03-18",
         "meta_description": "The French Riviera before the crowds — why the early hours "
                             "reveal a more intimate coastline, from TORRE Society in Nice.",
@@ -267,8 +267,8 @@ JOURNAL = [
         "title": "Places Worth Knowing",
         "excerpt": "A considered guide to rooms, roads and addresses that reward "
                    "returning.",
-        "image": "journal-places.jpg",
-        "alt": "A quiet Riviera terrace at golden hour.",
+        "image": "journal-eze-rooftops.jpg",
+        "alt": "The tiled rooftops of the perched village of Èze above the Mediterranean.",
         "date": "2026-04-02",
         "meta_description": "Rooms, roads and addresses on the French Riviera that reward "
                             "returning — a considered guide from TORRE Society in "
@@ -301,8 +301,8 @@ JOURNAL = [
         "title": "From Nice to Monaco",
         "excerpt": "A short distance, several worlds, and the best way to move between "
                    "them.",
-        "image": "journal-nice-monaco.jpg",
-        "alt": "The coastal road between Nice and Monaco.",
+        "image": "journal-coast-road-nice.jpg",
+        "alt": "The coast road leaving Nice eastward, running along the sea below the Colline du Château.",
         "date": "2026-05-14",
         "meta_description": "The coast road from Nice to Monaco: the transitions, pauses "
                             "and private viewpoints that make the journey part of the "
@@ -335,8 +335,8 @@ JOURNAL = [
         "category": "Watches",
         "title": "The Watch",
         "excerpt": "Why the right watch is less a statement than a quiet record of time.",
-        "image": "journal-the-watch.jpg",
-        "alt": "A wristwatch catching golden light above water at sunset.",
+        "image": "journal-vintage-watch.jpg",
+        "alt": "A vintage gold watch on a leather strap, worn on the wrist in low sunlight.",
         "date": "2026-06-09",
         "meta_description": "Provenance, patience and a well-trained eye — how TORRE "
                             "Society thinks about collectible timepieces between Nice, "
@@ -372,8 +372,8 @@ JOURNAL = [
         "title": "Private Dinner — Monaco",
         "excerpt": "An evening shaped around the table, the view and the people invited "
                    "to share it.",
-        "image": "journal-private-dinner.jpg",
-        "alt": "An intimate dinner table set for an evening gathering.",
+        "image": "journal-dinner-table.jpg",
+        "alt": "A long table laid for twelve in a stone-walled private dining room, lit by candles.",
         "date": "2026-07-21",
         "meta_description": "How a private dinner in Monaco is shaped — the table, the "
                             "view and the people invited to share it. Notes from "
@@ -409,8 +409,8 @@ JOURNAL = [
         "title": "A Place to Return To",
         "excerpt": "The rarest luxury is an address that feels familiar from the first "
                    "visit.",
-        "image": "journal-return.jpg",
-        "alt": "Warm interior light in a Riviera residence at dusk.",
+        "image": "journal-menton-dusk.jpg",
+        "alt": "The old town of Menton above its bay in the last light of the day.",
         "date": "2026-09-03",
         "meta_description": "The rarest luxury is an address that feels familiar from the "
                             "first visit — on returning, and why it matters more than "
@@ -580,6 +580,7 @@ UI = {
     "society_p2": "From the French Riviera to international destinations, TORRE Society "
                   "brings together people, ideas, places and opportunities through a "
                   "discreet and personal approach.",
+    "society_image_alt": "The old port of Nice, its moored boats and the hills behind the city.",
     "values": "Discretion · Trust · Access · Connections",
     "about_link": "About the Society",
 
