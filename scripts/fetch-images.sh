@@ -1,40 +1,44 @@
 #!/usr/bin/env bash
-# Downloads the free Pexels photographs used by the original design and places
-# them under public/assets/img/ with the filenames the site expects.
+# Re-downloads the free Pexels photographs used by the site and places them
+# under public/assets/img/ with the filenames the build expects.
 #
-# The remaining slots came from Canva assets that cannot be downloaded here.
-# They are filled with a temporary stand-in so the layout renders; replace them
-# with your own exports (see public/assets/img/README.md).
+# Only the Pexels-sourced photographs are listed here. The others
+# (hero-monaco-dusk, riviera-monaco-day, realty-villa, watches-chronograph,
+# events-fireworks, lifestyle-dolce-vita, worldwide-first-class,
+# season-summer-monaco, the four world emblems and the logo) are committed to
+# the repository and are not fetched by this script.
+#
+# Several photographs are portrait at the source and are served in landscape
+# slots, so they are cropped by Pexels on the way down — that is what the
+# h= and fit=crop parameters are for. Do not drop them: without the crop the
+# subject ends up outside the frame the CSS shows.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DIR="public/assets/img"
 mkdir -p "$DIR"
 
-get() { # get <pexels-id> <target.jpg>
+get() { # get <pexels-id> <target.jpg> [extra-query]
   echo "  ↓ $2"
-  curl -sSL "https://images.pexels.com/photos/$1/pexels-photo-$1.jpeg?auto=compress&cs=tinysrgb&w=2400" -o "$DIR/$2"
+  curl -sSL "https://images.pexels.com/photos/$1/pexels-photo-$1.jpeg?auto=compress&cs=tinysrgb&${3:-w=2400}" \
+    -o "$DIR/$2"
 }
 
-echo "Downloading Pexels photographs…"
-get 2261165  lifestyle-riviera.jpg
-get 2261165  season-spring-garden.jpg
-get 2261165  journal-places.jpg
-get 21255276 season-winter-alpine.jpg
-get 21255276 journal-nice-monaco.jpg
-get 19630583 season-autumn-collector.jpg
-get 11956743 journal-morning-riviera.jpg
-get 1503520  journal-private-dinner.jpg
+echo "Seasons — home page cards (portrait, 3:4)"
+get 21255276 season-spring-terrace.jpg
+get 31383441 season-autumn-yachts.jpg
+get 15485078 season-winter-menton.jpg
 
-echo "Creating temporary stand-ins for the Canva assets…"
-for f in hero-nice-riviera.jpg riviera-dive.jpg society-captain-watch.jpg \
-         worldwide-skyline.jpg season-summer-monaco.jpg journal-return.jpg; do
-  [ -f "$DIR/$f" ] || cp "$DIR/journal-morning-riviera.jpg" "$DIR/$f"
-done
-for f in realty-villa.jpg watches-blue-dial.jpg events-fireworks.jpg journal-the-watch.jpg; do
-  [ -f "$DIR/$f" ] || cp "$DIR/journal-private-dinner.jpg" "$DIR/$f"
-done
+echo "The Society — home split panel and /society/ banner"
+get 21255282 society-port-nice.jpg        "w=1400&h=933&fit=crop"
+
+echo "Journal — article cards and article banners (landscape, 3:2)"
+get 36202514 journal-nice-dawn-beach.jpg  "w=1400&h=933&fit=crop"
+get 36287038 journal-eze-rooftops.jpg     "w=1400&h=933&fit=crop"
+get 20841509 journal-coast-road-nice.jpg  "w=1400&h=933&fit=crop&crop=bottom"
+get 29300746 journal-vintage-watch.jpg    "w=1400&h=933&fit=crop"
+get 19986463 journal-dinner-table.jpg     "w=1400&h=933&fit=crop"
+get 32568261 journal-menton-dusk.jpg      "w=1400&h=933&fit=crop"
 
 echo
-echo "Done. Replace these with your own exports before launch:"
-sed -n '/^| /p' "$DIR/README.md" 2>/dev/null || true
+echo "Done. See public/assets/img/README.md for what each file is used for."

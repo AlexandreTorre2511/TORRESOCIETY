@@ -553,7 +553,7 @@ def build_home() -> None:
 <a class="line-link" href="{u('/society/')}" style="margin-top:2rem">{esc(UI["about_link"])}</a>
 </div>
 <div class="reveal">
-{picture('society-captain-watch.jpg', 'A prestige watch on the wrist of a captain at the helm of a boat.',
+{picture('society-port-nice.jpg', UI["society_image_alt"],
          cls='split__media', width=1200, height=1500, sizes='(min-width:60rem) 50vw, 90vw')}
 </div>
 </div>
@@ -737,7 +737,7 @@ def build_society() -> None:
     markup = head(
         title=UI["about_meta_title"],
         description=UI["about_meta_description"],
-        path=path, image="society-captain-watch.jpg", structured=structured)
+        path=path, image="society-port-nice.jpg", structured=structured)
     markup += site_header(path, solid=True)
     markup += f"""<main id="main">
 <section class="section section--cream">
@@ -761,7 +761,7 @@ def build_society() -> None:
 </section>
 
 <section class="media-panel">
-{picture('society-captain-watch.jpg', 'A prestige watch on the wrist of a captain at the helm of a boat.',
+{picture('society-port-nice.jpg', UI["society_image_alt"],
          cls='cover-image', width=2400, height=1500)}
 <div class="media-panel__content">
 <div class="reveal" style="max-width:44rem">

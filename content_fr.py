@@ -213,8 +213,8 @@ JOURNAL = [
         "title": "Un matin sur la Côte d'Azur",
         "excerpt": "La côte avant la foule : le café, l'air salé et l'intelligence "
                    "tranquille d'un départ matinal.",
-        "image": "journal-morning-riviera.jpg",
-        "alt": "Lumière du petit matin sur le littoral méditerranéen.",
+        "image": "journal-nice-dawn-beach.jpg",
+        "alt": "Des mouettes sur les galets à Nice, la baie des Anges encore grise au petit matin.",
         "date": "2026-03-18",
         "meta_description": "La Côte d'Azur avant la foule — pourquoi les premières "
                             "heures révèlent un littoral plus intime, par TORRE Society "
@@ -276,8 +276,8 @@ JOURNAL = [
         "title": "Des lieux à connaître",
         "excerpt": "Un guide réfléchi des salles, des routes et des adresses où l'on "
                    "revient.",
-        "image": "journal-places.jpg",
-        "alt": "Terrasse tranquille sur la Côte d'Azur à l'heure dorée.",
+        "image": "journal-eze-rooftops.jpg",
+        "alt": "Les toits de tuiles du village perché d'Èze au-dessus de la Méditerranée.",
         "date": "2026-04-02",
         "meta_description": "Salles, routes et adresses de la Côte d'Azur où l'on revient "
                             "— un guide réfléchi de TORRE Society, à Nice et Monaco.",
@@ -339,8 +339,8 @@ JOURNAL = [
         "title": "De Nice à Monaco",
         "excerpt": "Une courte distance, plusieurs mondes, et la meilleure façon de "
                    "passer de l'un à l'autre.",
-        "image": "journal-nice-monaco.jpg",
-        "alt": "La route côtière entre Nice et Monaco.",
+        "image": "journal-coast-road-nice.jpg",
+        "alt": "La route du littoral qui quitte Nice vers l'est, au ras de la mer sous la colline du Château.",
         "date": "2026-05-14",
         "meta_description": "La route de Nice à Monaco : les transitions, les haltes et "
                             "les points de vue qui font du trajet une part de la "
@@ -414,8 +414,8 @@ JOURNAL = [
         "title": "La montre",
         "excerpt": "Pourquoi la bonne montre est moins une déclaration qu'un relevé "
                    "discret du temps.",
-        "image": "journal-the-watch.jpg",
-        "alt": "Montre-bracelet captant la lumière dorée au-dessus de l'eau au coucher du soleil.",
+        "image": "journal-vintage-watch.jpg",
+        "alt": "Une montre ancienne en or sur bracelet cuir, portée au poignet dans une lumière rasante.",
         "date": "2026-06-09",
         "meta_description": "Provenance, patience et œil exercé — la façon dont TORRE "
                             "Society aborde les garde-temps de collection entre Nice, "
@@ -495,8 +495,8 @@ JOURNAL = [
         "title": "Dîner privé — Monaco",
         "excerpt": "Une soirée construite autour de la table, de la vue et de ceux qui "
                    "sont invités à la partager.",
-        "image": "journal-private-dinner.jpg",
-        "alt": "Table de dîner intime dressée pour une réception du soir.",
+        "image": "journal-dinner-table.jpg",
+        "alt": "Une grande table dressée pour douze dans une salle privée aux murs de pierre, éclairée à la bougie.",
         "date": "2026-07-21",
         "meta_description": "Comment se construit un dîner privé à Monaco — la table, la "
                             "vue et les personnes invitées à la partager.",
@@ -570,8 +570,8 @@ JOURNAL = [
         "title": "Un lieu où revenir",
         "excerpt": "Le luxe le plus rare est une adresse qui semble familière dès la "
                    "première visite.",
-        "image": "journal-return.jpg",
-        "alt": "Lumière chaleureuse dans une résidence de la Côte d'Azur au crépuscule.",
+        "image": "journal-menton-dusk.jpg",
+        "alt": "La vieille ville de Menton au-dessus de sa baie, dans la dernière lumière du jour.",
         "date": "2026-09-03",
         "meta_description": "Le luxe le plus rare est une adresse qui semble familière dès "
                             "la première visite — sur le fait de revenir, et pourquoi cela "
@@ -769,6 +769,7 @@ UI = {
     "society_p2": "De la Côte d'Azur aux destinations internationales, TORRE Society "
                   "rassemble des personnes, des idées, des lieux et des opportunités "
                   "par une approche discrète et personnelle.",
+    "society_image_alt": "Le port de Nice, ses bateaux à quai et les collines derrière la ville.",
     "values": "Discrétion · Confiance · Accès · Relations",
     "about_link": "À propos de la Société",
 
