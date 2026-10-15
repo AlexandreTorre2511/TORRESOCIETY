@@ -29,6 +29,9 @@ get 21255276 season-spring-terrace.jpg
 get 31383441 season-autumn-yachts.jpg
 get 15485078 season-winter-menton.jpg
 
+echo "How it works — home split panel"
+get 37621245 how-it-works-old-nice.jpg
+
 echo "The Society — home split panel and /society/ banner"
 get 21255282 society-port-nice.jpg        "w=1400&h=933&fit=crop"
 

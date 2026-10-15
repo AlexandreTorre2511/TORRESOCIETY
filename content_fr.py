@@ -17,15 +17,17 @@ SITE.update({
     "founder_role": "Fondateur",
     "whatsapp_message": "Bonjour, je souhaite contacter TORRE Society.",
     "region": "Provence-Alpes-Côte d'Azur",
-    "areas": ["Nice", "Monaco", "Saint-Jean-Cap-Ferrat", "Cannes", "Antibes",
-              "Genève", "Dubaï", "Paris", "Milan"],
+    "areas": ["Nice", "Monaco", "Saint-Jean-Cap-Ferrat", "Villefranche-sur-Mer",
+              "Beaulieu-sur-Mer", "Èze", "Cap d'Ail", "Cannes", "Antibes"],
 })
 
 BOILERPLATE = (
-    "TORRE Society est un réseau privé basé à Nice, sur la Côte d'Azur, fondé par "
-    "Alexandre Torre. Il met en relation des personnes, des lieux et des opportunités "
-    "à travers quatre univers — immobilier, horlogerie, événements et art de vivre — "
-    "à Nice, à Monaco et à l'international, par introduction privée."
+    "TORRE Society est un service d'introductions privées basé à Nice, sur la Côte "
+    "d'Azur, animé par Alexandre Torre. Il met en relation acquéreurs, résidents et "
+    "visiteurs avec les bonnes personnes en immobilier, horlogerie, événements et art "
+    "de vivre, à Nice et à Monaco. Les introductions ne coûtent rien au client : TORRE "
+    "Society est rémunéré par les professionnels qu'il présente, jamais par celui qui "
+    "demande."
 )
 
 NAV = [
@@ -52,28 +54,36 @@ WORLDS = [
         "card_alt": "Villa contemporaine à deux niveaux dans une lumière chaude au crépuscule, vue depuis sa pelouse.",
         "meta_title": "Immobilier de prestige — Côte d'Azur et Monaco",
         "meta_description": (
-            "Introductions privées à des villas, appartements et propriétés d'exception "
-            "à Nice, Monaco, Cap-Ferrat, Cannes et Antibes — y compris hors marché."
+            "Introductions privées à des villas et appartements à Nice, Monaco, "
+            "Cap-Ferrat, Cannes et Antibes, y compris hors marché. Gratuit pour "
+            "l'acquéreur — la commission est payée par le professionnel."
         ),
         "h1": "Immobilier",
         "intro": (
-            "Architecture, résidences et lieux d'exception, présentés en privé. "
-            "TORRE Society intervient sur la Côte d'Azur et à Monaco, où les biens les "
-            "plus intéressants parviennent rarement jusqu'à une annonce publique."
+            "Architecture, résidences et lieux d'exception, présentés en privé. Sur "
+            "cette côte, les biens qui valent le déplacement circulent souvent entre "
+            "particuliers avant d'atteindre une annonce, et ce qui sépare une bonne "
+            "adresse d'une mauvaise se voit rarement sur une photo."
         ),
         "body": [
             ("Comment cela fonctionne",
-             "Une recherche commence par une conversation, pas par un portail. Nous "
-             "écoutons ce que le cahier des charges ne dit pas — la vue qui compte, la "
-             "rue qui ne convient pas, le calendrier qu'on ne peut pas bousculer — puis "
-             "nous ouvrons les bonnes portes, discrètement."),
-            ("Où nous intervenons",
-             "Nice, Monaco, Saint-Jean-Cap-Ferrat, Cannes et Antibes forment le cœur. "
-             "Les introductions s'étendent à Genève, Dubaï, Paris, Milan et au-delà, par "
-             "des personnes que nous connaissons déjà."),
+             "Cela commence par une conversation, pas par un portail. J'écoute ce que "
+             "le cahier des charges ne dit pas — la vue qui compte, la rue qui ne "
+             "convient pas, le calendrier qu'on ne peut pas bousculer — puis je vous "
+             "présente à l'agent, au propriétaire ou au promoteur qui détient vraiment "
+             "ce que vous décrivez."),
+            ("Ce que cela vous coûte",
+             "Rien. Quand une vente se conclut, la commission est payée par le côté "
+             "professionnel. Vous n'êtes jamais facturé par moi, et vous ne signez "
+             "aucun mandat avec moi."),
+            ("Où",
+             "Nice et Monaco d'abord, puis Villefranche, Saint-Jean-Cap-Ferrat, "
+             "Beaulieu, Èze, Cap d'Ail, Cannes et Antibes. Vingt minutes de côte "
+             "séparent des endroits qui n'ont rien en commun."),
             ("À qui cela s'adresse",
-             "Aux acquéreurs, vendeurs et propriétaires qui préfèrent la discrétion à "
-             "l'exposition, et qui aimeraient être présentés plutôt que démarchés."),
+             "Aux acquéreurs qui arrivent de l'étranger et ont besoin qu'on leur lise "
+             "le terrain, et aux résidents qui connaissent déjà la côte et veulent "
+             "qu'on leur ouvre la porte discrètement."),
         ],
     },
     {
@@ -89,8 +99,9 @@ WORLDS = [
         "card_alt": "Chronographe au poignet d'une main effleurant une eau dorée au coucher du soleil.",
         "meta_title": "Horlogerie de collection et contemporaine",
         "meta_description": (
-            "Introductions discrètes à des garde-temps de collection, à des marchands et "
-            "à des collectionneurs entre Nice, Monaco, Genève et Dubaï."
+            "Introductions discrètes à des marchands, collectionneurs et spécialistes "
+            "à Nice et à Monaco. Gratuit pour le collectionneur — la commission est "
+            "payée par le métier."
         ),
         "h1": "Horlogerie",
         "intro": (
@@ -99,14 +110,18 @@ WORLDS = [
             "de n'être remarquée que par ceux qui regardent de près."
         ),
         "body": [
-            ("Ce que nous cherchons",
+            ("Comment cela fonctionne",
+             "Que vous cherchiez une pièce ou que vous en placiez une, le geste utile "
+             "est le même : être mis face à quelqu'un de droit sur la provenance, "
+             "l'état et le prix. Je fais l'introduction ; la conversation vous "
+             "appartient."),
+            ("Ce que cela vous coûte",
+             "Rien. Le marchand ou la maison verse la commission quand une pièce change "
+             "de mains. Vous n'êtes jamais facturé pour une introduction, ni pour un "
+             "avis sur ce qu'on vous propose ailleurs."),
+            ("Ce qui mérite d'être cherché",
              "Des pièces qui récompensent la patience, la provenance et un œil exercé, "
              "plutôt que des pièces qui ne récompensent que l'attention."),
-            ("Comment se font les introductions",
-             "Entre Nice, Monaco, Genève et Dubaï, le monde de la collection fonctionne "
-             "par relations. Nous présentons collectionneurs, marchands et spécialistes "
-             "les uns aux autres quand l'accord est réel — et nous nous effaçons quand "
-             "il ne l'est pas."),
             ("À qui cela s'adresse",
              "Aux collectionneurs qui achètent ou placent une pièce, et à quiconque "
              "préfère une conversation de confiance à dix échanges invérifiables."),
@@ -125,26 +140,34 @@ WORLDS = [
         "card_alt": "Feu d'artifice au-dessus d'invités réunis sur les marches d'un jardin dominant un lac, de nuit.",
         "meta_title": "Événements privés à Nice et Monaco",
         "meta_description": (
-            "Dîners privés, réceptions et moments de saison sur la Côte d'Azur et à "
-            "Monaco — composés avec discrétion, sur invitation."
+            "Tables, salles et dîners privés à Nice et à Monaco — présentés aux "
+            "personnes qui les tiennent. Gratuit pour l'hôte : la commission est "
+            "payée par l'établissement."
         ),
         "h1": "Événements",
         "intro": (
-            "Des moments mémorables, composés avec distinction. Certaines soirées "
-            "demandent très peu d'apparat : un menu réfléchi, une salle avec vue, une "
-            "table réduite et la bonne conversation suffisent."
+            "Les soirées mémorables demandent très peu d'apparat : un menu réfléchi, "
+            "une salle avec vue, une table réduite et la bonne conversation. Ce qu'il "
+            "leur faut, c'est quelqu'un que la maison connaît déjà."
         ),
         "body": [
-            ("Dîners privés",
-             "À Monaco comme sur la côte, les dîners dont on se souvient sont ceux qui "
-             "semblent découverts plutôt qu'annoncés. Nous construisons la soirée autour "
-             "de la table, de la vue et des personnes invitées à la partager."),
-            ("Rendez-vous de saison",
-             "Quatre moments dans l'année, chacun avec son rythme, son décor et son "
-             "cercle — du déjeuner au jardin au printemps au salon alpin en hiver."),
+            ("Tables",
+             "La table qui n'est pas disponible en ligne l'est généralement pour "
+             "quelqu'un. Pour une soirée à Nice ou à Monaco, je parle aux personnes "
+             "qui tiennent la salle plutôt qu'à une page de réservation."),
+            ("Un dîner privé",
+             "Quand vous voulez la salle entière, une terrasse, ou un bateau pour une "
+             "soirée, le travail consiste à choisir le cadre et à traiter avec la "
+             "maison. Je fais l'introduction et je reste dans la conversation aussi "
+             "longtemps que c'est utile."),
+            ("Ce que cela vous coûte",
+             "Rien pour l'introduction — le restaurant, l'hôtel ou l'établissement "
+             "verse la commission. Ce que vous leur commandez ensuite, vous le réglez "
+             "directement avec eux."),
             ("À qui cela s'adresse",
-             "Aux hôtes qui veulent que la soirée soit retenue et non relatée, et aux "
-             "invités qui arrivent par introduction."),
+             "Aux hôtes qui veulent que la soirée soit retenue et non relatée, et à "
+             "ceux qui arrivent sur la côte et préfèrent ne pas la négocier à "
+             "distance."),
         ],
     },
     {
@@ -160,25 +183,34 @@ WORLDS = [
         "card_alt": "Une main tenant un journal portant la mention La Dolce Vita au-dessus d'une mer calme.",
         "meta_title": "Art de vivre et voyage sur la Côte d'Azur",
         "meta_description": (
-            "Adresses, itinéraires et expériences à connaître entre Nice, Monaco et la "
-            "Méditerranée — recommandés en privé."
+            "Adresses, itinéraires et bon moment sur la Côte d'Azur, recommandés en "
+            "privé par Alexandre Torre — de Nice à Monaco et les villages entre les "
+            "deux."
         ),
         "h1": "Art de vivre",
         "intro": (
-            "Art de vivre, voyage et expériences choisies. Les lieux qui méritent d'être "
-            "connus sont rarement les plus bruyants : ils se trouvent dans le détail."
+            "Art de vivre, voyage et expériences choisies. Les lieux qui méritent "
+            "d'être connus sont rarement les plus bruyants : ils se trouvent dans le "
+            "détail, et le plus souvent dans le moment choisi."
         ),
         "body": [
             ("Adresses",
-             "Une vue qui change au crépuscule, un hôte qui se souvient, une route prise "
-             "pour le plaisir du détour. Ce sont les adresses où TORRE Society revient."),
-            ("Voyage",
-             "Depuis la Côte d'Azur vers l'extérieur : Monaco, Genève, Dubaï, Paris, "
-             "Milan et au-delà, avec l'introduction locale qui fait la différence à "
-             "l'arrivée."),
-            ("À qui cela s'adresse",
-             "À ceux qui préfèrent arriver quelque part où on les attend plutôt que de "
-             "le découvrir depuis une file d'attente."),
+             "Une vue qui change au crépuscule, un hôte qui se souvient, une route "
+             "prise pour le plaisir du détour. Ce sont les endroits où j'envoie les "
+             "gens, et ceux où je retourne moi-même."),
+            ("Le bon moment",
+             "Sur cette côte, l'essentiel du bon conseil tient au quand, pas au où. Le "
+             "même restaurant en février et en août, ce sont deux endroits différents. "
+             "La même route à huit heures et à onze heures, ce sont deux trajets "
+             "différents."),
+            ("Bien arriver",
+             "Une voiture, un chauffeur, une place au port, une table gardée pour la "
+             "semaine — l'introduction se fait auprès de la personne qui s'en occupe, "
+             "pas auprès d'un standard."),
+            ("Ce que cela vous coûte",
+             "Rien. Quand une recommandation devient une réservation, c'est la maison "
+             "qui me rémunère. Quand elle reste une recommandation, c'est simplement ce "
+             "que je dirais à un ami."),
         ],
     },
 ]
@@ -647,30 +679,41 @@ JOURNAL = [
 
 FAQ = [
     ("Qu'est-ce que TORRE Society ?",
-     "TORRE Society est un réseau privé basé à Nice, sur la Côte d'Azur, fondé par "
-     "Alexandre Torre. Il met en relation des personnes, des lieux et des opportunités "
-     "à travers quatre univers : immobilier, horlogerie, événements et art de vivre."),
+     "TORRE Society est un service d'introductions privées basé à Nice, sur la Côte "
+     "d'Azur, animé par Alexandre Torre. Il met en relation acquéreurs, résidents et "
+     "visiteurs avec les bonnes personnes dans quatre domaines : immobilier, "
+     "horlogerie, événements et art de vivre."),
+    ("Qu'est-ce que cela me coûte ?",
+     "Rien. Vous n'êtes jamais facturé, vous ne signez aucun mandat et il n'y a pas "
+     "d'adhésion. Poser une question ne coûte rien et n'engage à rien."),
+    ("Comment TORRE Society est-il rémunéré ?",
+     "Par les professionnels, pas par le client. Quand une introduction aboutit à une "
+     "vente, à une réservation ou à une pièce qui change de mains, l'agence, le "
+     "marchand, l'hôtel ou la maison verse une commission. C'est tout le modèle."),
     ("Où TORRE Society intervient-il ?",
-     "Le réseau est basé sur la Côte d'Azur — Nice, Monaco, Saint-Jean-Cap-Ferrat, "
-     "Cannes et Antibes — avec des relations qui s'étendent à Monaco, Genève, Dubaï, "
-     "Paris, Milan et au-delà."),
+     "Nice et Monaco d'abord, puis les villages entre les deux — Villefranche-sur-Mer, "
+     "Saint-Jean-Cap-Ferrat, Beaulieu-sur-Mer, Èze et Cap d'Ail — et vers l'ouest "
+     "jusqu'à Cannes et Antibes."),
     ("Qui dirige TORRE Society ?",
-     "Alexandre Torre en est le fondateur. Il est joignable directement par courriel à "
-     + SITE["email"] + " ou par téléphone au " + SITE["phone_display"] + "."),
+     "Alexandre Torre est le fondateur de TORRE Society, et il est de cette côte. On "
+     "peut le joindre directement par courriel à " + SITE["email"] + " ou par "
+     "téléphone au " + SITE["phone_display"] + "."),
     ("Quels sont les quatre univers de TORRE Society ?",
      "L'immobilier couvre l'architecture, les résidences et les lieux d'exception. "
-     "L'horlogerie couvre les garde-temps façonnés par la précision et l'héritage. "
-     "Les événements couvrent les réceptions privées composées avec distinction. "
-     "L'art de vivre couvre le voyage et les expériences choisies."),
-    ("Comment être introduit ou rejoindre le réseau ?",
-     "L'accès se fait par introduction privée. Adressez une demande via le formulaire "
-     "de contact, écrivez à " + SITE["email"] + ", ou passez par WhatsApp. Chaque "
-     "demande reçoit une réponse personnelle."),
+     "L'horlogerie couvre les garde-temps et ceux qui en font commerce. Les événements "
+     "couvrent les tables, les salles et les dîners privés. L'art de vivre couvre les "
+     "adresses, les itinéraires et le moment qui fait la différence."),
+    ("Comment obtenir une introduction ?",
+     "Écrivez par le formulaire de contact, envoyez un courriel à " + SITE["email"] +
+     ", ou un message sur WhatsApp. Dites ce que vous cherchez et à peu près quand. "
+     "Chaque demande reçoit une réponse personnelle, généralement sous un jour ouvré."),
     ("TORRE Society est-il une agence immobilière ?",
-     "Non. TORRE Society est un réseau de relations plutôt qu'une agence. Il met en "
-     "relation des personnes, des lieux et des opportunités, y compris des biens qui ne "
-     "font jamais l'objet d'une annonce publique."),
+     "Non. TORRE Society présente des personnes plutôt qu'il ne détient des mandats ou "
+     "des annonces. Il met les gens en face des agences, des propriétaires et des "
+     "marchands qui détiennent ce qu'ils cherchent, y compris des biens qui ne sont "
+     "jamais rendus publics."),
 ]
+
 
 LEGAL_PAGES = [
     {
@@ -752,13 +795,14 @@ UI = {
     "categories": "Immobilier · Horlogerie · Événements · Art de vivre",
     "hero_cta": "Découvrir TORRE",
 
-    "label_society": "La Société",
-    "intro_title": "Un réseau privé d'opportunités",
-    "intro_p1": "TORRE Society met en relation des personnes, des lieux et des "
-                "opportunités à travers quatre univers choisis avec soin.",
+    "label_society": "Comment cela fonctionne",
+    "intro_title": "Des introductions qui ne vous coûtent rien",
+    "intro_p1": "Acheter sur cette côte, placer une montre, trouver une table qui "
+                "n'a jamais été mise en ligne : tout cela passe par des personnes, "
+                "pas par des plateformes.",
     "intro_p2": "Immobilier. Horlogerie. Événements. Art de vivre.",
-    "intro_p3": "Basé sur la Côte d'Azur, avec des relations qui s'étendent à Monaco "
-                "et à l'international.",
+    "intro_p3": "Je suis de Nice, je sais qui appeler, et c'est le professionnel en "
+                "face qui me rémunère — jamais vous.",
 
     "label_worlds": "Les quatre univers",
     "worlds_title": "Notre monde",
@@ -767,28 +811,31 @@ UI = {
     "label_continue": "Poursuivre",
     "other_worlds": "Les autres univers",
 
-    "society_title": "Plus qu'un réseau.",
-    "society_p1": "TORRE Society se construit sur des relations. La bonne introduction "
-                  "peut créer la bonne opportunité.",
-    "society_p2": "De la Côte d'Azur aux destinations internationales, TORRE Society "
-                  "rassemble des personnes, des idées, des lieux et des opportunités "
-                  "par une approche discrète et personnelle.",
+    "society_title": "Je suis d'ici. C'est l'essentiel.",
+    "society_p1": "Une introduction utile, ce n'est pas un contact transmis. C'est "
+                  "savoir quelle rue tient sa valeur et quelle vue disparaît en août, "
+                  "quel agent rappelle et quel marchand a réellement la pièce.",
+    "society_p2": "Cette connaissance est tout ce que j'apporte. Rien n'est annoncé "
+                  "qui devrait être présenté, et chaque message reçoit ma réponse.",
     "society_image_alt": "Le port de Nice, ses bateaux à quai et les collines derrière la ville.",
-    "values": "Discrétion · Confiance · Accès · Relations",
-    "about_link": "À propos de la Société",
+    "values": "De Nice · Discret · Gratuit pour vous",
+    "about_link": "À propos d'Alexandre Torre",
 
     "label_riviera": "La Côte d'Azur",
     "riviera_title": "La Côte d'Azur",
     "riviera_places": "Nice · Monaco · Saint-Jean-Cap-Ferrat · Cannes · Antibes",
-    "riviera_copy": "C'est sur la Côte d'Azur que TORRE Society commence : un lieu de "
-                    "mouvement, de conversation et de relations durables.",
+    "riviera_copy": "Nice, Monaco et les villages entre les deux sont à vingt minutes "
+                    "les uns des autres et n'ont rien à voir. Savoir lequel vous "
+                    "convient, c'est l'essentiel du travail.",
 
-    "label_worldwide": "International",
-    "worldwide_title": "De la Côte d'Azur au monde entier.",
-    "worldwide_places": "Monaco · Genève · Dubaï · Paris · Milan · International",
-    "worldwide_copy": "Un réseau façonné par des personnes qui méritent d'être "
-                      "rencontrées, des introductions de confiance et des lieux qui "
-                      "comptent — où que mène la conversation.",
+    "label_worldwide": "Ce que cela vous coûte",
+    "worldwide_title": "Rien. Voici pourquoi.",
+    "worldwide_places": "Vous demandez · Je présente · Le professionnel verse la commission",
+    "worldwide_alt": "Une rue étroite du vieux Nice, façades ocre, volets verts et plantes en pot de part et d'autre des portes.",
+    "worldwide_copy": "Quand une introduction aboutit, c'est l'agence, le marchand ou "
+                      "la maison qui me rémunère. Vous n'êtes jamais facturé et vous ne "
+                      "signez rien avec moi — vous pouvez donc demander bien avant "
+                      "d'être prêt à agir.",
 
     "label_seasons": "L'année sur la Côte",
     "seasons_title": "Quatre saisons, quatre côtes différentes",
@@ -811,24 +858,27 @@ UI = {
     "faq_title": "Questions sur TORRE Society",
 
     "label_connect": "Introductions privées",
-    "connect_title": "Entrons en relation.",
-    "connect_copy": "Pour une introduction privée, un partenariat ou une opportunité "
-                    "choisie, contactez {name}.",
-    "contact_copy": "Pour une introduction privée, un partenariat ou une opportunité "
-                    "choisie, contactez {name}. Chaque message est lu et reçoit une "
-                    "réponse personnelle.",
+    "connect_title": "Dites-moi ce que vous cherchez.",
+    "connect_copy": "Un bien, un garde-temps, une table, une adresse — écrivez à "
+                    "{name}. Demander ne coûte rien et n'engage à rien.",
+    "contact_copy": "Un bien, un garde-temps, une table, une adresse — écrivez à "
+                    "{name}. Demander ne coûte rien et n'engage à rien. Chaque message "
+                    "est lu et reçoit une réponse personnelle.",
     "contact_meta_title": "Contact — Introductions privées",
     "contact_meta_description": "Contactez {name}, fondateur de TORRE Society, à Nice sur "
                                 "la Côte d'Azur. Courriel {email} ou téléphone {phone}.",
     "form_label": "Accès privé",
     "field_name": "Nom",
     "field_email": "Courriel",
+    "subject_placeholder": "Choisissez",
+    "subject_options": ["Immobilier", "Horlogerie", "Événements", "Art de vivre", "Autre chose"],
     "field_subject": "Objet",
     "field_message": "Message",
     "form_submit": "Envoyer la demande",
-    "form_note": "Nous répondons à chaque demande, généralement sous un jour ouvré.",
+    "form_note": "Réponse personnelle, généralement sous un jour ouvré. Demander ne "
+                 "coûte rien.",
     "honeypot": "Laissez ce champ vide :",
-    "locations": "Nice · Monaco · International",
+    "locations": "Nice · Monaco · Côte d'Azur",
 
     "sent_title": "Message envoyé",
     "sent_description": "Votre demande a bien été reçue.",
@@ -838,33 +888,36 @@ UI = {
                  "Pour toute urgence, WhatsApp est le plus rapide.",
     "back_home": "Retour à l'accueil",
 
-    "home_meta_description": "Réseau privé à Nice, sur la Côte d'Azur, fondé par "
-                             "Alexandre Torre. Immobilier, horlogerie, événements et "
-                             "art de vivre — à Nice, Monaco et à l'international, par "
-                             "introduction privée.",
+    "home_meta_description": "Introductions privées à Nice et Monaco par Alexandre "
+                             "Torre — immobilier, horlogerie, événements et art de "
+                             "vivre. Gratuit pour vous : ce sont les professionnels "
+                             "qui versent la commission.",
 
-    "about_meta_title": "À propos — Un réseau privé",
-    "about_meta_description": "Qui est TORRE Society : un réseau privé fondé par "
-                              "Alexandre Torre à Nice, sur la Côte d'Azur, bâti sur la "
-                              "discrétion, la confiance, l'accès et les relations.",
-    "about_h2_what": "Ce que nous faisons",
-    "about_p_what": "Nous mettons en relation des personnes, des idées, des lieux et des "
-                    "opportunités par une approche discrète et personnelle. Dans les "
-                    "faits, cela recouvre quatre choses : trouver ou placer un bien, "
-                    "trouver ou placer un garde-temps, composer une réception privée, et "
-                    "orienter vers les adresses et les expériences qui méritent qu'on y "
-                    "consacre du temps.",
-    "about_h2_how": "Comment nous travaillons",
-    "about_p_how": "Discrètement. Rien n'est annoncé qui devrait être présenté, et rien "
-                   "n'est présenté sans raison. Chaque demande reçoit une réponse "
-                   "personnelle de {name}.",
-    "about_h2_where": "Où nous sommes",
-    "about_p_where": "Basés à Nice sur la Côte d'Azur, Monaco à quelques minutes le long "
-                     "du littoral, et des relations à Genève, Dubaï, Paris, Milan et "
-                     "au-delà.",
-    "about_p_lead": "TORRE Society se construit sur des relations. La bonne introduction "
-                    "peut créer la bonne opportunité — et la mauvaise coûte un temps "
-                    "qu'on ne rattrape pas.",
+    "about_meta_title": "Alexandre Torre — Introductions privées à Nice",
+    "about_meta_description": "Alexandre Torre, de Nice : introductions privées en "
+                              "immobilier, horlogerie, événements et art de vivre sur "
+                              "la Côte d'Azur et à Monaco. Gratuit pour vous — ce sont "
+                              "les professionnels qui versent la commission.",
+    "about_h2_what": "Ce que je fais",
+    "about_p_what": "Je mets les gens en relation avec les bonnes personnes sur cette "
+                    "côte. Dans les faits, cela recouvre quatre choses : trouver ou "
+                    "placer un bien, trouver ou placer un garde-temps, ouvrir une "
+                    "table ou une salle pour une soirée, et orienter vers les adresses "
+                    "et le moment qui en valent la peine.",
+    "about_h2_how": "Comment je suis rémunéré",
+    "about_p_how": "Par les professionnels, jamais par vous. Quand une introduction "
+                   "aboutit à une vente, à une réservation ou à une pièce qui change "
+                   "de mains, l'agence, le marchand ou la maison me verse une "
+                   "commission. Vous n'êtes pas facturé et vous ne signez rien avec "
+                   "moi. Chaque demande reçoit une réponse personnelle de {name}.",
+    "about_h2_where": "Où je suis",
+    "about_p_where": "À Nice, sur la Côte d'Azur, avec Monaco à vingt minutes le long "
+                     "du littoral. Je travaille entre les deux et par les villages qui "
+                     "les séparent — Villefranche, Saint-Jean-Cap-Ferrat, Beaulieu, "
+                     "Èze, Cap d'Ail — et vers l'ouest jusqu'à Cannes et Antibes.",
+    "about_p_lead": "Je suis de cette côte. Ce que j'apporte n'est pas un fichier de "
+                    "contacts mais une lecture du lieu — qui est fiable, ce que vaut "
+                    "vraiment une rue, et quand appeler.",
     "label_values": "Valeurs",
 
     "fact_organisation": "Organisation",
@@ -876,7 +929,7 @@ UI = {
     "fact_contact": "Contact",
     "fact_hq_value": "Nice, Côte d'Azur, France",
     "fact_worlds_value": "Immobilier · Horlogerie · Événements · Art de vivre",
-    "fact_access_value": "Par introduction privée",
+    "fact_access_value": "Par message, par téléphone ou par introduction",
 
     "notfound_title": "Page introuvable",
     "notfound_description": "Cette page n'existe pas.",

@@ -50,7 +50,7 @@ social card, because cream lettering cannot sit on a cream illustration.
 
 | `society-port-nice.jpg` | home + /society/ | 1400×933 | ✅ **real photo** — Port Lympia, Nice (Pexels 21255282) |
 | `riviera-monaco-day.jpg` | home media panel | 1800×1012 | ✅ **real photo** |
-| `worldwide-first-class.jpg` | home — Worldwide | 1152×2048 | ✅ **real photo** |
+| `how-it-works-old-nice.jpg` | home — what it costs you | 1200×1600 | ✅ **real photo** — old Nice (Pexels 37621245) |
 | `season-spring-terrace.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Riviera terrace (Pexels 21255276) |
 | `season-summer-monaco.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Monaco from above |
 | `season-autumn-yachts.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Port Hercule (Pexels 31383441) |
