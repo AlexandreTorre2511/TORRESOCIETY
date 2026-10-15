@@ -18,11 +18,11 @@ get() { # get <pexels-id> <target.jpg>
 
 echo "Downloading Pexels photographs…"
 get 2261165  lifestyle-riviera.jpg
-get 2261165  season-spring-garden.jpg
 get 2261165  journal-places.jpg
-get 21255276 season-winter-alpine.jpg
+get 21255276 season-spring-terrace.jpg
+get 31383441 season-autumn-yachts.jpg
+get 15485078 season-winter-menton.jpg
 get 21255276 journal-nice-monaco.jpg
-get 19630583 season-autumn-collector.jpg
 get 11956743 journal-morning-riviera.jpg
 get 1503520  journal-private-dinner.jpg
 

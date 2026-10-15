@@ -184,26 +184,30 @@ WORLDS = [
 ]
 
 SEASONS = [
-    {"index": "01", "label": "Printemps", "title": "La Table au jardin",
-     "image": "season-spring-garden.jpg",
-     "alt": "Agrumes ombrageant une table de déjeuner privé au printemps.",
-     "copy": "Un déjeuner privé parmi les agrumes, quand la saison commence lentement "
-             "et que les présentations se font d'elles-mêmes."},
-    {"index": "02", "label": "Été", "title": "La Régate de minuit",
+    {"index": "01", "label": "Printemps", "title": "La côte se réveille",
+     "image": "season-spring-terrace.jpg",
+     "alt": "Terrasse de pierre à mosaïque de galets, pins parasols et mer calme en contrebas.",
+     "copy": "Mars appartient aux jardins et à personne d'autre. Le calendrier ne se "
+             "remplit qu'à la fin : Cannes dans la seconde quinzaine de mai, le Grand "
+             "Prix de Monaco le week-end suivant. Les tarifs et la circulation suivent."},
+    {"index": "02", "label": "Été", "title": "La longue saison",
      "image": "season-summer-monaco.jpg",
-     "alt": "Vue du port et du circuit de Monaco au crépuscule.",
-     "copy": "Une soirée sur l'eau, de la dernière lumière sur la côte à une table "
-             "réservée après la nuit tombée."},
-    {"index": "03", "label": "Automne", "title": "Le Week-end du collectionneur",
-     "image": "season-autumn-collector.jpg",
-     "alt": "Lumière d'automne sur une réunion discrète de collectionneurs.",
-     "copy": "Une réunion discrète autour de pièces à provenance, de conversations "
-             "posées et d'un cercle qui apprécie les deux."},
-    {"index": "04", "label": "Hiver", "title": "Le Salon alpin",
-     "image": "season-winter-alpine.jpg",
-     "alt": "Village alpin enneigé au crépuscule.",
-     "copy": "Quelques jours au-dessus du bruit : intérieurs chaleureux, montres rares "
-             "et la compagnie qui justifie le voyage."},
+     "alt": "Monaco vu d'en haut : le port Hercule, ses yachts et le rocher en plein jour.",
+     "copy": "Le Nice Jazz Festival fin juillet, les feux d'artifice au-dessus des "
+             "baies, et le bord de mer à l'arrêt dès midi. Ceux qui vivent ici bougent "
+             "tôt et tard, et laissent le milieu de la journée au mois d'août."},
+    {"index": "03", "label": "Automne", "title": "Les mois les mieux gardés",
+     "image": "season-autumn-yachts.jpg",
+     "alt": "Étraves de yachts amarrés côte à côte dans le port Hercule, à Monaco.",
+     "copy": "Le Monaco Yacht Show ouvre fin septembre, les vignes de Bellet au-dessus "
+             "de Nice se vendangent les mêmes semaines, et la mer reste chaude jusqu'en "
+             "octobre. Pour visiter un bien correctement, il n'y a pas meilleure saison."},
+    {"index": "04", "label": "Hiver", "title": "La côte sans la foule",
+     "image": "season-winter-menton.jpg",
+     "alt": "Char entièrement construit en citrons et en oranges à la Fête du Citron de Menton.",
+     "copy": "Le Rallye Monte-Carlo ouvre janvier. Le Carnaval de Nice et la Fête du "
+             "Citron à Menton occupent février. Et Isola 2000 et Auron sont à une heure "
+             "et demie du bord de mer — ski le matin, dîner sur la côte."},
 ]
 
 JOURNAL = [
@@ -785,11 +789,11 @@ UI = {
                       "rencontrées, des introductions de confiance et des lieux qui "
                       "comptent — où que mène la conversation.",
 
-    "label_seasons": "Par introduction privée",
-    "seasons_title": "Certaines opportunités se présentent mieux en privé",
-    "seasons_copy": "Quatre moments dans l'année, chacun avec son rythme, son décor et "
-                    "son cercle. TORRE Society ouvre la bonne porte, discrètement.",
-    "season_cta": "Introduction privée",
+    "label_seasons": "L'année sur la Côte",
+    "seasons_title": "Quatre saisons, quatre côtes différentes",
+    "seasons_copy": "Rien ne fonctionne ici en février comme en août. Ce qui se passe "
+                    "et quand, et ce que cela change pour qui veut acheter, venir, ou "
+                    "simplement choisir le bon moment.",
 
     "label_journal": "Le Journal",
     "journal_title": "Notes sur les lieux, les objets et l'art de bien arriver.",
