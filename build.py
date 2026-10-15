@@ -581,7 +581,7 @@ def build_home() -> None:
 <p class="lead" style="margin-top:1.75rem">{esc(UI["worldwide_copy"])}</p>
 </div>
 <div class="reveal">
-{picture('worldwide-first-class.jpg', 'A First Class cabin seat with champagne and olives served before departure.',
+{picture('how-it-works-old-nice.jpg', UI["worldwide_alt"],
          cls='split__media split__media--inset', width=942, height=1174,
          sizes='(min-width:60rem) 52vw, 85vw')}
 </div>
@@ -889,6 +889,9 @@ def build_article(a: dict, next_a: dict, other_a: dict) -> None:
 
 
 def build_contact() -> None:
+    subject_options = "".join(
+        f'<option value="{esc(o)}">{esc(o)}</option>' for o in UI["subject_options"]
+    )
     path = "/contact/"
     trail = [("Home", "/"), ("Contact", path)]
     structured = [organization_node(), person_node(), website_node(),
@@ -947,7 +950,10 @@ def build_contact() -> None:
 </div>
 <div class="field field--full">
 <label for="subject">{esc(UI["field_subject"])}</label>
-<input class="control" id="subject" name="subject" type="text" required>
+<select class="control" id="subject" name="subject" required>
+<option value="" disabled selected>{esc(UI["subject_placeholder"])}</option>
+{subject_options}
+</select>
 </div>
 <div class="field field--full">
 <label for="message">{esc(UI["field_message"])}</label>

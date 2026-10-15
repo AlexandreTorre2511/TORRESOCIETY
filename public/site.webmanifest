@@ -1,7 +1,7 @@
 {
   "name": "TORRE Society",
   "short_name": "TORRE",
-  "description": "TORRE Society is a private network based in Nice on the French Riviera, founded by Alexandre Torre. It connects people, places and opportunities across four worlds \u2014 realty, watches, events and lifestyle \u2014 in Nice, Monaco and internationally, by private introduction.",
+  "description": "TORRE Society is a private introduction service in Nice, on the French Riviera, run by Alexandre Torre. It connects buyers, residents and visitors with the right people across realty, watches, events and lifestyle, in Nice and Monaco. Introductions cost the client nothing: TORRE Society is paid a commission by the professionals it introduces, never by the person asking.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#faf9f1",

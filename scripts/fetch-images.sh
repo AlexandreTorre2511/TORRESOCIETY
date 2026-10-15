@@ -22,6 +22,7 @@ get 2261165  journal-places.jpg
 get 21255276 season-spring-terrace.jpg
 get 31383441 season-autumn-yachts.jpg
 get 15485078 season-winter-menton.jpg
+get 37621245 how-it-works-old-nice.jpg
 get 21255276 journal-nice-monaco.jpg
 get 11956743 journal-morning-riviera.jpg
 get 1503520  journal-private-dinner.jpg
