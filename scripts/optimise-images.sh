@@ -46,8 +46,8 @@ fit 1200 55 journal-morning-riviera.jpg journal-places.jpg journal-nice-monaco.j
             journal-the-watch.jpg journal-private-dinner.jpg journal-return.jpg
 
 echo "Season cards (quarter width)"
-fit 800 55 season-spring-garden.jpg season-summer-monaco.jpg \
-           season-autumn-collector.jpg season-winter-alpine.jpg
+fit 800 55 season-spring-terrace.jpg season-summer-monaco.jpg \
+           season-autumn-yachts.jpg season-winter-menton.jpg
 
 echo
 echo "Total: $(du -sh "$DIR" | cut -f1)"

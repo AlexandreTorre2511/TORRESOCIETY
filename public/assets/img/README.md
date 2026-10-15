@@ -45,10 +45,10 @@ social card, because cream lettering cannot sit on a cream illustration.
 | `society-captain-watch.jpg` | home + /society/ | 2400×1500 | **TO REPLACE** (`MAHXO1r5ID4`) |
 | `riviera-monaco-day.jpg` | home media panel | 1800×1012 | ✅ **real photo** |
 | `worldwide-first-class.jpg` | home — Worldwide | 1152×2048 | ✅ **real photo** |
-| `season-spring-garden.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 2261165 |
-| `season-summer-monaco.jpg` | home seasons | 1500×2000 | **TO REPLACE** (`MAHXRFhQZKc`) |
-| `season-autumn-collector.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 19630583 |
-| `season-winter-alpine.jpg` | home seasons | 1500×2000 | TO REPLACE — currently Pexels 21255276 |
+| `season-spring-terrace.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Riviera terrace (Pexels 21255276) |
+| `season-summer-monaco.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Monaco from above |
+| `season-autumn-yachts.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Port Hercule (Pexels 31383441) |
+| `season-winter-menton.jpg` | home seasons | 1500×2000 | ✅ **real photo** — Fête du Citron, Menton (Pexels 15485078) |
 | `journal-morning-riviera.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 11956743 |
 | `journal-places.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 2261165 |
 | `journal-nice-monaco.jpg` | journal | 1600×900 | TO REPLACE — currently Pexels 21255276 |
