@@ -25,8 +25,8 @@ SITE = {
     "postal_code": "06000",
     "latitude": 43.7102,
     "longitude": 7.2620,
-    "areas": ["Nice", "Monaco", "Saint-Jean-Cap-Ferrat", "Cannes", "Antibes",
-              "Geneva", "Dubai", "Paris", "Milan"],
+    "areas": ["Nice", "Monaco", "Saint-Jean-Cap-Ferrat", "Villefranche-sur-Mer",
+              "Beaulieu-sur-Mer", "Èze", "Cap d'Ail", "Cannes", "Antibes"],
     "instagram": "",          # e.g. "https://www.instagram.com/torresociety"
     "linkedin": "",
     "founding_year": 2024,
@@ -42,10 +42,11 @@ SITE = {
 
 # --- One-line summary reused by AI answer engines and social cards ---------
 BOILERPLATE = (
-    "TORRE Society is a private network based in Nice on the French Riviera, "
-    "founded by Alexandre Torre. It connects people, places and opportunities "
-    "across four worlds — realty, watches, events and lifestyle — in Nice, "
-    "Monaco and internationally, by private introduction."
+    "TORRE Society is a private introduction service in Nice, on the French "
+    "Riviera, run by Alexandre Torre. It connects buyers, residents and visitors "
+    "with the right people across realty, watches, events and lifestyle, in Nice "
+    "and Monaco. Introductions cost the client nothing: TORRE Society is paid a "
+    "commission by the professionals it introduces, never by the person asking."
 )
 
 NAV = [
@@ -72,27 +73,34 @@ WORLDS = [
         "alt": "Contemporary two-storey villa in warm light at dusk, seen across its lawn.",
         "meta_title": "Luxury Real Estate — Riviera & Monaco",
         "meta_description": (
-            "Private introductions to villas, apartments and exceptional properties "
-            "in Nice, Monaco, Cap-Ferrat, Cannes and Antibes — off-market included."
+            "Private introductions to villas and apartments in Nice, Monaco, "
+            "Cap-Ferrat, Cannes and Antibes, off-market included. Free for the "
+            "buyer — the professional side pays the commission."
         ),
         "h1": "Realty",
         "intro": (
             "Architecture, residences and exceptional places, introduced privately. "
-            "TORRE Society works on the French Riviera and in Monaco, where the most "
-            "interesting properties rarely reach a public listing."
+            "On this coast the properties worth seeing often move between people "
+            "before they reach a listing, and the difference between a good address "
+            "and a bad one is rarely visible in a photograph."
         ),
         "body": [
             ("How it works",
-             "A property search begins with a conversation, not a portal. We listen for "
-             "what the brief does not say — the view that matters, the street that does "
-             "not, the timing that cannot be rushed — then open the right doors quietly."),
-            ("Where we operate",
-             "Nice, Monaco, Saint-Jean-Cap-Ferrat, Cannes and Antibes form the core. "
-             "Introductions extend to Geneva, Dubai, Paris, Milan and further, through "
-             "people we already know and trust."),
+             "It begins with a conversation, not a portal. I listen for what the brief "
+             "does not say — the view that matters, the street that does not, the "
+             "timing that cannot be rushed — then introduce you to the agent, the "
+             "owner or the developer who actually holds what you are describing."),
+            ("What it costs you",
+             "Nothing. When a sale completes, the commission is paid by the "
+             "professional side. You are never invoiced by me, and you sign no "
+             "mandate with me."),
+            ("Where",
+             "Nice and Monaco first, then Villefranche, Saint-Jean-Cap-Ferrat, "
+             "Beaulieu, Èze, Cap d'Ail, Cannes and Antibes. Twenty minutes of coast "
+             "separates places that have nothing in common."),
             ("Who it is for",
-             "Buyers, sellers and owners who value discretion over exposure, and who "
-             "would rather be introduced than advertised to."),
+             "Buyers arriving from abroad who need the ground read for them, and "
+             "residents who know the coast already and want the door opened quietly."),
         ],
     },
     {
@@ -108,9 +116,9 @@ WORLDS = [
         "alt": "A chronograph on the wrist of a hand skimming golden water at sunset.",
         "meta_title": "Fine & Collectible Timepieces",
         "meta_description": (
-            "TORRE Society Watches: discreet introductions to collectible and "
-            "contemporary timepieces, dealers and collectors between Nice, Monaco, "
-            "Geneva and Dubai."
+            "TORRE Society Watches: discreet introductions to dealers, collectors "
+            "and specialists in Nice and Monaco. Free for the collector — the trade "
+            "pays the commission."
         ),
         "h1": "Watches",
         "intro": (
@@ -119,16 +127,20 @@ WORLDS = [
             "noticed only by those who look closely."
         ),
         "body": [
-            ("What we look for",
+            ("How it works",
+             "Looking for a piece or placing one, the useful move is the same: being "
+             "put in front of someone who is straight about provenance, condition and "
+             "price. I make the introduction; the conversation is yours."),
+            ("What it costs you",
+             "Nothing. The dealer or the house pays the commission when a piece "
+             "changes hands. You are never charged for an introduction, or for an "
+             "opinion on something you are being offered elsewhere."),
+            ("What is worth looking for",
              "Pieces that reward patience, provenance and a well-trained eye, rather "
              "than pieces that simply reward attention."),
-            ("How introductions work",
-             "Between Nice, Monaco, Geneva and Dubai, the collecting world moves through "
-             "relationships. We introduce collectors, dealers and specialists to one "
-             "another when the fit is genuine — and stay out of the way when it is not."),
             ("Who it is for",
-             "Collectors buying or placing a piece, and anyone who would rather have one "
-             "trusted conversation than ten unverified ones."),
+             "Collectors buying or placing a piece, and anyone who would rather have "
+             "one trustworthy conversation than ten unverified ones."),
         ],
     },
     {
@@ -144,26 +156,31 @@ WORLDS = [
         "alt": "Fireworks above guests gathered on garden steps overlooking a lake at night.",
         "meta_title": "Private Events in Nice & Monaco",
         "meta_description": (
-            "TORRE Society Events: private dinners, gatherings and seasonal moments on "
-            "the French Riviera and in Monaco — curated with discretion, by invitation."
+            "Tables, rooms and private dinners in Nice and Monaco — introduced to the "
+            "people who run them. Free for the host: the venue pays the commission."
         ),
         "h1": "Events",
         "intro": (
-            "Memorable moments, curated with distinction. Some evenings need very little "
-            "decoration: a considered menu, a room with a view, a small table and the "
-            "right conversation are enough."
+            "Memorable evenings need very little decoration: a considered menu, a room "
+            "with a view, a small table and the right conversation. What they do need "
+            "is someone the house already knows."
         ),
         "body": [
-            ("Private dinners",
-             "In Monaco and along the coast, the most memorable dinners are the ones "
-             "that feel discovered rather than announced. We shape the evening around "
-             "the table, the view and the people invited to share it."),
-            ("Seasonal gatherings",
-             "Four moments in the year, each with its own rhythm, setting and circle — "
-             "from a garden lunch in spring to an alpine salon in winter."),
+            ("Tables",
+             "The table that is not available online is usually available to someone. "
+             "For an evening in Nice or Monaco, I speak to the people who run the room "
+             "rather than to a booking page."),
+            ("A private dinner",
+             "When you want the whole room, a terrace, or a boat for an evening, the "
+             "work is choosing the setting and dealing with the house. I make the "
+             "introduction and stay in the conversation for as long as it is useful."),
+            ("What it costs you",
+             "Nothing for the introduction — the restaurant, hotel or venue pays the "
+             "commission. What you then commission from them, you settle with them "
+             "directly."),
             ("Who it is for",
-             "Hosts who want the evening to be remembered and not reported, and guests "
-             "who arrive by introduction."),
+             "Hosts who want the evening remembered and not reported, and anyone "
+             "arriving on the coast who would rather not negotiate it from a distance."),
         ],
     },
     {
@@ -179,49 +196,59 @@ WORLDS = [
         "alt": "A hand holding a newspaper reading La Dolce Vita above a calm sea.",
         "meta_title": "Riviera Lifestyle & Art de Vivre",
         "meta_description": (
-            "TORRE Society Lifestyle: addresses, routes and experiences worth knowing "
-            "between Nice, Monaco and the wider Mediterranean — recommended privately."
+            "Addresses, routes and timing on the Riviera, recommended privately by "
+            "Alexandre Torre — from Nice to Monaco and the villages between them."
         ),
         "h1": "Lifestyle",
         "intro": (
             "Art de vivre, travel and refined experiences. The places worth knowing are "
-            "rarely the loudest — they are found in the details."
+            "rarely the loudest — they are found in the detail, and usually in the "
+            "timing."
         ),
         "body": [
             ("Addresses",
              "A view that changes at dusk, a host who remembers, a route taken for the "
-             "pleasure of the detour. These are the addresses TORRE Society returns to."),
-            ("Travel",
-             "From the Riviera outward: Monaco, Geneva, Dubai, Paris, Milan and beyond, "
-             "with the local introduction that makes the difference on arrival."),
-            ("Who it is for",
-             "Anyone who would rather arrive somewhere already expected than discover it "
-             "from a queue."),
+             "pleasure of the detour. These are the places I send people to, and the "
+             "ones I go back to myself."),
+            ("Timing",
+             "Most good advice about this coast is a matter of when, not where. The "
+             "same restaurant in February and in August is two different places. The "
+             "same road at eight and at eleven is two different drives."),
+            ("Arriving well",
+             "A car, a driver, a berth, a table held for the week — the introduction is "
+             "to the person who runs it, not to a booking line."),
+            ("What it costs you",
+             "Nothing. Where a recommendation becomes a booking, the house pays me. "
+             "Where it stays a recommendation, it is simply what I would tell a friend."),
         ],
     },
 ]
 
 SEASONS = [
-    {"index": "01", "label": "Spring", "title": "The Garden Table",
-     "image": "season-spring-garden.jpg",
-     "alt": "Citrus trees shading a private lunch table in spring.",
-     "copy": "A private lunch among citrus trees, where the season begins slowly and "
-             "introductions feel entirely natural."},
-    {"index": "02", "label": "Summer", "title": "The Midnight Regatta",
+    {"index": "01", "label": "Spring", "title": "The Coast Wakes Up",
+     "image": "season-spring-terrace.jpg",
+     "alt": "A stone terrace with a pebble mosaic and umbrella pines, above a calm sea.",
+     "copy": "March belongs to the gardens and to nobody else. The calendar only fills "
+             "at the end: Cannes in the second half of May, the Monaco Grand Prix the "
+             "weekend after. Rates and traffic follow the same curve."},
+    {"index": "02", "label": "Summer", "title": "The Long Season",
      "image": "season-summer-monaco.jpg",
-     "alt": "View of the Monaco harbour and circuit at dusk.",
-     "copy": "An evening on the water, from the last light on the Riviera to a table "
-             "reserved after dark."},
-    {"index": "03", "label": "Autumn", "title": "The Collector's Weekend",
-     "image": "season-autumn-collector.jpg",
-     "alt": "Autumn light over a quiet collectors' gathering.",
-     "copy": "A discreet gathering for pieces with provenance, considered conversation "
-             "and a circle that values both."},
-    {"index": "04", "label": "Winter", "title": "The Alpine Salon",
-     "image": "season-winter-alpine.jpg",
-     "alt": "Snow-covered alpine village at dusk.",
-     "copy": "A few days above the noise: warm interiors, rare watches and the kind of "
-             "company worth travelling for."},
+     "alt": "Monaco from above: Port Hercule, its yachts and the headland in full daylight.",
+     "copy": "The Nice Jazz Festival in late July, fireworks over the bays, and the "
+             "coast road at a standstill by midday. People who live here move early and "
+             "late, and leave the middle of the day to August."},
+    {"index": "03", "label": "Autumn", "title": "The Best-Kept Months",
+     "image": "season-autumn-yachts.jpg",
+     "alt": "Superyacht bows moored side by side in Port Hercule, Monaco.",
+     "copy": "The Monaco Yacht Show opens in late September, the Bellet vines above "
+             "Nice are picked the same weeks, and the sea stays warm into October. "
+             "For seeing a property properly, there is no better season."},
+    {"index": "04", "label": "Winter", "title": "The Coast Without the Crowd",
+     "image": "season-winter-menton.jpg",
+     "alt": "A float built entirely from lemons and oranges at the Menton citrus festival.",
+     "copy": "The Monte-Carlo Rally opens January. The Nice Carnival and Menton's "
+             "citrus festival fill February. And Isola 2000 and Auron sit ninety "
+             "minutes from the seafront — ski in the morning, dinner on the coast."},
 ]
 
 JOURNAL = [
@@ -231,8 +258,8 @@ JOURNAL = [
         "title": "A Morning on the Riviera",
         "excerpt": "The coast before the crowds: coffee, salt air and the quiet "
                    "intelligence of an early start.",
-        "image": "journal-morning-riviera.jpg",
-        "alt": "Early morning light on the Mediterranean coastline.",
+        "image": "journal-nice-dawn-beach.jpg",
+        "alt": "Gulls on the pebble beach at Nice, the Baie des Anges still grey in the early light.",
         "date": "2026-03-18",
         "meta_description": "The French Riviera before the crowds — why the early hours "
                             "reveal a more intimate coastline, from TORRE Society in Nice.",
@@ -263,8 +290,8 @@ JOURNAL = [
         "title": "Places Worth Knowing",
         "excerpt": "A considered guide to rooms, roads and addresses that reward "
                    "returning.",
-        "image": "journal-places.jpg",
-        "alt": "A quiet Riviera terrace at golden hour.",
+        "image": "journal-eze-rooftops.jpg",
+        "alt": "The tiled rooftops of the perched village of Èze above the Mediterranean.",
         "date": "2026-04-02",
         "meta_description": "Rooms, roads and addresses on the French Riviera that reward "
                             "returning — a considered guide from TORRE Society in "
@@ -297,8 +324,8 @@ JOURNAL = [
         "title": "From Nice to Monaco",
         "excerpt": "A short distance, several worlds, and the best way to move between "
                    "them.",
-        "image": "journal-nice-monaco.jpg",
-        "alt": "The coastal road between Nice and Monaco.",
+        "image": "journal-coast-road-nice.jpg",
+        "alt": "The coast road leaving Nice eastward, running along the sea below the Colline du Château.",
         "date": "2026-05-14",
         "meta_description": "The coast road from Nice to Monaco: the transitions, pauses "
                             "and private viewpoints that make the journey part of the "
@@ -331,8 +358,8 @@ JOURNAL = [
         "category": "Watches",
         "title": "The Watch",
         "excerpt": "Why the right watch is less a statement than a quiet record of time.",
-        "image": "journal-the-watch.jpg",
-        "alt": "A wristwatch catching golden light above water at sunset.",
+        "image": "journal-vintage-watch.jpg",
+        "alt": "A vintage gold watch on a leather strap, worn on the wrist in low sunlight.",
         "date": "2026-06-09",
         "meta_description": "Provenance, patience and a well-trained eye — how TORRE "
                             "Society thinks about collectible timepieces between Nice, "
@@ -368,8 +395,8 @@ JOURNAL = [
         "title": "Private Dinner — Monaco",
         "excerpt": "An evening shaped around the table, the view and the people invited "
                    "to share it.",
-        "image": "journal-private-dinner.jpg",
-        "alt": "An intimate dinner table set for an evening gathering.",
+        "image": "journal-dinner-table.jpg",
+        "alt": "A long table laid for twelve in a stone-walled private dining room, lit by candles.",
         "date": "2026-07-21",
         "meta_description": "How a private dinner in Monaco is shaped — the table, the "
                             "view and the people invited to share it. Notes from "
@@ -405,8 +432,8 @@ JOURNAL = [
         "title": "A Place to Return To",
         "excerpt": "The rarest luxury is an address that feels familiar from the first "
                    "visit.",
-        "image": "journal-return.jpg",
-        "alt": "Warm interior light in a Riviera residence at dusk.",
+        "image": "journal-menton-dusk.jpg",
+        "alt": "The old town of Menton above its bay in the last light of the day.",
         "date": "2026-09-03",
         "meta_description": "The rarest luxury is an address that feels familiar from the "
                             "first visit — on returning, and why it matters more than "
@@ -440,30 +467,40 @@ JOURNAL = [
 
 FAQ = [
     ("What is TORRE Society?",
-     "TORRE Society is a private network based in Nice, on the French Riviera, founded "
-     "by Alexandre Torre. It connects people, places and opportunities across four "
-     "worlds: realty, watches, events and lifestyle."),
+     "TORRE Society is a private introduction service based in Nice, on the French "
+     "Riviera, run by Alexandre Torre. It connects buyers, residents and visitors "
+     "with the right people across four areas: realty, watches, events and "
+     "lifestyle."),
+    ("What does it cost me?",
+     "Nothing. You are never invoiced, you sign no mandate and there is no "
+     "membership. Asking a question costs nothing and commits you to nothing."),
+    ("How is TORRE Society paid?",
+     "By the professionals, not by the client. When an introduction leads to a sale, "
+     "a booking or a piece changing hands, the agency, the dealer, the hotel or the "
+     "house pays a commission. That is the whole model."),
     ("Where does TORRE Society operate?",
-     "The network is based on the French Riviera — Nice, Monaco, Saint-Jean-Cap-Ferrat, "
-     "Cannes and Antibes — with connections extending to Monaco, Geneva, Dubai, Paris, "
-     "Milan and worldwide."),
+     "Nice and Monaco first, then the villages between them — Villefranche-sur-Mer, "
+     "Saint-Jean-Cap-Ferrat, Beaulieu-sur-Mer, Èze and Cap d'Ail — and west along "
+     "the coast to Cannes and Antibes."),
     ("Who runs TORRE Society?",
-     "Alexandre Torre is the Principal of TORRE Society. He can be reached directly by "
-     "email at " + SITE["email"] + " or by telephone on " + SITE["phone_display"] + "."),
+     "Alexandre Torre is the Principal of TORRE Society, and he is from this coast. "
+     "He can be reached directly by email at " + SITE["email"] + " or by telephone "
+     "on " + SITE["phone_display"] + "."),
     ("What are the four worlds of TORRE Society?",
      "Realty covers architecture, residences and exceptional places. Watches covers "
-     "timepieces shaped by precision and heritage. Events covers private gatherings "
-     "curated with distinction. Lifestyle covers art de vivre, travel and refined "
-     "experiences."),
-    ("How do I join or get an introduction?",
-     "Access is by private introduction. Send a request through the contact form, write "
-     "to " + SITE["email"] + ", or message on WhatsApp. Each enquiry is answered "
-     "personally."),
+     "timepieces and the people who trade them. Events covers tables, rooms and "
+     "private dinners. Lifestyle covers addresses, routes and the timing that makes "
+     "the difference."),
+    ("How do I get an introduction?",
+     "Write through the contact form, send an email to " + SITE["email"] + ", or "
+     "send a message on WhatsApp. Say what you are looking for and roughly when. "
+     "Every enquiry is answered personally, usually within one working day."),
     ("Is TORRE Society an estate agency?",
-     "No. TORRE Society is a private network of relationships rather than an agency. It "
-     "makes introductions between people, places and opportunities, including "
-     "properties that are never publicly listed."),
+     "No. TORRE Society makes introductions rather than holding mandates or listings. "
+     "It puts people in front of the agencies, owners and dealers who hold what they "
+     "are looking for, including properties that are never publicly listed."),
 ]
+
 
 LEGAL_PAGES = [
     {
@@ -553,13 +590,13 @@ UI = {
     "hero_cta": "Discover TORRE",
 
     # Opening statement
-    "label_society": "The Society",
-    "intro_title": "A private network of opportunities",
-    "intro_p1": "TORRE Society connects people, places and opportunities across four "
-                "carefully selected universes.",
+    "label_society": "How it works",
+    "intro_title": "Introductions that cost you nothing",
+    "intro_p1": "Buying on this coast, placing a watch, finding a table that was "
+                "never listed — each of these runs through people, not platforms.",
     "intro_p2": "Realty. Watches. Events. Lifestyle.",
-    "intro_p3": "Based on the French Riviera, with connections extending to Monaco "
-                "and worldwide.",
+    "intro_p3": "I am from Nice, I know who to call, and it is the professional on "
+                "the other side who pays me — never you.",
 
     # Four worlds
     "label_worlds": "The four worlds",
@@ -570,35 +607,39 @@ UI = {
     "other_worlds": "The other worlds",
 
     # Society panel
-    "society_title": "More than a network.",
-    "society_p1": "TORRE Society is built around relationships. The right introduction "
-                  "can create the right opportunity.",
-    "society_p2": "From the French Riviera to international destinations, TORRE Society "
-                  "brings together people, ideas, places and opportunities through a "
-                  "discreet and personal approach.",
-    "values": "Discretion · Trust · Access · Connections",
-    "about_link": "About the Society",
+    "society_title": "I am from here. That is most of it.",
+    "society_p1": "A useful introduction is not a contact passed along. It is knowing "
+                  "which street holds its value and which view disappears in August, "
+                  "which agent calls back and which dealer actually has the piece.",
+    "society_p2": "That knowledge is the whole of what I bring. Nothing is advertised "
+                  "that should be introduced, and every message is answered by me.",
+    "society_image_alt": "The old port of Nice, its moored boats and the hills behind the city.",
+    "values": "From Nice · Discreet · Free for you",
+    "about_link": "About Alexandre Torre",
 
     # Riviera banner
     "label_riviera": "The Riviera",
     "riviera_title": "The French Riviera",
     "riviera_places": "Nice · Monaco · Saint-Jean-Cap-Ferrat · Cannes · Antibes",
-    "riviera_copy": "The Riviera is where TORRE Society begins: a place of movement, "
-                    "conversation and enduring connections.",
+    "riviera_copy": "Nice, Monaco and the villages between them sit twenty minutes "
+                    "apart and are nothing alike. Knowing which one suits you is most "
+                    "of the work.",
 
     # Worldwide
-    "label_worldwide": "Worldwide",
-    "worldwide_title": "From the Riviera, worldwide.",
-    "worldwide_places": "Monaco · Geneva · Dubai · Paris · Milan · Worldwide",
-    "worldwide_copy": "A network shaped by people worth meeting, trusted introductions "
-                      "and places that matter — wherever the conversation leads.",
+    "label_worldwide": "What it costs you",
+    "worldwide_title": "Nothing. Here is why.",
+    "worldwide_places": "You ask · I introduce · The professional pays the commission",
+    "worldwide_alt": "A narrow street in old Nice, ochre façades, green shutters and potted plants either side of the doorways.",
+    "worldwide_copy": "When an introduction leads somewhere, the agency, the dealer or "
+                      "the house pays me. You are never invoiced and you sign nothing "
+                      "with me — so you can ask well before you are ready to act.",
 
     # Seasons
-    "label_seasons": "By private introduction",
-    "seasons_title": "Some opportunities are better introduced privately",
-    "seasons_copy": "Four moments in the year, each with its own rhythm, setting and "
-                    "circle. TORRE Society opens the right door, quietly.",
-    "season_cta": "Private introduction",
+    "label_seasons": "The Riviera year",
+    "seasons_title": "Four seasons, four different coasts",
+    "seasons_copy": "Nothing here works the same way in February as in August. What "
+                    "happens when, and what that means for anyone buying, visiting, or "
+                    "simply choosing the right moment to come.",
 
     # Journal
     "label_journal": "The Journal",
@@ -618,24 +659,27 @@ UI = {
 
     # Contact
     "label_connect": "Private introductions",
-    "connect_title": "Let's connect.",
-    "connect_copy": "For a private introduction, partnership or selected opportunity, "
-                    "get in touch with {name}.",
-    "contact_copy": "For a private introduction, partnership or selected opportunity, "
-                    "get in touch with {name}. Every message is read and answered "
-                    "personally.",
+    "connect_title": "Tell me what you are looking for.",
+    "connect_copy": "A property, a timepiece, a table, an address — write to {name}. "
+                    "Asking costs nothing and commits you to nothing.",
+    "contact_copy": "A property, a timepiece, a table, an address — write to {name}. "
+                    "Asking costs nothing and commits you to nothing. Every message is "
+                    "read and answered personally.",
     "contact_meta_title": "Contact — Private Introductions",
     "contact_meta_description": "Contact {name}, Principal of TORRE Society, in Nice on "
                                 "the French Riviera. Email {email} or call {phone}.",
     "form_label": "Private access",
     "field_name": "Name",
     "field_email": "Email",
+    "subject_placeholder": "Choose one",
+    "subject_options": ["Realty", "Watches", "Events", "Lifestyle", "Something else"],
     "field_subject": "Subject",
     "field_message": "Message",
     "form_submit": "Send request",
-    "form_note": "We reply to every enquiry, usually within one working day.",
+    "form_note": "Answered personally, usually within one working day. There is no "
+                 "charge for asking.",
     "honeypot": "Leave this field empty:",
-    "locations": "Nice · Monaco · Worldwide",
+    "locations": "Nice · Monaco · French Riviera",
 
     # Confirmation
     "sent_title": "Message sent",
@@ -647,32 +691,36 @@ UI = {
     "back_home": "Back to home",
 
     # Home page
-    "home_meta_description": "Private network in Nice, French Riviera, founded by "
-                             "Alexandre Torre. Realty, watches, events and lifestyle "
-                             "— in Nice, Monaco and worldwide, by private introduction.",
+    "home_meta_description": "Private introductions in Nice and Monaco by Alexandre "
+                             "Torre — realty, watches, events and lifestyle. Free for "
+                             "you: the professionals pay the commission, never you.",
 
     # About page
-    "about_meta_title": "About the Society — A Private Network",
-    "about_meta_description": "Who TORRE Society is: a private network founded by "
-                              "Alexandre Torre in Nice, French Riviera, built on "
-                              "discretion, trust, access and connections.",
-    "about_h2_what": "What we do",
-    "about_p_what": "We connect people, ideas, places and opportunities through a "
-                    "discreet and personal approach. In practice that means four "
-                    "things: finding or placing a property, finding or placing a "
-                    "timepiece, shaping a private gathering, and pointing people "
-                    "toward the addresses and experiences worth their time.",
-    "about_h2_how": "How we work",
-    "about_p_how": "Quietly. Nothing is advertised that should be introduced, and "
-                   "nothing is introduced without reason. Every enquiry is answered "
+    "about_meta_title": "Alexandre Torre — Private Introductions in Nice",
+    "about_meta_description": "Alexandre Torre, from Nice: private introductions in "
+                              "realty, watches, events and lifestyle across the "
+                              "Riviera and Monaco. Free for you — the professionals "
+                              "pay the commission.",
+    "about_h2_what": "What I do",
+    "about_p_what": "I introduce people to the right people on this coast. In "
+                    "practice that is four things: finding or placing a property, "
+                    "finding or placing a timepiece, opening a table or a room for an "
+                    "evening, and pointing you toward the addresses and the timing "
+                    "that are worth your while.",
+    "about_h2_how": "How I am paid",
+    "about_p_how": "By the professionals, never by you. When an introduction leads to "
+                   "a sale, a booking or a piece changing hands, the agency, the "
+                   "dealer or the house pays me a commission. You are not invoiced "
+                   "and you sign nothing with me. Every enquiry is answered "
                    "personally by {name}.",
-    "about_h2_where": "Where we are",
-    "about_p_where": "Based in Nice on the French Riviera, with Monaco a short drive "
-                     "along the coast, and connections in Geneva, Dubai, Paris, Milan "
-                     "and further.",
-    "about_p_lead": "TORRE Society is built around relationships. The right "
-                    "introduction can create the right opportunity — and the wrong one "
-                    "costs time that cannot be recovered.",
+    "about_h2_where": "Where I am",
+    "about_p_where": "Nice, on the French Riviera, with Monaco twenty minutes along "
+                     "the coast. I work between the two and through the villages "
+                     "that sit between them — Villefranche, Saint-Jean-Cap-Ferrat, "
+                     "Beaulieu, Èze, Cap d'Ail — and west to Cannes and Antibes.",
+    "about_p_lead": "I am from this coast. What I bring is not a database of "
+                    "contacts but a reading of the place — who is reliable, what a "
+                    "street is really worth, and when to call.",
     "label_values": "Values",
 
     # Facts table
@@ -685,7 +733,7 @@ UI = {
     "fact_contact": "Contact",
     "fact_hq_value": "Nice, French Riviera, France",
     "fact_worlds_value": "Realty · Watches · Events · Lifestyle",
-    "fact_access_value": "By private introduction",
+    "fact_access_value": "By message, call or introduction",
 
     # 404
     "notfound_title": "Page not found",
