@@ -9,6 +9,9 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).parent.parent / "public"
+# What counts as a file rather than a page, when an absolute URL is checked.
+ASSET_SUFFIXES = (".jpg", ".jpeg", ".png", ".svg", ".webp", ".ico",
+                  ".css", ".js", ".webmanifest")
 problems = []
 descriptions = {}
 
@@ -40,6 +43,24 @@ for page in sorted(ROOT.rglob("*.html")):
             json.loads(block)
         except Exception as exc:
             problems.append(f"{name}: JSON-LD invalide ({exc})")
+
+    # Absolute asset URLs announced to machines rather than to visitors:
+    # og:image, twitter:image, the JSON-LD images. The dead-link check above
+    # only sees root-relative paths, so these went unchecked — and the French
+    # pages shipped /fr/assets/img/... URLs, which no file ever answers.
+    canonical = re.search(r'rel="canonical" href="(https?://[^/"]+)', html)
+    if canonical:
+        origin = canonical.group(1)
+        declared = re.findall(r'<meta[^>]+content="([^"]+)"', html)
+        declared += re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        for value in declared:
+            for url in re.findall(re.escape(origin) + r'(/[^"\s<\\]+)', value):
+                path = url.split("?")[0]
+                if not path.endswith(ASSET_SUFFIXES):
+                    continue
+                if not (ROOT / path.lstrip("/")).exists():
+                    problems.append(f"{name}: asset annoncé introuvable {origin}{url}")
 
     if len(re.findall(r"<h1[ >]", html)) != 1:
         problems.append(f"{name}: {len(re.findall(r'<h1[ >]', html))} éléments h1")
