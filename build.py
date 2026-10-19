@@ -135,8 +135,16 @@ def whatsapp_url() -> str:
 
 
 def abs_url(path: str, *, prefix: str | None = None) -> str:
+    """An absolute page URL, prefixed with the active locale."""
     pre = PREFIX if prefix is None else prefix
     return SITE["url"].rstrip("/") + pre + path
+
+
+def asset_url(path: str) -> str:
+    """An absolute asset URL. Never locale-prefixed: the images, stylesheets
+    and icons are deployed once, under public/assets/, so a /fr/assets/... URL
+    announced in a meta tag or in the JSON-LD would be a 404."""
+    return SITE["url"].rstrip("/") + path
 
 
 # --------------------------------------------------------------------------
@@ -160,8 +168,8 @@ def organization_node() -> dict:
         "url": content_en.SITE["url"] + "/",
         "description": BOILERPLATE,
         "slogan": SITE["tagline"],
-        "logo": {"@type": "ImageObject", "url": abs_url(f"{IMG}/logo.png")},
-        "image": abs_url(f"{IMG}/hero-monaco-dusk.jpg"),
+        "logo": {"@type": "ImageObject", "url": asset_url(f"{IMG}/logo.png")},
+        "image": asset_url(f"{IMG}/hero-monaco-dusk.jpg"),
         "email": SITE["email"],
         "telephone": SITE["phone_e164"],
         "foundingDate": str(SITE["founding_year"]),
@@ -263,7 +271,7 @@ def head(*, title: str, description: str, path: str, image: str = "hero-monaco-d
     global CURRENT_PATH
     CURRENT_PATH = path
     canonical = abs_url(path)
-    og_image = abs_url(f"{IMG}/{image}")
+    og_image = asset_url(f"{IMG}/{image}")
     # Every page declares all of its language versions, plus x-default on the
     # English one, so search engines serve the right language per visitor.
     alternates = "\n".join(
@@ -794,7 +802,7 @@ def build_journal() -> None:
              "headline": a["title"],
              "url": abs_url(f"/journal/{a['slug']}/"),
              "datePublished": a["date"],
-             "image": abs_url(f"{IMG}/{a['image']}"),
+             "image": asset_url(f"{IMG}/{a['image']}"),
              "author": {"@id": PERSON_ID}}
             for a in JOURNAL
         ],
@@ -845,7 +853,7 @@ def build_article(a: dict, next_a: dict, other_a: dict) -> None:
         "datePublished": a["date"],
         "dateModified": a["date"],
         "inLanguage": SITE["lang"],
-        "image": {"@type": "ImageObject", "url": abs_url(f"{IMG}/{a['image']}"),
+        "image": {"@type": "ImageObject", "url": asset_url(f"{IMG}/{a['image']}"),
                   "width": 1600, "height": 900},
         "author": {"@id": PERSON_ID},
         "publisher": {"@id": ORG_ID},
