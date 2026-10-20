@@ -22,9 +22,29 @@
 [build.processing.images]
   compress = true
 
-# --- Canonical host: force the apex domain over www, always HTTPS -----------
+# --- Canonical host: force the apex .com over www and over .fr, always HTTPS
+#
+# torresociety.fr is a defensive registration, not a second site. It is
+# attached to this project as a domain alias and sent here permanently, so the
+# two names never compete for the same pages in search results. The French
+# version of the site lives at /fr/, not on the .fr domain.
+#
+# Netlify already redirects any alias to the primary domain; these rules make
+# it explicit and survive a change of primary domain.
 [[redirects]]
   from = "https://www.torresociety.com/*"
+  to = "https://torresociety.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://torresociety.fr/*"
+  to = "https://torresociety.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.torresociety.fr/*"
   to = "https://torresociety.com/:splat"
   status = 301
   force = true
