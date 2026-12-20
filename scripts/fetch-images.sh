@@ -5,13 +5,19 @@
 # Only the Pexels-sourced photographs are listed here. The others
 # (hero-monaco-dusk, riviera-monaco-day, realty-villa, watches-chronograph,
 # events-fireworks, lifestyle-dolce-vita, worldwide-first-class,
-# season-summer-monaco, the four world emblems and the logo) are committed to
-# the repository and are not fetched by this script.
+# season-summer-monaco and the logo) are committed to the repository and are
+# not fetched by this script.
 #
 # Several photographs are portrait at the source and are served in landscape
 # slots, so they are cropped by Pexels on the way down — that is what the
 # h= and fit=crop parameters are for. Do not drop them: without the crop the
 # subject ends up outside the frame the CSS shows.
+#
+# The widths are not decoration either. Each one is the longest side the
+# layout can actually use, at 2× for retina — see scripts/optimise-images.py,
+# which carries the same numbers. Asking Pexels for the right width is how
+# these files stay under 300 KB: one compression from their master, instead of
+# downloading something oversized and squeezing it afterwards.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -24,13 +30,13 @@ get() { # get <pexels-id> <target.jpg> [extra-query]
     -o "$DIR/$2"
 }
 
-echo "Seasons — home page cards (portrait, 3:4)"
+echo "Seasons — home page cards (quarter width, object-fit cover on 3:4)"
 get 21255276 season-spring-terrace.jpg
 get 31383441 season-autumn-yachts.jpg
-get 15485078 season-winter-menton.jpg
+get 15485078 season-winter-menton.jpg     "w=800&h=1200&fit=crop"
 
-echo "How it works — home split panel"
-get 37621245 how-it-works-old-nice.jpg
+echo "How it works — home split panel (capped at 28rem by site.css)"
+get 37621245 how-it-works-old-nice.jpg    "w=900&h=1200&fit=crop"
 
 echo "The Society — home split panel and /society/ banner"
 get 21255282 society-port-nice.jpg        "w=1400&h=933&fit=crop"
