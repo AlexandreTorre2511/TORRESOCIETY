@@ -530,7 +530,7 @@ LEGAL_PAGES = [
              SITE["email"] + " and we will respond within one month. You may also lodge "
              "a complaint with the CNIL (www.cnil.fr)."),
             ("Hosting",
-             "This site is hosted by Netlify, Inc. Server logs may record IP addresses "
+             "This site is hosted by Cloudflare, Inc. Server logs may record IP addresses "
              "for security and performance purposes."),
         ],
     },
@@ -546,8 +546,8 @@ LEGAL_PAGES = [
             ("Publication director",
              "Alexandre Torre."),
             ("Hosting",
-             "Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, "
-             "United States — netlify.com."),
+             "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, "
+             "United States — cloudflare.com."),
             ("Intellectual property",
              "All content on this site — texts, images, logo and layout — is the "
              "property of TORRE Society unless otherwise stated, and may not be "
