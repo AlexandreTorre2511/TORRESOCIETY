@@ -1,0 +1,53 @@
+// Hébergement Cloudflare : fichiers statiques + envoi des formulaires (cloudflare/worker.js)
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "torresociety",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "torresociety.com/*", "zone_name": "torresociety.com" }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/contact/success/",
+      "/fr/contact/success/"
+    ]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": [
+        "alexandretorrepro@gmail.com"
+      ],
+      "allowed_sender_addresses": [
+        "demandes@envoi.torresociety.com"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "NOM_SITE": "TORRE Society",
+    "DESTINATAIRE": "alexandretorrepro@gmail.com",
+    "EXPEDITEUR": "demandes@envoi.torresociety.com",
+    "FORMULAIRES": {
+      "/contact/success/": {
+        "noms": [
+          "contact"
+        ],
+        "piege": "company"
+      },
+      "/fr/contact/success/": {
+        "noms": [
+          "contact-fr"
+        ],
+        "piege": "company"
+      }
+    }
+  }
+}

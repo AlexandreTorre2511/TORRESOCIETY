@@ -1195,15 +1195,6 @@ def build_headers_and_redirects() -> None:
 """)
 
     legacy = "\n".join([
-        "# Old single-page anchors → real URLs (keeps any existing links alive)",
-        "/#realty      /realty/      301",
-        "/#watches     /watches/     301",
-        "/#events      /events/      301",
-        "/#lifestyle   /lifestyle/   301",
-        "/#society     /society/     301",
-        "/#journal     /journal/     301",
-        "/#contact     /contact/     301",
-        "",
         "# Convenience aliases",
         "/about        /society/     301",
         "/blog/*       /journal/:splat  301",

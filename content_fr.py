@@ -744,7 +744,7 @@ LEGAL_PAGES = [
              "traitement. Écrivez à " + SITE["email"] + " ; nous répondons sous un mois. "
              "Vous pouvez également saisir la CNIL (www.cnil.fr)."),
             ("Hébergement",
-             "Ce site est hébergé par Netlify, Inc. Les journaux serveur peuvent "
+             "Ce site est hébergé par Cloudflare, Inc. Les journaux serveur peuvent "
              "enregistrer des adresses IP à des fins de sécurité et de performance."),
         ],
     },
@@ -759,8 +759,8 @@ LEGAL_PAGES = [
              + SITE["email"] + ". Téléphone : " + SITE["phone_display"] + "."),
             ("Directeur de la publication", "Alexandre Torre."),
             ("Hébergeur",
-             "Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, "
-             "États-Unis — netlify.com."),
+             "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, "
+             "États-Unis — cloudflare.com."),
             ("Propriété intellectuelle",
              "L'ensemble des contenus de ce site — textes, images, logo et mise en page — "
              "est la propriété de TORRE Society sauf mention contraire, et ne peut être "
