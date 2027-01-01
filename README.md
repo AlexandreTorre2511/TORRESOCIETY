@@ -100,3 +100,9 @@ python3 -m http.server 8080 --directory public
 ```
 
 Puis ouvrir http://localhost:8080
+
+## Hébergement
+
+Le site est hébergé par Cloudflare (Workers). Chaque envoi sur la branche `main` le met en ligne automatiquement.
+Le formulaire est reçu par `cloudflare/worker.js`, qui envoie la demande par e-mail ; l’adresse de réception se règle dans `wrangler.jsonc` et doit être validée dans Cloudflare (Email Service).
+`netlify.toml` est conservé le temps de la transition.
